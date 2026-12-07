@@ -26,4 +26,4 @@ publish = false
 # release. Without them Linux uses X11 (also under Wayland through
 # XWayland) and has no AT-SPI screen-reader support; macOS and Windows are
 # unaffected.
-eframe = { version = "0.37", default-features = false, features = ["clipboard", "default_fonts", "links", "system_fonts", "wgpu", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "links", "system_fonts", "wgpu", "x11"] }
