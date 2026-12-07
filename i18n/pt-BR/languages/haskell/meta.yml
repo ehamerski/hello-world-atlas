@@ -1,5 +1,5 @@
 source: languages/haskell/meta.yml
-source_sha: 959a2e9c4d183967658a6a60148c88ba30515443
+source_sha: b14b096839d556092c67f001a96d30b4ce1add17
 year_note: "comitê formado na FPCA '87 (setembro de 1987); nome escolhido em janeiro de 1988; Relatório Haskell 1.0 (editado por Hudak e Wadler) publicado em 1990-04-01"
 categories:
   - folder: "cli"

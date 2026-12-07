@@ -36,4 +36,15 @@ skips:
     os: windows
     reason: "no GPU on the runner; LÖVE needs OpenGL 2.1+, and with Mesa software OpenGL it exits with code 87 after drawing"
     source: "https://github.com/love2d/love/blob/11.5/readme.md"
-
+  # The Flutter desktop folder holds only the macOS project (macos/), and its
+  # scripts call xcodebuild. Flutter adds a platform with
+  # `flutter create --platforms=<os> .`, so Linux and Windows need their own
+  # project folders, which this folder does not have.
+  - folder: languages/dart/desktop
+    os: linux
+    reason: "the folder has only a macOS Flutter project and its scripts call xcodebuild"
+    source: "https://docs.flutter.dev/platform-integration/desktop"
+  - folder: languages/dart/desktop
+    os: windows
+    reason: "the folder has only a macOS Flutter project and its scripts call xcodebuild"
+    source: "https://docs.flutter.dev/platform-integration/desktop"

@@ -239,6 +239,17 @@
       "buildBytes": null,
       "runMs": 720
     },
+    "dart/desktop": {
+      "kind": "desktop",
+      "file": "lib/main.dart",
+      "codeLines": 22,
+      "commentLines": 31,
+      "files": 24,
+      "deps": 0,
+      "steps": 4,
+      "buildBytes": null,
+      "runMs": null
+    },
     "dart/web": {
       "kind": "web",
       "file": "server.dart",
@@ -379,8 +390,19 @@
       "files": 2,
       "deps": 0,
       "steps": 3,
-      "buildBytes": 3123220,
-      "runMs": 112
+      "buildBytes": 3161447,
+      "runMs": 124
+    },
+    "fsharp/web": {
+      "kind": "web",
+      "file": "Program.fs",
+      "codeLines": 15,
+      "commentLines": 17,
+      "files": 3,
+      "deps": 0,
+      "steps": 3,
+      "buildBytes": null,
+      "runMs": null
     },
     "go/cli": {
       "kind": "cli",
@@ -1095,8 +1117,19 @@
       "files": 2,
       "deps": 0,
       "steps": 3,
-      "buildBytes": 269533,
-      "runMs": 2225
+      "buildBytes": 269439,
+      "runMs": 1406
+    },
+    "visual-basic/desktop": {
+      "kind": "desktop",
+      "file": "Program.vb",
+      "codeLines": 45,
+      "commentLines": 33,
+      "files": 2,
+      "deps": 0,
+      "steps": 3,
+      "buildBytes": null,
+      "runMs": null
     },
     "visual-basic/web": {
       "kind": "web",

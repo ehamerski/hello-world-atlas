@@ -1,5 +1,5 @@
 source: languages/go/meta.yml
-source_sha: c407e227ccbf9df7afa23606db339bf902f1f409
+source_sha: d8bc4f2591d38af281a8c51a13dd1fb27f8c1ada
 year_note: "projeto iniciado em 2007-09-21; lançamento público como código aberto em 2009-11-10; Go 1 em 2012-03-28"
 categories:
   - folder: "cli"

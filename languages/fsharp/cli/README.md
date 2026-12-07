@@ -91,8 +91,8 @@ See the comparison of languages in [docs/comparisons.md](../../../docs/compariso
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | .NET SDK 10.0.404; `install.sh` (SDK present), `build.sh`, `run.sh`, and `run.sh --verify` run from a clean shell |
 | macOS Apple Silicon | ⚠️ not verified | the .NET SDK supports it; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` uses the same script; not run |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` points to `winget install --id Microsoft.DotNet.SDK.10 -e`; not run |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `install.sh` is the same script as on macOS. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. By hand on Ubuntu: `sudo apt-get install -y dotnet-sdk-10.0` [10]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed with the .NET 10 SDK of the runner image. `install.sh` does not install the SDK: if it is missing, it points to `winget install --id Microsoft.DotNet.SDK.10 -e`. WSL not verified. |
 
 ## Expected output
 Run `./run.sh` after `./build.sh`. The program prints one line and exits with
@@ -113,3 +113,4 @@ Hello, World!
 7. "What's new in F# 10". Microsoft Learn. <https://learn.microsoft.com/dotnet/fsharp/whats-new/fsharp-10> (accessed 2026-11-11)
 8. Modules. F# language reference. Microsoft Learn. <https://learn.microsoft.com/dotnet/fsharp/language-reference/modules> (accessed 2026-11-11)
 9. Microsoft .NET release index (release metadata: channel, latest SDK, release type). Microsoft. <https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json> (accessed 2026-11-20)
+10. Install .NET on Ubuntu. Microsoft Learn. <https://learn.microsoft.com/dotnet/core/install/linux-ubuntu> (accessed 2026-11-25)

@@ -55,6 +55,46 @@ download ZIPs are not translated: they are the same for every reader.
    English file, record the new `source_sha`, and ask the reviewer to
    check the changed passages.
 
+## What is specific to each language
+
+The seven steps are the same for every locale: nothing in the scripts is
+tied to one language, and the locale is passed in as a parameter. What
+differs is listed here for three languages people have asked about. Check
+each point on the built site with the native-speaker reviewer before the
+locale is released.
+
+**Starlight's own texts.** Search, navigation and the theme picker use
+Starlight's built-in translations. Starlight 0.43.2, the version this
+site uses, ships a translation for `pl`, `ja` and `de`
+(`dist/translations/pl.js`, `ja.js` and `de.js` in the package), each
+with every key of the English file. For another tag, check
+`dist/translations/` in the installed package first; when the tag is
+missing, add the strings through the `i18n` collection
+([Starlight: internationalization](https://starlight.astro.build/guides/i18n/)).
+
+**Search.** Pagefind builds one search index per page language, taken
+from the `lang` attribute of the `html` element. For Chinese, Japanese
+and Thai it can split words that are not separated by spaces, but it does
+not stem them; for German it stems words, and it works for any other
+language without special support
+([Pagefind: multilingual search](https://pagefind.app/docs/multilingual/)).
+After adding a locale, search for one word and one inflected form of it
+in the built site.
+
+| Language | What to check | Source |
+|---|---|---|
+| Polish (`pl`) | Plural forms in counted strings such as `cards.intro` ("{count} languages"). Polish has four categories (`one`, `few`, `many`, `other`; 5 is `many`, 2 and 22 are `few`), and `site-ui.yml` has one string per key and no plural mechanism, so the build needs one before a Polish locale can word these strings correctly. | [CLDR language plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html); categories read from Node.js 26.8.2 (`Intl.PluralRules('pl')`, CLDR 48.0) |
+| Japanese (`ja`) | Words are not separated by spaces, so check the search (see above) and the way long lines break in narrow columns and tables ([JLReq, W3C Working Group Note, 11 August 2020](https://www.w3.org/TR/jlreq/) describes the line-breaking rules). Japanese has one plural category (`other`), so counted strings need no forms. The reviewer fixes the form of address and the register of the whole site once, and the glossary records it, before translation starts. | [JLReq](https://www.w3.org/TR/jlreq/); `Intl.PluralRules('ja')` |
+| German (`de`) | Long compound words in narrow places (the menu, table headers, the phone layout). A browser hyphenates automatically only when the `lang` attribute is present and a hyphenation dictionary is available, and `overflow-wrap` breaks a word that does not fit its line without a hyphen. Check the menu and the phone cards at 320 px. German has two plural categories (`one`, `other`), as English does. | [MDN: `hyphens`](https://developer.mozilla.org/en-US/docs/Web/CSS/hyphens), [MDN: `overflow-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap) (both read 2026-11-27); `Intl.PluralRules('de')` |
+
+**No prose linter.** Vale runs on English only (`.vale.ini`), so a new
+locale has no automatic style check. Quality rests on the review by the
+native-speaker reviewer, who approves each tier on the built site.
+
+**Effort.** A locale is about as many files as the English site, so every
+English change has to be translated once more for each locale. This is why
+a locale is added only with a named reviewer.
+
 ## Rules for translators
 
 - **Register:** formal, technical and scientific, with the vocabulary that
@@ -71,6 +111,9 @@ download ZIPs are not translated: they are the same for every reader.
 - **Quotations** keep their original language and are followed by a
   translation marked as such, so that the citation still matches the
   source.
+  Exception: in the evidence tables of the expressiveness sections and
+  the expressiveness page, each row already states its claim in the target
+  language around the quotation, so the quotation is not glossed again.
 - **Humor** may be adapted instead of translated, because a joke rarely
   survives a word-for-word translation. The rules of the humor page still
   apply: no mocking of people or communities.

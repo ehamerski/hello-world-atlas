@@ -1,0 +1,17 @@
+source: languages/swift/meta.yml
+source_sha: be9a9b05dec8e87ddcb16e0033651bccc150f03f
+year_note: "anunciado na WWDC em 2014-06-02; código aberto em 2015-12-03"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "janela"
+  - folder: "web"
+    run: "http://localhost:8080/"
+  - folder: "mobile-ios"
+    run: "app no iOS Simulator"
+humor:
+  line: "O Swift recebeu esse nome por causa da velocidade, mas seus tempos de compilação lembram que até as linguagens rápidas precisam de um instante para pensar."
+  dictionary:
+    - term: "Swift"
+      definition: "uma linguagem tão moderna que ainda se lembra de como era o Objective-C."

@@ -1,5 +1,5 @@
 source: languages/node/meta.yml
-source_sha: da3d03fa15627ca59115f9c770baed2d2a7bce40
+source_sha: 7e457559594fac3026f18b15d5a947d50eae9ecf
 year_note: "Node.js (o runtime): primeiros commits em 2009-02-16; JavaScript (a linguagem): criado em 1995 por Brendan Eich na Netscape"
 categories:
   - folder: "cli"

@@ -83,8 +83,8 @@ statements are separated by semicolons.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh`, `build.sh`, `run.sh --verify` (install run once from a fresh prefix) |
 | macOS Apple Silicon | ⚠️ not verified | the build flags in `install.sh` were tested only on Intel |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the same recipe should apply; not run |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | the same recipe should apply. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, building GNU Cim failed with a compiler error. Install the build tools with `sudo apt-get install build-essential`, build GNU Cim from the source archive `cim-5.1.tar.gz` [5], and run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./run.sh` there. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:
@@ -100,3 +100,5 @@ Hello, World!
 2. GNU Cim 5.1 source tarball and manual (`cim.info`). GNU Project. <https://ftp.gnu.org/gnu/cim/> (accessed 2026-11-10)
 3. Dahl, Ole-Johan, Myhrhaug, B. and Nygaard, K. *Simula 67 Common Base Language*. Norwegian Computing Center, report NR 743, 1968 (revised 1970, 1982, 1984). <https://www.softwarepreservation.org/projects/ALGOL/manual/NR_report_743_Dahl_Myhrhaug_Nygaard_Simula-67-Common-Base-Language.pdf> (accessed 2026-11-10)
 4. Portable Simula Revisited. <https://portablesimula.github.io/github.io/> (accessed 2026-11-20)
+5. Index of the Cim release folder. GNU Project. <https://ftp.gnu.org/gnu/cim/> (accessed 2026-11-25)
+6. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

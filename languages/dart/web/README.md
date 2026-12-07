@@ -66,8 +66,8 @@ Layout reference: [HttpServer class](https://api.dart.dev/dart-io/HttpServer-cla
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Dart SDK 3.13.7, Homebrew `dart-sdk` |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew `dart-sdk` provides arm64 builds |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | APT repository from Google |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `winget install --id Google.DartSDK` |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | Dart is installed from the APT repository from Google. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. Add Google's repository [11], then run `sudo apt-get install dart` [12]. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no Dart SDK and stopped. Install it with `winget install --id Google.DartSDK`, the command on the Dart page [12], then run `./run.sh` in Git Bash or WSL. |
 
 **Google's signing key is checked by fingerprint, not by digest.** On Linux,
 `install.sh` saves the key for Google's APT repository to
@@ -98,3 +98,4 @@ The server starts and listens on `http://localhost:8080/`. A browser or `curl` s
 4. The main() function. Dart Team, Google. <https://dart.dev/language/functions#the-main-function> (accessed 2026-11-06)
 5. shelf. Dart Team, Google (publisher tools.dart.dev). <https://pub.dev/packages/shelf> (accessed 2026-11-20)
 11. Linux Software Repositories. Google. <https://www.google.com/linuxrepositories/> (accessed 2026-11-19)
+12. Get Dart. Dart Team, Google. <https://dart.dev/get-dart> (accessed 2026-11-25)

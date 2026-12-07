@@ -6,11 +6,77 @@ and releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 What counts as the public interface for a version number is described in
 [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-the-public-interface).
 
+Version 1.0.0 is the first published release. The work before it was
+grouped into candidates that were never published as releases: `r1-c1`
+(with its pre-releases `r1-c1-rc.1` and `r1-c1-rc.2`) and `r1-c2`. Their
+entries stay below as a record of how the repository grew.
+
 ## [Unreleased]
 
-## [2.0.0] - 2026-11-22
+## [1.0.0] - 2026-12-07
 
-This is a major version. Implementations moved to new folders, so
+### Added
+
+- **Expressiveness and abilities, a pilot for seven languages.** The pages of C, Haskell, Julia, Python, Prolog, Rust and Zig have a new section that shows what each language makes local, checked or costly, with every cell sourced to the language's own documentation and dated. A new [Expressiveness](docs/expressiveness.md) page compares the seven side by side: short facts and a table of 25 programming concepts, each marked native, library, absent or not stated. The `meta.yml` schema has a new optional `expressiveness` key.
+- **Expressiveness and abilities, wave 1: eight more languages.** C++, Java, C#, Go, Kotlin, Swift, TypeScript and Node.js (JavaScript) now have the same section as the pilot languages: identity, level of abstraction, what the language makes local, checked or costly, sourced insights and a "use it when / avoid it when" line. Where the official sources are silent, a cell says "not stated by official sources". The [comparison page](docs/expressiveness.md) now shows 15 languages.
+- **Expressiveness and abilities, wave 2: eight more languages.** OCaml, F#, Scala, Elixir, Erlang, Common Lisp, Clojure and Racket now have the same section, written from official sources only. Each profile starts with a sourced "Good for" line that says which kinds of job the language suits. The [comparison page](docs/expressiveness.md) now shows 23 languages.
+- **Expressiveness and abilities, wave 3: eight more languages.** Ruby, Perl, PHP, Lua, R, Dart, Smalltalk and Objective-C now have the same section, written from official sources only, each with a sourced "Good for" line. The [comparison page](docs/expressiveness.md) now shows 31 languages.
+- **Guide: which language for which job.** A new page lists, for eight kinds of job (software engineering from simple to complex, math and physics, web back end, mobile and desktop apps, systems and embedded, data and statistics, teaching first programming, legacy and business systems), the languages whose profiles support it. Each point quotes the "Good for" line of a profile, advice is labeled "our reading", and every profile's "Good for" line links back to its guide sections.
+- **Expressiveness and abilities, wave 4: eight more languages.** Ada, Fortran, COBOL, Pascal, Delphi, ALGOL 68, Simula and Eiffel now have the same section, written from official sources only, each with a sourced "Good for" line. The [comparison page](docs/expressiveness.md) now shows 39 languages.
+- **Expressiveness and abilities, wave 5: the last eight languages.** Assembly (x86-64), Bash, BASIC, Clipper, dBASE, QCL and Visual Basic now have the same section, written from official sources only, each with a sourced "Good for" line. Pseudocode has an adapted section, because it is not a language with an implementation. All 47 languages now have a profile, and the [comparison page](docs/expressiveness.md) shows all of them.
+- **The expressiveness study in Portuguese.** The Portuguese site has the comparison page, the guide "Qual linguagem para qual tarefa" and the "Expressividade e capacidades" section of all 47 languages; quotations from sources stay in their original language.
+- **Comparisons in smaller pages, a learning path and a paradigm summary.** The Comparisons page is split into an overview and one page each for the command-line programs, the web servers and front ends, the desktop windows and the mobile apps, all in the menu. [Start here](docs/start-here.md) has a table "Choose a learning path": pick what you want to learn, read three implementations in order, then open the matching comparison. The Paradigms page opens with a table of every paradigm tag, how many languages carry it and which. The seven real languages whose source is shown without colors (ALGOL 68, BASIC, Clipper, dBASE, Eiffel, QCL, Simula) and the pseudocode folders say on their pages that the site's code highlighter has no grammar for them.
+- **Translating: what is specific to Polish, Japanese and German.** [Translating the website](docs/contributing/translating.md) now lists, with sources, what to check before adding a further locale: Starlight's built-in texts, search, plural forms, line breaking and long words.
+- **Easier navigation.** The menu lists the 47 languages by their names ("C#", "Objective-C") with one link each, instead of folder names with a sub-menu. On an implementation page the order is now What this is, Quick start, Source files, Anatomy, then the rest. Measured facts opens with the table under its own heading, and the method follows. Links that used a file name as text ("CONTRIBUTING.md") now say what they lead to, tables no longer repeat the heading above them as a caption, and the "Part of Hello World in many languages" line is gone from Start here. Implementation pages for languages the site's code highlighter does not know say that the source is shown without colors.
+- **Run it online.** The fact card of 12 languages (Dart, Fortran, Go, Haskell, Java, Kotlin, OCaml, Prolog, Ruby, Rust, Scala, TypeScript) links to the language's own online playground, each one with its official source and the date it was read. Start here also explains how to open the repository in GitHub Codespaces, which uses the reader's own free quota.
+- **The G in the agentic method diagram is explained.** A line under the diagram says that the circle with a G is a gate, the point where a person approves a step.
+- **Page width follows the screen.** The text column now grows with the window (from 45 rem up to 90 rem) instead of staying narrow, the "On this page" column keeps the width of the menu on the left instead of growing, and the text is centred whether or not that column is shown. Pages with a wide figure or table (genealogy, implementations, measured facts, side by side) may use up to 100 rem.
+- **Matrix status as an icon, with a legend.** The implementations matrix shows each status as an icon only; a legend above the table names every icon, and screen readers still hear the status in words. Cells no longer break in the middle.
+- **"On this page" only when it helps.** A page with fewer than two headings of its own no longer shows the "On this page" column, so the text gets the room. The implementations matrix and the genealogy diagram use a wider text column, and the language picker fits the name of the language.
+- **Cards instead of wide tables on phones.** On a screen narrower than 40 rem the Languages table view, the implementations matrix, Measured facts and the Genealogy influence list show each row as a card with the column name before each value, so nothing scrolls sideways. Wider screens keep the tables.
+- **Terminal images and two diagrams.** Every command-line page and language page now shows a terminal window with what `./run.sh` prints, and the home page shows the Python one next to its title. The text in each image is the captured output of the program, so it matches what you see when you run it. The home page also has two diagrams: the scripts of one example (`install.sh`, `build.sh`, `run.sh`) and how the site is built from the repository. Every image has alt text, and each diagram is described in the text beside it.
+- **Fact card on every language page.** Each language page now opens with a short card: year of first release, designers, paradigms, code lines and run time of the command-line program, the implementations as badges, and links to the language's place in the genealogy and to how the numbers were measured. The numbers come from `meta.yml` and the measured facts, so the card cannot drift from them.
+- **Implementations matrix.** The "All implementations" page is now a table with one row per language and one column per category (command line, desktop, web server, web front end, mobile). Each cell links to the implementation and names its status in words. You can search by name and filter by category, status and paradigm, and copy a link to the filtered view. The folder layout and `meta.yml` schema that used to share that page are now on [Language folders and meta.yml](languages/README.md#metayml-schema).
+- **Dart desktop.** A new implementation, [Dart desktop](languages/dart/desktop/README.md), opens a Flutter window on macOS that shows `Hello, World!`. It reuses the Flutter SDK of the Dart mobile folder. The README says plainly that it runs on a Mac only, that Linux and Windows are not verified, and that Flutter is phasing out Intel Macs.
+- **Visual Basic desktop.** A new implementation, [Visual Basic (VB.NET) desktop](languages/visual-basic/desktop/README.md), opens an Avalonia window that shows `Hello, World!`. It uses the same three Avalonia packages as the C# desktop folder, at an earlier version. The README says plainly that it works but that Avalonia's documentation does not name Visual Basic and Microsoft does not plan new workloads for it.
+- **Platform notes a student can follow.** Every Linux and Windows row in the Platform notes tables now gives an install route (a command or an official download page, with a source), and a row that is not verified gives the run command. [Platform support](docs/platform-support.md) has new "Run it on Linux" and "Run it on Windows" walk-throughs, and `check-language.sh` rejects a row that only says "not run".
+- **Linux checks in a container.** `scripts/linux-container/run.sh` runs `verify-all.sh --install` in a clean Ubuntu 24.04 container, so a Linux check needs only Docker. The Linux rows in the Platform notes tables now say what that run did: 11 implementations passed, and the others list why they failed.
+- **F# web.** A new implementation, [F# web](languages/fsharp/web/README.md), serves `<p>Hello, World!</p>` with an ASP.NET Core minimal API written in F# 10. It was built with the [agentic inputs](agentic/README.md) only.
+- **The agentic method.** A new page, [The agentic method](docs/agentic/method.md), describes the six-step process (spec, plan, tasks, implement, verify, review) with a human gate at each step, a flow diagram, and lessons learned from building this repository with AI agents.
+- **Agent roles and instruction files.** A new page, [Agent roles and instruction files](docs/agentic/agents.md), defines four roles (planner, implementer, verifier, reviewer), what each may do, and the instruction files of Claude Code, GitHub Copilot, OpenAI Codex, Gemini CLI side by side, with a folder layout and an example role file.
+- **Skills and MCP servers.** A new page, [Skills and MCP servers](docs/agentic/skills-mcp.md), explains how to write a skill, how to add an MCP server, where to find official skills and servers, and a checklist for judging them before use. It adds a short note on the Agent2Agent protocol and a working example skill, [`agentic/skills/new-hello-world`](agentic/skills/new-hello-world/SKILL.md).
+- **Cloud options.** A new page, [Cloud options](docs/agentic/cloud.md), compares four hosted coding agents (Claude Code on the web, GitHub Copilot cloud agent, Codex cloud and Jules), three GitHub Actions that run an agent in CI, and three managed agent platforms, with start points, network rules, plans and what each means for the agentic method. Every row cites the vendor page and the date it was read; none of the options was run.
+- **Agent frameworks.** A new page, [Agent frameworks](docs/agentic/frameworks.md), compares eleven open-source frameworks (LangChain and LangGraph, CrewAI, Microsoft Agent Framework, OpenAI Agents SDK, Claude Agent SDK, Google ADK, LlamaIndex, Pydantic AI, smolagents, Mastra and AWS Strands Agents) in two dated tables, explains the state-graph and role-based styles, and links two Hello World examples, [`agentic/frameworks/langgraph`](agentic/frameworks/langgraph/README.md) and [`agentic/frameworks/crewai`](agentic/frameworks/crewai/README.md).
+- **Coding tool guides.** A new page, [Coding tools](docs/agentic/tools.md), lists one guide each for [Claude Code](docs/agentic/tools/claude-code.md), [GitHub Copilot](docs/agentic/tools/github-copilot.md), [OpenAI Codex](docs/agentic/tools/openai-codex.md) and [Gemini CLI](docs/agentic/tools/gemini-cli.md). Every guide has the same six sections (install, instruction file, run the spec, verify, review, limits) and says which steps were tried and which were not.
+- **Agentic inputs and templates.** A new [`agentic/`](agentic/README.md) folder holds a spec template (language, category, operating system, toolchain preference, constraints) and a prompt pack with one prompt each for plan, implement, verify and review, so a reader can ask any AI coding tool for a new implementation by changing the inputs.
+- **Multi-agent setups.** A new page, [Multi-agent setups](docs/agentic/multi-agent.md), compares subagents, parallel sessions in worktrees, cross-session messages and agent teams, explains how agents hand work to each other and where a person approves, and walks through a tried example with Claude Code subagents (two implementers in parallel worktrees, then a verifier and a reviewer), with what to avoid.
+
+### Changed
+
+- **Library updates.** Newer patch and minor releases of Avalonia (C# desktop), Fyne (Go desktop), JavaFX and Spring Boot (Java), Ktor, Logback and the Android Gradle plugin and Compose (Kotlin), Sinatra, Puma and Rack (Ruby), Bandit (Elixir), the Gradle wrapper of Dart's Android build, and Astro and Starlight (website). The Rack update fixes published security advisories. The Kotlin Android app now compiles against Android 37.1, which the new Compose libraries require.
+- The manual `ci-matrix` workflow has two new boxes: `os` runs it on Linux only, Windows only or both, and `job_timeout` caps each job's minutes. In the `languages` box, folders joined by commas (for example `dart/cli,dart/web`) run as one job.
+- Dependabot now checks once a month, with one grouped pull request per package ecosystem, instead of up to two pull requests per folder every week.
+
+### Fixed
+
+- **Phone Home page has a menu and the pickers.** On a phone, the Home page now has the menu button, the theme picker and the language picker, as every other page does. On a language page, the first row of the fact card lines up: all labels and all values share one line.
+- **`check-language.sh` ignores installed packages.** The Markdown shape check now reads only files git tracks when it is given a language folder, so Markdown inside git-ignored folders such as `languages/ruby/web-rails/vendor/` no longer fails the check after `install.sh` ran. Outside a git checkout it skips any `vendor/` folder.
+- **Kotlin Android disk costs and two desktop tables.** The [Kotlin Android](languages/kotlin/mobile-android/README.md) README showed eight unfilled placeholder values in its disk and time table; it now lists the sizes measured on the development machine and no times, and its Linux row says what `install.sh` does. In the [Go desktop](languages/go/desktop/README.md) and [Rust desktop](languages/rust/desktop/README.md) READMEs, the Ubuntu container result sat in the Requirements table and the next paragraph rendered as a table row; both are fixed. `check-language.sh` now rejects an unfilled double-angle-bracket placeholder and a text line that directly follows a table.
+- **Linux notes read as full sentences.** Eleven Linux rows in the Platform notes tables (Bash, ALGOL 68, Dart, Delphi, F#, Visual Basic and Scala) began with a stray full stop or space after an edit. They now begin with a complete sentence, and a check fails any note that starts with punctuation. The Portuguese pages follow.
+- **Portuguese pages catch up with the English pages.** The Portuguese Home, Start here, Agentic method, language reference, the playground key in twelve language files and the site's own strings now match the English text, including the matrix, the fact card, the learning path, the Codespaces option and the image descriptions.
+- **Java desktop builds after a JavaFX update.** `build.sh` now deletes `target/lib` before it packs, so an older JavaFX jar left from an earlier build no longer stops the app from starting.
+- **Platform support gives the latest full check.** [Platform support](docs/platform-support.md) now reports the full macOS run of 2026-12-07 (103 passed, 1 documented only) instead of the run of 2026-11-02.
+- **Platform support lists the 2026-11-25 checks.** [Platform support](docs/platform-support.md) now says what the manual Windows run and the Linux container run of 2026-11-25 checked, so it agrees with the implementation READMEs.
+- **Smaller corrections.** The Gemini CLI guide lists the three Vertex AI sign-in options, the Codex guide counts its install commands correctly, the cloud options page names OpenAI's maturity labels and Jules's plan limits, the Visual Basic desktop README says its Avalonia version is older than the C# folder's, and the essay counts 104 implementations.
+
+### Security
+
+- **Updated pinned packages.** [Rust web](languages/rust/web/README.md) uses `serde_json` 1.0.157, and [Haskell web](languages/haskell/web/README.md) uses `crypton-x509` 1.11.1 and `unordered-containers` 0.2.21.1; each fixes published advisories.
+- **Known advisories in the CrewAI example.** The [CrewAI example](agentic/frameworks/crewai/README.md) pins an older crewai release; a fresh install resolves packages with 20 known vulnerabilities (7 packages). Its README says it is for local learning only and should be updated before any other use.
+
+## [r1-c2] - 2026-11-22
+
+Second candidate, never published. Implementations moved to new folders, so
 links and scripts that use the old paths need updating (see **Changed**).
 The new languages arrived in two sets, listed in the order they were added.
 
@@ -252,18 +318,18 @@ The new languages arrived in two sets, listed in the order they were added.
   RUSTSEC-2026-0592 (a stack overflow in `Url::origin()` on nested `blob:`
   URLs).
 
-## [1.0.0] - 2026-11-02
+## [r1-c1] - 2026-11-02
 
-First stable release, with the same content as 1.0.0-rc.2.
+First candidate, never published, with the same content as r1-c1-rc.2.
 
-## [1.0.0-rc.2] - 2026-11-02
+## [r1-c1-rc.2] - 2026-11-02
 
 ### Added
-- A validation report of the release candidate, linked from the README.
+- A validation report of the first pre-release, linked from the README.
 
-## [1.0.0-rc.1] - 2026-11-02
+## [r1-c1-rc.1] - 2026-11-02
 
-First release candidate.
+First pre-release of the first candidate.
 
 ### Added
 - Hello World in 20 languages: pseudocode (Portugol, PSeInt and the
@@ -278,3 +344,6 @@ First release candidate.
   and cited sources, and pages about paradigms and comparisons.
 - `scripts/verify-all.sh` to check every implementation and
   `scripts/check-links.sh` to check every relative link.
+
+[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ehamerski/hello-world-atlas/releases/tag/v1.0.0

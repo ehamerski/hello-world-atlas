@@ -34,8 +34,8 @@ step "1/2 Check the build tools"
 explain "WHY: building needs Gradle, a JDK and the Android SDK; ./install.sh installs them."
 require_cmd gradle "Gradle is needed to build."
 require_cmd java "The JVM runs Gradle and the Android Gradle plugin."
-[ -d "$ANDROID_HOME/platforms/android-37.0" ] \
-    || fail "The Android 37.0 platform is missing from $ANDROID_HOME. Run ./install.sh first."
+[ -d "$ANDROID_HOME/platforms/android-37.1" ] \
+    || fail "The Android 37.1 platform is missing from $ANDROID_HOME. Run ./install.sh first."
 
 step "2/2 Build the debug APK"
 explain "WHY: assembleDebug compiles the app and signs it with the debug key. The first build downloads AGP and the Compose libraries, which takes several minutes."

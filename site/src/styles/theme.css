@@ -29,6 +29,35 @@ h1#_top,
   letter-spacing: -0.005em;
 }
 
+/* --------------------------------------------------------------- layout
+   One place for the width of every page (Starlight: "Layout", variables
+   --sl-content-width and --sl-sidebar-width). Starlight fixes the text
+   column at 45 rem and lets the "On this page" column grow with the screen,
+   so on a wide screen the text stays narrow and the right column becomes
+   huge. Here the text column grows with the screen instead, up to a cap, and
+   the right column keeps the width of the left menu.
+   - The text column takes the room left by the menu and, when the page has
+     one, the "On this page" column, between 45 rem and 90 rem.
+   - A page that needs more room for a wide figure or table adds the marker
+     <div class="page-wide" hidden></div> to its content; its cap is 100 rem.
+   - The column is centred in the space it has, with or without the
+     "On this page" column. */
+:root {
+  --page-max: 90rem;
+  --sl-content-width: clamp(45rem, 100vw - 2 * var(--sl-sidebar-width), var(--page-max));
+}
+:root:not([data-has-toc]) {
+  --sl-content-width: clamp(45rem, 100vw - var(--sl-sidebar-width), var(--page-max));
+}
+:root:has(.page-wide) { --page-max: 100rem; }
+@media (min-width: 72rem) {
+  .right-sidebar-container { width: var(--sl-sidebar-width); }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--sl-sidebar-width));
+  }
+}
+
 /* ------------------------------------------------------------- colors
    One restrained accent (a dark "Oxford" blue) on neutral grays. Every
    text color keeps a contrast ratio of at least 4.5:1 with its background

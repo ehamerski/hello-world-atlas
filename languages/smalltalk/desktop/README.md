@@ -98,8 +98,8 @@ inside it. Source: [Pharo by Example](https://books.pharo.org/updated-pharo-by-e
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Pharo 14.0, downloaded by install.sh |
 | macOS Apple Silicon | ⚠️ not verified | `install.sh` downloads `pharo-vm-Darwin-arm64-stable.zip` |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` downloads `pharo-vm-Linux-x86_64-stable.zip` (x86_64 only); Xvfb provides display |
-| Windows (Git Bash) | ⚠️ not verified | `install.sh` downloads `pharo-vm-Windows-x86_64-stable.zip` and starts `PharoConsole.exe` |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` downloads `pharo-vm-Linux-x86_64-stable.zip` (x86_64 only); Xvfb provides display. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the Pharo download did not match the checksum in `pharo-env.sh`. The VM ZIP is listed on the Pharo files page [5]. Run `./install.sh` and `./run.sh`. |
+| Windows (Git Bash) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` needs `shasum` to check the download, and Git Bash on the runner has none. `install.sh` downloads `pharo-vm-Windows-x86_64-stable.zip` and starts `PharoConsole.exe`; the ZIP is listed on the Pharo files page [5]. Run `./run.sh` in Git Bash. |
 
 **Download digests.** Pharo publishes no checksums, so the SHA-256 digests in
 `pharo-env.sh` were computed with `shasum -a 256` on files downloaded from

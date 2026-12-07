@@ -1,0 +1,8 @@
+source: languages/scala/meta.yml
+source_sha: 86d57f28fb6162146e74e181a2322531db700142
+year_note: "Martin Odersky e seu grupo na EPFL projetaram o Scala a partir de 2001; o primeiro lançamento público foi em 2003; o Scala 3 foi anunciado em maio de 2021"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "Um Hello World em Scala tem uma linha, e mesmo assim o compilador ainda para um instante para admirá-lo antes."

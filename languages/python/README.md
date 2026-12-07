@@ -109,8 +109,63 @@ arrives. None of them needs a build step, because Python is interpreted
 All three categories planned for Python are implemented, so this page has
 no "why no <category>" section.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Python facts come from the 3.15.2 documentation. The [comparison page](../../docs/expressiveness.md) puts
+this language next to the others.
+
+**Good for:** many different classes of problems, with a standard library covering string processing, internet protocols, software engineering and operating system interfaces. The Python FAQ says: "Python is a high-level general-purpose programming language that can be applied to many different classes of problems." [1] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Created by Guido van Rossum at CWI in the early 1990s; first posted in February 1991 (see History) [1][2]. Current version: 3.15.2 [56]. License: "licensed under the Python Software Foundation License" [2]. Standard: not stated by official sources; the Reference is written "in English rather than formal specifications for everything except syntax and lexical analysis" [1]. |
+| 2 | Level of abstraction | In the Reference's words: "Objects are Python's abstraction for data. All data in a Python program is represented by objects or by relations between objects." [44] Assignment rebinds names and modifies mutable objects [47]. Expressions, simple statements and compound statements are separate chapters [46][47][48]. Whole-collection work: comprehensions [46], `functools.reduce` and `itertools` [53]. The documentation states no algebraic laws. |
+| 3 | Paradigms, execution, typing | "It supports multiple programming paradigms beyond object-oriented programming, such as procedural and functional programming." [1] "Python is an interpreted language, as opposed to a compiled one, though the distinction can be blurry because of the presence of the bytecode compiler." [49] "Python uses dynamic types." [50] Annotations are not enforced by the runtime; third-party tools may check them [52]. The documentation does not use the word "strong". |
+| 5 | Where it is used and why | "a high-level general-purpose programming language that can be applied to many different classes of problems" with "string processing", "internet protocols" and more [1]. See also Market usage today. |
+| 6 | What it can do | See "Use it when" below. |
+| 7 | Ecosystem | "Pip is the package installer for Python." [58] Governance: "based around a steering council" [57]. |
+| 8 | Teaching value | A student sees that "All data in a Python program is represented by objects" [44]. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources in the pages read. |
+| E2 Extension | Checked statically: no. "Python uses dynamic types." [50] Third-party tools may check annotations [52]. |
+| E3 Domain modeling | The runtime does not enforce annotations [52]. |
+| E4 Information hiding | The unit is the module, a file [51]. "Private instance variables that cannot be accessed except from inside an object don't exist in Python"; the convention is a leading underscore [51]. Name mangling exists for `__spam` [51]. |
+| E5 Notation | Names bind to objects; operators on user classes work through special methods: "This is Python's approach to operator overloading" [44]. The documentation states no element-wise array operators. |
+| E6 Concurrency | Threads, processes and `async`/`await` coroutines [54]. Threads share mutable objects. "the GIL limits the performance gains of threading when it comes to CPU-bound tasks" and free-threaded builds "can disable the GIL" but are not the default [54]. |
+| E7a Growing: vocabulary | User-defined operators on user types: yes [44]. Generics: yes in syntax (`def func[T](arg: T)`) [48], not enforced at run time [52]. Value types: not stated by official sources. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated in the Reference chapters read. |
+| E8 Price and escape hatches | "Interpreted languages typically have a shorter development/debug cycle than compiled ones, though their programs generally also run more slowly." [49] "It is impossible to know in advance which attribute will be referenced at runtime." [50] Escape hatches: `ctypes` ("allows calling functions in DLLs or shared libraries") [55] and native extension modules [49]. |
+
+**Scale of evidence:** reference-text cells come from the 3.15.2
+documentation.
+
+**Insights**
+
+1. Type-based dispatch (`functools.singledispatch`, special methods) lets a
+   new case and a new operation live in new files, but the runtime "does not
+   enforce function and variable type annotations" [52]. Our reading: a
+   forgotten case shows up only when the program reaches it.
+2. Threads share mutable objects by default. The glossary says the GIL makes
+   "critical built-in types such as dict" "implicitly safe against concurrent
+   access" [49]; the threading page says free-threaded builds can disable the
+   GIL [54]. That safety is a property of how the interpreter is built, not
+   of the language.
+3. The Reference does not mention macros, continuations or unification. Those
+   cells read "not stated"; they do not say Python cannot do them.
+
+**Use it when / avoid it when:** use it for "scripting and rapid application
+development in many areas on most platforms" [51]. Avoid it when CPU-bound
+work must use many threads in one process: "the GIL limits the performance
+gains of threading when it comes to CPU-bound tasks" [54]. The project
+states no "avoid" rule; the second part is the closest sourced limit.
+
 ## Sources
-1. General Python FAQ. Python Software Foundation. <https://docs.python.org/3/faq/general.html> (accessed 2026-10-30)
+
+1. General Python FAQ. Python Software Foundation. <https://docs.python.org/3/faq/general.html> (accessed 2026-10-30 and 2026-12-01)
 2. History and License. Python Software Foundation. <https://docs.python.org/3/license.html> (accessed 2026-10-30)
 3. A Brief Timeline of Python. Guido van Rossum, The History of Python (blog), 2009. <https://python-history.blogspot.com/2009/01/brief-timeline-of-python.html> (accessed 2026-10-30)
 4. Python 2.0. Python Software Foundation. <https://www.python.org/download/releases/2.0/> (accessed 2026-10-30)
@@ -123,3 +178,48 @@ no "why no <category>" section.
 11. Top Programming Languages 2025. IEEE Spectrum, 2025-09-23. <https://spectrum.ieee.org/top-programming-languages-2025> (accessed 2026-10-30)
 12. Octoverse 2024. GitHub. <https://github.blog/news-insights/octoverse/octoverse-2024/> (accessed 2026-10-30)
 13. Octoverse 2026. GitHub, 2026-10-28. <https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/> (accessed 2026-10-30)
+14. The Python Language Reference, 3. Data model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/datamodel.html> (accessed 2026-11-30)
+15. The Python Language Reference, 4. Execution model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/executionmodel.html> (accessed 2026-11-30)
+16. The Python Language Reference, 6. Expressions (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/expressions.html> (accessed 2026-11-30)
+17. The Python Language Reference, 7. Simple statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/simple_stmts.html> (accessed 2026-11-30)
+18. The Python Language Reference, 8. Compound statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/compound_stmts.html> (accessed 2026-11-30)
+19. Python glossary (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/glossary.html> (accessed 2026-11-30)
+20. Design and History FAQ (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/faq/design.html> (accessed 2026-11-30)
+21. The Python Tutorial, 6. Modules and 9. Classes (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/tutorial/index.html> (accessed 2026-11-30)
+22. typing: Support for type hints (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/typing.html> (accessed 2026-11-30)
+23. functools and itertools (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/functools.html> (accessed 2026-11-30)
+24. threading and queue (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/threading.html> (accessed 2026-11-30)
+25. ctypes: A foreign function library for Python (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/ctypes.html> (accessed 2026-11-30)
+26. Download Python. Python Software Foundation. <https://www.python.org/downloads/> (accessed 2026-11-30)
+27. PEP 13: Python Language Governance. Python Software Foundation. <https://peps.python.org/pep-0013/> (accessed 2026-11-30)
+28. pip documentation. Python Packaging Authority. <https://pip.pypa.io/en/stable/> (accessed 2026-11-30)
+29. The Python Language Reference, 3. Data model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/datamodel.html> (accessed 2026-11-30)
+30. The Python Language Reference, 4. Execution model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/executionmodel.html> (accessed 2026-11-30)
+31. The Python Language Reference, 6. Expressions (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/expressions.html> (accessed 2026-11-30)
+32. The Python Language Reference, 7. Simple statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/simple_stmts.html> (accessed 2026-11-30)
+33. The Python Language Reference, 8. Compound statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/compound_stmts.html> (accessed 2026-11-30)
+34. Python glossary (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/glossary.html> (accessed 2026-11-30)
+35. Design and History FAQ (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/faq/design.html> (accessed 2026-11-30)
+36. The Python Tutorial, 6. Modules and 9. Classes (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/tutorial/index.html> (accessed 2026-11-30)
+37. typing: Support for type hints (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/typing.html> (accessed 2026-11-30)
+38. functools and itertools (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/functools.html> (accessed 2026-11-30)
+39. threading and queue (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/threading.html> (accessed 2026-11-30)
+40. ctypes: A foreign function library for Python (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/ctypes.html> (accessed 2026-11-30)
+41. Download Python. Python Software Foundation. <https://www.python.org/downloads/> (accessed 2026-11-30)
+42. PEP 13: Python Language Governance. Python Software Foundation. <https://peps.python.org/pep-0013/> (accessed 2026-11-30)
+43. pip documentation. Python Packaging Authority. <https://pip.pypa.io/en/stable/> (accessed 2026-11-30)
+44. The Python Language Reference, 3. Data model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/datamodel.html> (accessed 2026-11-30)
+45. The Python Language Reference, 4. Execution model (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/executionmodel.html> (accessed 2026-11-30)
+46. The Python Language Reference, 6. Expressions (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/expressions.html> (accessed 2026-11-30)
+47. The Python Language Reference, 7. Simple statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/simple_stmts.html> (accessed 2026-11-30)
+48. The Python Language Reference, 8. Compound statements (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/reference/compound_stmts.html> (accessed 2026-11-30)
+49. Python glossary (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/glossary.html> (accessed 2026-11-30)
+50. Design and History FAQ (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/faq/design.html> (accessed 2026-11-30)
+51. The Python Tutorial, 6. Modules and 9. Classes (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/tutorial/index.html> (accessed 2026-11-30)
+52. typing: Support for type hints (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/typing.html> (accessed 2026-11-30)
+53. functools and itertools (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/functools.html> (accessed 2026-11-30)
+54. threading and queue (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/threading.html> (accessed 2026-11-30)
+55. ctypes: A foreign function library for Python (3.15.2 documentation). Python Software Foundation. <https://docs.python.org/3.15/library/ctypes.html> (accessed 2026-11-30)
+56. Download Python. Python Software Foundation. <https://www.python.org/downloads/> (accessed 2026-11-30)
+57. PEP 13: Python Language Governance. Python Software Foundation. <https://peps.python.org/pep-0013/> (accessed 2026-11-30)
+58. pip documentation. Python Packaging Authority. <https://pip.pypa.io/en/stable/> (accessed 2026-11-30)

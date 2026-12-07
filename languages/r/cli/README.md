@@ -89,8 +89,8 @@ The difference between the two commands:
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | R 4.6.2 from the Homebrew formula; `install.sh` and `run.sh --verify` run from a clean shell (`env -i`) |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew lists a bottle for Apple Silicon [4]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux; not run there |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; CRAN provides a Windows installer [8] |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` needs Homebrew, which Ubuntu does not have. To install R by hand, run `sudo apt install --no-install-recommends r-base` [9], then `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed with R 4.6.2 from the runner image. `install.sh` does not install R on Windows; CRAN provides a Windows installer [8]. WSL not verified. |
 
 ## Expected output
 Run this command in this folder:
@@ -114,3 +114,4 @@ Hello, World!
 6. `cat`: Concatenate and Print. R documentation, package base. R Core Team. <https://stat.ethz.ch/R-manual/R-patched/library/base/html/cat.html> (accessed 2026-11-11)
 7. R Installation and Administration, for R 4.6.2 (2026-10-29). R Core Team. CRAN. <https://cran.r-project.org/doc/manuals/r-release/R-admin.html> (accessed 2026-11-11)
 8. Download R-4.6.2 for Windows. CRAN. <https://cran.r-project.org/bin/windows/base/> (accessed 2026-11-11)
+9. Ubuntu Packages for R. CRAN. <https://cran.r-project.org/bin/linux/ubuntu/> (accessed 2026-11-25)

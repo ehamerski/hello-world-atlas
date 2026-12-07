@@ -91,8 +91,8 @@ projects use `build.zig`; this program does not need it.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-12) | Zig 0.17.0 from the official tarball; `install.sh`, `build.sh`, `run.sh`, and `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the pinned tarball is for Intel; the download index lists other tarballs [3]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | same: `install.sh` stops with a message; not run there |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; see the download page [4] |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | same: `install.sh` stops with a message. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Download the x86_64 Linux `tar.xz` from the download page [4], then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` downloads Zig only for macOS and Linux and stops on Windows. See the download page [4], or use the native route `winget install -e --id zig.zig` [6]. Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 Run these commands in this folder:
@@ -114,3 +114,4 @@ Hello, World!
 3. Zig download index (JSON): tarballs, SHA-256 digests, dates. Zig Software Foundation. <https://ziglang.org/download/index.json> (accessed 2026-11-12)
 4. Download & Documentation. Zig Software Foundation. <https://ziglang.org/download/> (accessed 2026-11-12)
 5. Zig standard library 0.17.0 (`std.process.Init`, `std.Io.File.writeStreamingAll`). Zig Software Foundation. <https://ziglang.org/documentation/0.17.0/std/> (accessed 2026-11-12)
+6. Getting Started. Zig Software Foundation. <https://ziglang.org/learn/getting-started/> (accessed 2026-11-25)

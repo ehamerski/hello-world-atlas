@@ -1,6 +1,6 @@
 ---
 source: languages/cpp/README.md
-source_sha: 91e72e13852d68e7096ffb05e904340069f6a241
+source_sha: e3e1917eeb02a39010ce443c58ae33a5187ca56b
 ---
 # C++
 
@@ -192,7 +192,66 @@ enquanto a cpp-httplib é um único cabeçalho.
 O C++ tem uma implementação em cada uma de suas três categorias, de modo
 que esta página não tem seção que explique uma categoria ausente.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos de C++ vêm do rascunho de trabalho do padrão ISO
+[12], da página inicial do padrão [5], da página inicial de Bjarne Stroustrup
+[15] e do FAQ dele [1], e das C++ Core Guidelines [14]. O rascunho é do
+próximo padrão (C++26), enquanto o padrão publicado é o C++23 [5]; não
+comparamos os dois textos, e o rascunho diz de si mesmo "This is not an ISO
+publication." A [página de comparação](../../docs/expressiveness.md) põe esta linguagem ao lado
+das outras.
+
+**Bom para:** programação de sistemas e áreas em que o hardware precisa ser tratado com eficácia, incluindo sistemas com recursos limitados e código fundamental e de infraestrutura. A página inicial do criador diz que C++ é "a general-purpose programming language with a bias towards systems programming" e "This includes many resource constrained systems and much foundational and infrastructure code." [15] Guia: [Sistemas e embarcados](../../docs/which-language.md#systems-and-embedded).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | Criada por Bjarne Stroustrup: "I started work on what became C++ in 1979." [1] A primeira implementação comercial veio em outubro de 1985 [1]. Padrão: ISO/IEC 14882; "The current ISO C++ standard is C++23" [5]. Versão e licença: a linguagem não tem uma implementação única, portanto não declaradas pelas fontes oficiais. |
+| 2 | Nível de abstração | Nas palavras do criador: "C++ is a language for defining and using light-weight abstractions." [15] O padrão descreve "a parameterized nondeterministic abstract machine." [12] Variáveis são armazenamento: os operadores de atribuição "All require a modifiable lvalue as their left operand" [12]. Instruções e expressões são separadas; "Most statements are expression statements" [12]. Operações sobre coleções inteiras são recursos de biblioteca, como `valarray` [12]. O padrão não declara leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "C++ is a multi-paradigm programming language that supports Object-Oriented and other useful styles of programming." [1] O rascunho descreve "translation" e não usa a palavra "compiled" (nossa leitura: compilada). Ele define um tipo estático e um tipo dinâmico, então a verificação é ambas (nossa leitura) [12]. Não usa a palavra "strong", e permite comportamento indefinido: "behavior for which this document imposes no requirements" [12]. A dedução de tipo por placeholder (`auto`) dá inferência local [12]. |
+| 5 | Onde é usada e por quê | "There are too many C++ users to effectively count them, but the number is in the millions." [1] Essa é a declaração do autor, não uma pesquisa. Ver também Importância antes e agora. |
+| 7 | Ecossistema | As fontes lidas não nomeiam nenhum gerenciador de pacotes. A biblioteca padrão faz parte do rascunho [12]. Governança: o comitê ISO WG21 [13]. |
+| 8 | Valor didático | O estudante vê uma regra da linguagem que torna uma corrida de dados "undefined behavior" [12]. |
+| 9 | Hello World | Implementações [cli](cli/), [desktop](desktop/) e [web](web/) (ver Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Uma variante está na biblioteca, não no núcleo: "A variant object holds and manages the lifetime of a value." [12] |
+| E2 Extensão | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E4 Ocultação de informação | As unidades são a classe, o namespace e o módulo [12]. Membros podem ser privados, protegidos ou públicos: membros privados "can be named only by members and friends of the class in which it is declared" [12]. Se uma representação pode ser mantida fora de um header: não declarado pelas fontes oficiais nas páginas lidas. |
+| E5 Notação | Operadores sobre tipos de classe são definíveis pelo usuário: "An operator function is said to implement the operator named in its operator-function-id." [12] O trabalho com arrays inteiros é uma biblioteca, `valarray` [12]; o núcleo não tem operadores de array elemento a elemento nas páginas lidas. |
+| E6 Concorrência | Threads de memória compartilhada vindas da biblioteca, com mutexes e atômicos [12]. Estado nomeado e concorrência são combinados, e a linguagem avisa: "Any such data race results in undefined behavior" [12]. As Core Guidelines recomendam: "If you don't share writable data, you can't have a data race." [14] |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: sim [12]. Novos símbolos de operador: não declarado pelas fontes oficiais. Genéricos: sim, "A template defines a family of classes, functions, or variables" [12]. Tipos de valor: sim (nossa leitura: objetos de classe são valores; o rascunho define "trivially copyable types" [12]). |
+| E7b Crescimento: regras de significado | O pré-processador com macros [12] e templates com concepts [12]. As Core Guidelines desaconselham usar macros para manipulação de texto de programa (regra ES.30) [14]. |
+| E8 Preço e válvulas de escape | Custo: o comportamento indefinido é permitido (E6). "Trying to ignore or defeat the C++ type system is a most frustrating experience." [1] As Core Guidelines declaram um objetivo de projeto: "what you don't use, you don't pay for" [14]. Saída de emergência: a ligação de linguagem (language linkage) com outras linguagens [12]; as páginas do rascunho lidas não usam a palavra "unsafe". |
+
+**Escala de evidência:** as células de texto de referência vêm de [12] (um
+rascunho, lido em 2026-11-30), [5], [13], [14], [15] e [1].
+
+**Percepções**
+
+1. O padrão coloca a penalidade para estado gravável compartilhado sem locks
+   na linguagem ("results in undefined behavior" [12]), enquanto os padrões
+   seguros são recursos de biblioteca como `mutex` e `atomic` [12]. Nossa
+   leitura: a linguagem deixa estado atualizável e threads serem combinados
+   sem verificação.
+2. Variantes com tag estão na biblioteca (`variant` [12]), não no núcleo.
+3. "If what you are looking for is something that forces you to do things in
+   exactly one way, C++ isn't it." [1] Nossa leitura: isso combina com a
+   impressão digital ampla, com registros, closures, exceções, herança e
+   macros, tudo no padrão.
+
+**Use quando / evite quando:** use quando o hardware precisa ser tratado com
+eficácia: "It has significant strengths in areas where hardware must be
+handled effectively and there are significant complexity to cope with." [15]
+Evite quando você quer uma única forma imposta de trabalhar: "There is no one right
+way to write every program" [1]. O projeto não declara nenhum não-objetivo; a
+segunda parte é o limite mais próximo com fonte.
+
 ## Fontes
+
 1. Bjarne Stroustrup's FAQ (When was C++ invented?, Why did you invent C++?, Where did the name "C++" come from?, Is C++ an Object-Oriented language?, What is the difference between C and C++?). Bjarne Stroustrup. <https://www.stroustrup.com/bs_faq.html> (acessado em 2026-11-01)
 2. Language Standards Supported by GCC (C++ Language: C++98 to C++23). GCC, the GNU Compiler Collection. <https://gcc.gnu.org/onlinedocs/gcc/Standards.html> (acessado em 2026-11-01)
 3. ISO/IEC JTC1/SC22/WG21 - The C++ Standards Committee. WG21. <https://www.open-std.org/jtc1/sc22/wg21/> (acessado em 2026-11-01)
@@ -204,3 +263,7 @@ que esta página não tem seção que explique uma categoria ausente.
 9. 2026 Stack Overflow Developer Survey: admired and desired languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/da-language> (acessado em 2026-11-01)
 10. C++ working draft, [basic.start.main] (main function). ISO/IEC JTC1/SC22/WG21 draft, HTML edition. <https://eel.is/c++draft/basic.start.main> (acessado em 2026-11-01)
 11. `qtbase` (Homebrew formula: version and bottles). Homebrew. <https://formulae.brew.sh/formula/qtbase> (acessado em 2026-11-01)
+12. Draft C++ Standard (rascunho de trabalho da ISO/IEC 14882, edição HTML, gerado em 2026-08-23). ISO/IEC JTC1/SC22/WG21 draft. <https://eel.is/c++draft/> (acessado em 2026-11-30)
+13. The Committee. Standard C++ Foundation (isocpp.org). <https://isocpp.org/std/the-committee> (acessado em 2026-11-30)
+14. C++ Core Guidelines. Bjarne Stroustrup and Herb Sutter (eds.). <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines> (acessado em 2026-11-30)
+15. The C++ Programming Language (home page). Bjarne Stroustrup. <https://www.stroustrup.com/C++.html> (acessado em 2026-11-30 e 2026-12-01)

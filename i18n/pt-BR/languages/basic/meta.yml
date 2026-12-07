@@ -1,5 +1,5 @@
 source: languages/basic/meta.yml
-source_sha: 5ed8fcefa1dcc9990d9941abef711fc09116709c
+source_sha: 47a0df48e5c70dd3cf72cfe4c6038d739bf6a6c3
 categories:
   - folder: "cli"
     run: "imprime `Hello, World!`"

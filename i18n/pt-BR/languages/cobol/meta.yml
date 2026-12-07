@@ -1,5 +1,5 @@
 source: languages/cobol/meta.yml
-source_sha: bb5fe2724688a74ee0f2a099a1a251ccba4e17f2
+source_sha: 1c722e7a7071d993a3928a5c750cc88b338a7b54
 year_note: "reunião no Pentágono e CODASYL em maio de 1959; relatório COBOL-60 publicado em abril de 1960"
 categories:
   - folder: "cli"

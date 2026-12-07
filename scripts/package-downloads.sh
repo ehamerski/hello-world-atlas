@@ -34,7 +34,7 @@
 # USAGE:
 #   scripts/package-downloads.sh                    # into site/public/downloads
 #   scripts/package-downloads.sh dist/downloads     # into another folder
-#   REF=v1.0.0 scripts/package-downloads.sh         # from another commit or tag
+#   REF=vX.Y.Z scripts/package-downloads.sh         # from another commit or tag
 # The ZIPs are build output: they are git-ignored and never committed.
 
 set -eu

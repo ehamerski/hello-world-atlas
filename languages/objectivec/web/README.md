@@ -113,8 +113,8 @@ source compiles with different linker flags. Source: [GNUstep](https://www.gnust
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | Clang 21.0.0, Foundation via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; universal binary |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | GNUstep (`apt-get install gnustep-devel`) |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | GNUstep (`apt-get install gnustep-devel`). Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Then run `./build.sh` and `./run.sh`; see [6] for the package. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL. Install WSL with `wsl --install` in an administrator PowerShell [7], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
 
 ## Expected output
 
@@ -142,3 +142,5 @@ The browser shows: **Hello, World!**
 3. HTTP/1.1 response format. RFC 9110. <https://www.rfc-editor.org/rfc/rfc9110> (accessed 2026-11-10)
 4. GNUstep — open-source Cocoa. <https://www.gnustep.org/> (accessed 2026-11-10)
 5. Clang compiler user manual. LLVM Project. <https://clang.llvm.org/docs/UsersManual.html> (accessed 2026-11-10)
+6. Package `gnustep-devel` (trixie). Debian. <https://packages.debian.org/stable/gnustep-devel> (accessed 2026-11-25)
+7. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

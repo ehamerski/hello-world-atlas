@@ -1,6 +1,6 @@
 ---
 source: languages/perl/README.md
-source_sha: fa721119981a0507343ae0212dbe14cc0cd25b40
+source_sha: 150a8df3cbafe9523e974ef93f4ed98988c51e93
 ---
 # Perl
 
@@ -116,9 +116,91 @@ diferença de esforço está na pasta desktop, que compila o Tcl.pm durante o
 As três categorias previstas para o Perl estão implementadas, de modo que
 esta página não tem uma seção "por que não há <categoria>".
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos sobre o Perl vêm das páginas do manual do Perl
+5.44.0 em perldoc.perl.org [2] [3] [7] [8] [9] [10] [11] [12] [13] [14] [15]
+[16] [17] [18] [19] [20] [21] [22] [23] e das páginas do perl.org
+[1] [6]. As páginas sobre expressões regulares não foram lidas; portanto, "não
+declarado" significa "não encontrado nas páginas lidas". A
+[página de comparação](../../docs/expressiveness.md) coloca esta linguagem ao
+lado das outras.
+
+**Bom para:** administração de sistemas, trabalho com texto e programação web, nas palavras do projeto: "Perl's process, file, and text manipulation facilities make it particularly well-suited for tasks involving quick prototyping, system utilities, software tools, system management tasks, database access, graphical programming, networking, and web programming." [2] Guia: [Engenharia de software, do simples ao complexo](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Back end web](../../docs/which-language.md#web-back-end).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "Perl is a high-level programming language with an eclectic heritage written by Larry Wall and a cast of thousands." [2] Os registros de histórico listam "Larry 1.000 1987-Dec-18" [3]. Versão atual: "currently 5.44.0" [6]. Licença: "Perl is Open Source software, licensed under its Artistic License, or the GNU General Public License (GPL)." [1] Padrão: não declarado pelas fontes oficiais; foram pesquisadas a página sobre (about), o FAQ, a página de download e a página de políticas. Veja História [3]. |
+| 2 | Nível de abstração | "All data in Perl is a scalar, an array of scalars, or a hash of scalars." [9] Os programas são sequências de instruções: "A Perl program consists of a sequence of declarations and statements which run from the top to the bottom." [10] As instruções são separadas dos valores: "The return value of a for loop is unspecified and may change without notice. Do not rely on it." [10] Trabalho sobre coleções inteiras: `map` "Evaluates the BLOCK or EXPR for each element of LIST (locally setting $_ to each element) and composes a list of the results of each such evaluation." [19] O manual não declara leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "Supports object-oriented, procedural and functional programming." [1] "After locating your program, Perl compiles the entire program to an internal form." [7] O FAQ diz que o Perl é "frequently (but not always, and certainly not by definition) an interpreted language" [2]. As variáveis não têm tipo declarado: "There's no place to declare a scalar variable to be of type 'string', type 'number', type 'reference', or anything else." [9] As páginas lidas não dizem "static", "dynamic" nem "strong" para o Perl e não descrevem inferência de tipos. |
+| 5 | Onde é usada e por quê | "Perl is a general-purpose programming language originally developed for text manipulation and now used for a wide range of tasks including system administration, web development, network programming, GUI development, and more." [8] Números de adoção: veja Uso de mercado hoje. |
+| 7 | Ecossistema | "There are over 42,000 open source modules available from the Comprehensive Perl Archive Network (CPAN)." [1] "The core, the standard Perl library, the optional modules, and the documentation you're reading now were all written by volunteers." [2] Governança: "This document is the master document which records all written policies about how the Perl 5 Porters collectively develop and maintain the Perl core." [23] |
+| 8 | Valor didático | Nossa leitura: o estudante vê que um escalar do Perl guarda um número, uma string ou uma referência sem tipo declarado [9], e que um objeto é uma estrutura de dados simples à qual se dá uma classe [13], o que um Hello World de uma linha não mostra. |
+| 9 | Hello World | implementações [cli](cli/), [desktop](desktop/) e [web](web/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais como contagem de arquivos editados. Pesquisadas as páginas sobre objetos [13], módulos [14], sobrecarga de operadores [15] e classes [22]. |
+| E2 Extensão | Não declarado pelas fontes oficiais se um caso esquecido é encontrado antes da execução. Pesquisadas as mesmas páginas. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais que estados ilegais sejam rejeitados antes da execução. Os escalares não têm tipo: "In general, conversion from one form to another is transparent." [9] A sintaxe de classes é marcada: "This feature is still experimental and very incomplete." [22] Variantes marcadas (tipos soma) foram procuradas e não encontradas. |
+| E4 Ocultação de informação | A unidade é o pacote: "In perl namespaces are called 'packages' and the package declaration tells the compiler which namespace to prefix to our variables and unqualified dynamic names." [14] As variáveis léxicas são ocultadas pelo escopo: "any lexically scoped variable is considered to be part of that lexical-scope, and does not have a 'fully qualified form'." [14] Os objetos não são ocultados pela linguagem: "Perl does not ensure or enforce encapsulation in any way." [13] |
+| E5 Notação | O contexto decide o que uma operação retorna: "Perl is a contextually polymorphic language" [9]. O trabalho sobre coleções inteiras usa funções embutidas como `map` [19]. Os operadores podem ser sobrecarregados para uma classe [15]. Sobre estilo: "The language is intended to be practical (easy to use, efficient, complete) rather than beautiful (tiny, elegant, minimal)." [8] |
+| E6 Concorrência | "each thread runs in its own Perl interpreter, and any data sharing between threads must be explicit." [17] "all variables are, by default, thread local." [16] "This module provides thread-safe FIFO queues that can be accessed safely by any number of threads." [18] Aviso: "The 'interpreter-based threads' provided by Perl are not the fast, lightweight system for multitasking that one might expect or hope for." [16] |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: sim, para operadores existentes: "This pragma allows overloading of Perl's operators for a class." [15] Genéricos: não declarado pelas fontes oficiais. Tipos de valor: não declarado. As palavras do usuário parecem nativas: "Perl supports a very limited kind of compile-time argument checking using function prototyping." [11] |
+| E7b Crescimento: regras de significado | Filtros de código-fonte: "Source filters alter the program text of a module before Perl sees it, much as a C preprocessor alters the source text of a C program before the compiler sees it." [20] Nenhum outro sistema de macros é declarado nas páginas lidas. |
+| E8 Preço e válvulas de escape | "Threads are implemented in a way that makes them easy to misuse." [16] "If you find that you need to speed up a specific part of a Perl application (not something you often need) you may want to use C, but you can access this from your Perl code with perlxs." [2] Válvula de escape: "This is the reference manual for the XS language." [21] e "Perl interfaces with external C/C++ libraries through XS or SWIG." [1] |
+
+**Escala de evidência:** todas as células vêm das páginas do manual do Perl
+5.44.0 e das páginas do perl.org listadas acima, lidas em 2026-12-01. Doze das
+25 células de conceito são "não declarado pelas fontes oficiais".
+
+**Percepções**
+
+1. "Objects are merely Perl data structures (hashes, arrays, scalars,
+   filehandles, etc.) that have been explicitly associated with a particular
+   class." [13] Nossa leitura: um Hello World não mostra objetos, e o Perl os
+   constrói a partir de dados simples, sem ocultação imposta.
+2. As threads do Perl começam sem nada compartilhado: "by default, results in no data
+   or state information being shared between threads" [16]. Nossa leitura:
+   isso é o inverso de compartilhado por padrão, e o projeto ainda avisa que
+   elas "not the fast, lightweight system for multitasking that one might
+   expect or hope for" [16].
+3. "In general, conversion from one form to another is transparent." [9] Nossa
+   leitura: sem tipo escalar declarado, o mesmo valor serve como string ou
+   como número, conforme o operador.
+
+**Use quando / evite quando:** use para tarefas de texto, de sistema e de web: "Perl's
+process, file, and text manipulation facilities make it particularly
+well-suited for tasks involving quick prototyping, system utilities,
+software tools, system management tasks, database access, graphical
+programming, networking, and web programming." [2] O projeto nomeia um caso
+para não usá-lo: "One good reason is when you already have an existing
+application written in another language that's all done (and done well), or
+you have an application language specifically designed for a certain task
+(e.g. prolog, make)." [2]
+
 ## Fontes
 1. About Perl. perl.org. <https://www.perl.org/about.html> (acessado em 2026-11-04)
 2. perlfaq1: General Questions About Perl. Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlfaq1> (acessado em 2026-11-04)
 3. perlhist: the Perl history records. Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlhist> (acessado em 2026-11-04)
 4. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (acessado em 2026-11-04)
 5. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (acessado em 2026-11-04)
+6. Download Perl. perl.org. <https://www.perl.org/get.html> (acessado em 2026-12-01)
+7. `perlrun`: how to execute the Perl interpreter (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlrun> (acessado em 2026-12-01)
+8. `perlintro`: a brief introduction and overview of Perl (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlintro> (acessado em 2026-12-01)
+9. `perldata`: Perl data types (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perldata> (acessado em 2026-12-01)
+10. `perlsyn`: Perl syntax (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlsyn> (acessado em 2026-12-01)
+11. `perlsub`: Perl subroutines (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlsub> (acessado em 2026-12-01)
+12. `perlref`: Perl references and nested data structures (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlref> (acessado em 2026-12-01)
+13. `perlobj`: Perl object reference (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlobj> (acessado em 2026-12-01)
+14. `perlmod`: Perl modules, packages and symbol tables (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlmod> (acessado em 2026-12-01)
+15. overload: package for overloading Perl operations (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/overload> (acessado em 2026-12-01)
+16. threads: Perl interpreter-based threads (threads 2.45). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/threads> (acessado em 2026-12-01)
+17. `perlthrtut`: tutorial on threads in Perl (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlthrtut> (acessado em 2026-12-01)
+18. Thread::Queue: thread-safe queues (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/Thread::Queue> (acessado em 2026-12-01)
+19. `perlfunc`: Perl builtin functions (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlfunc> (acessado em 2026-12-01)
+20. `perlfilter`: source filters (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlfilter> (acessado em 2026-12-01)
+21. `perlxs`: XS language reference manual (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlxs> (acessado em 2026-12-01)
+22. `perlclass`: Perl class syntax reference (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlclass> (acessado em 2026-12-01)
+23. `perlpolicy`: Perl development policies (Perl 5.44.0 documentation). Perl 5 porters, perldoc.perl.org. <https://perldoc.perl.org/perlpolicy> (acessado em 2026-12-01)

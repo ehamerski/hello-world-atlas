@@ -28,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to package (e.g. v2.0.0)'
+        description: 'Existing tag to package (e.g. vX.Y.Z)'
         required: true
         type: string
 
@@ -51,7 +51,7 @@ jobs:
         run: REF="$TAG" scripts/package-downloads.sh dist/downloads
       - name: Take the release notes from CHANGELOG.md
         run: |
-          # v2.0.0 -> the lines after "## [2.0.0]" up to the next "## [".
+          # vX.Y.Z -> the lines after "## [X.Y.Z]" up to the next "## [".
           mkdir -p dist
           awk -v head="## [${TAG#v}]" '
             /^## \[/ { p = (index($0, head) == 1); next }

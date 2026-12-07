@@ -119,8 +119,8 @@ this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Temurin 21.0.8, Clojure CLI 1.12.6.1673 (Clojure 1.12.6), Ring 1.15.6, Jetty 12.1.14. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). `clojure -P` downloads Ring and Jetty. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). `clojure -P` downloads Ring and Jetty. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). `clojure -P` downloads Ring and Jetty. To install by hand, run `curl -L -O https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh`, then `chmod +x linux-install.sh` and `sudo ./linux-install.sh` [7]. Java 21 comes from `sudo apt-get install -y openjdk-21-jdk`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). `clojure -P` downloads Ring and Jetty. WSL not verified; it behaves like Linux. The Clojure guide recommends WSL (then follow the Linux steps) or the clj-msi installer [7]. Java 21 comes from `winget install --id EclipseAdoptium.Temurin.21.JDK -e`. |
 
 ## Expected output
 `./run.sh --verify` printed, on 2026-11-04 (the three `SLF4J` lines come
@@ -159,3 +159,4 @@ while the server ran.)
 4. The Ring Specification (SPEC.md). ring-clojure, GitHub. <https://github.com/ring-clojure/ring/blob/master/SPEC.md> (accessed 2026-11-04)
 5. `ring.adapter.jetty/run-jetty` source and docstring (options `:host`, `:port`, `:join?`). ring-clojure, GitHub. <https://github.com/ring-clojure/ring/blob/master/ring-jetty-adapter/src/ring/adapter/jetty.clj> (accessed 2026-11-04)
 6. ring/ring-core (latest version 1.15.6). Clojars. <https://clojars.org/ring/ring-core> (accessed 2026-11-04)
+7. Install Clojure. clojure.org. <https://clojure.org/guides/install_clojure> (accessed 2026-11-25)

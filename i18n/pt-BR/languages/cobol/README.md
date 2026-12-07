@@ -1,6 +1,6 @@
 ---
 source: languages/cobol/README.md
-source_sha: 1b528c6af1334511d7495fc1ad8f1b79ab389012
+source_sha: 6facf3220928fa0970754ea75b32c824162a75a7
 ---
 # COBOL
 
@@ -171,6 +171,67 @@ databases and generating reports" [3] (tradução livre: "tarefas de
 processamento em lote, como o processamento de transações financeiras, o
 gerenciamento de bancos de dados e a geração de relatórios").
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos sobre o COBOL vêm do GnuCOBOL Programmer's Guide
+[11], da página inicial do GnuCOBOL [8], do FAQ [4] e do manual [12], da
+entrada de catálogo do padrão ISO [7] e da página da IBM sobre COBOL [3]. O
+texto do padrão ISO é pago e não foi lido, portanto "definido pela linguagem"
+abaixo significa "conforme o guia do GnuCOBOL documenta". A lista de mudanças
+do compilador no guia termina no GnuCOBOL 3.1, enquanto este repositório usa
+a versão 3.2, de modo que recursos acrescentados na 3.2 podem estar ausentes.
+"Não declarado" significa "não encontrado nas páginas lidas".
+A [página de comparação](../../docs/expressiveness.md) coloca esta linguagem
+ao lado das outras.
+
+**Bom para:** processamento de dados empresariais, nas palavras do projeto: "it was designed to solve business problems" [11] Guia: [Sistemas legados e comerciais](../../docs/which-language.md#legacy-and-business-systems).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "COBOL was developed by a consortium of government and business organizations called the Conference on Data Systems Languages (CODASYL), which formed in 1959." [3] "COBOL, first introduced to the programming public in 1959, was the very first programming language to become standardized (in 1960)." [11] O catálogo lista a ISO/IEC 1989:2023 como o padrão atual [7]: "This document specifies the syntax and semantics of COBOL." [7] O compilador usado aqui: "GnuCOBOL 3.2 - Latest release Released 28 July 2023" [8]. Licença da linguagem: não declarado pelas fontes oficiais. |
+| 2 | Nível de abstração | "Its purpose is to promote a high degree of machine independence to permit the use of COBOL on a variety of data processing systems." [7] O estado vive em itens de dados: "The Simple MOVE statement moves a specific value to one or more receiving data items." [11] Trabalho sobre coleções inteiras: "Finally, COBOL has the ability to perform in-place sorts of the data that is found in a table." [11] O guia não declara leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "COBOL's imperative, procedural and (in its newer iterations) object-oriented configuration serves as the foundation for more than 40% of all online banking systems." [3] Os programas são traduzidos para C e depois compilados: "The GnuCOBOL compiler generates C code from your COBOL programs; that C code is then automatically compiled and linked using your system's C compiler (typically, but not limited to, gcc )." [11] Os itens de dados são declarados: "The picture clause defines the class (numeric, alphabetic or alphanumeric), size and format of the data that may be contained by the data item being defined." [11] Verificação estática ou dinâmica, tipagem forte ou fraca e inferência de tipos: não declarado pelas fontes oficiais. |
+| 5 | Onde é usada e por quê | "One of COBOL's biggest strengths is its strong support for large-precision fixed-point decimal calculations, a feature not necessarily native to many traditional programming languages." [3] "Although COBOL is considered a legacy system, many government and private sector organizations continue to use it to run financial, administrative and business applications." [3] Números de adoção: veja Uso de mercado hoje. |
+| 7 | Ecossistema | Gerenciador de pacotes: não declarado pelas fontes oficiais. Documentação: "This is a programming aid and technical reference for the GnuCOBOL COBOL compiler." [4] "OpenCOBOL became GNU Cobol on September 27th, 2013, officially dubbed a GNU package." [4] "GnuCOBOL fully supports much of the ANSI 85 standard for COBOL (the only major exclusion is the Communications Module)" [11] |
+| 8 | Valor didático | Nossa leitura: o estudante vê que os dados são descritos por hierarquia e por picture em vez de nomes de tipos [11], que a falha aritmética é algo que o programa precisa optar por capturar [11], e que o COPY edita o texto-fonte enquanto o copia [11], o que um Hello World de uma linha não mostra. |
+| 9 | Hello World | implementação [cli](cli/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais como contagem de lugares editados. Pesquisados os capítulos do guia sobre dados, procedimentos e subprogramas, o FAQ e o manual [11] [4] [12]. |
+| E2 Extensão | Não declarado pelas fontes oficiais se um caso esquecido é encontrado antes da execução. Pesquisadas as mesmas páginas. |
+| E3 Modelagem de domínio | "COBOL introduced the concept of structured data." [11] "GnuCOBOL data items, like those of other COBOL implementations, are described in a hierarchical manner." [11] Variantes etiquetadas, subtipagem e genéricos foram procurados e não encontrados. |
+| E4 Ocultação de informação | "Simply stated, a Subprogram is a program that is invoked by another program; the subprogram performs whatever its designed operations are and - when complete - typically returns control back to the program that invoked it." [11] Compartilhar dados é opcional: "Another way in which a data item may be shared between a calling program ( A ) and a called program ( B ) is by defining the data item in the calling program and attaching the GLOBAL (see GLOBAL ) clause to it so that it may be used within the called program." [11] Níveis de visibilidade como privado ou público: não declarado pelas fontes oficiais. |
+| E5 Notação | "Using programs that, for the most part, are much more self-documenting than would be the case with any other programming language." [11] "When corresponding matches are established, the effect of a MOVE CORRESPONDING on those matches will be as if a series of individual MOVE s were done - one for each match." [11] Operadores definidos pelo usuário e aritmética sobre tabelas inteiras: não declarado pelas fontes oficiais. |
+| E6 Concorrência | Não declarado como um modelo de linguagem de tarefas ou threads. O acesso concorrente é tratado para arquivos: "Multiple program concurrent access is dealt with in two ways - file sharing and record locking." [11] "Not all GnuCOBOL implementations support file sharing and record-locking options." [11] Se estado nomeado junto com concorrência é arriscado: não declarado pelas fontes oficiais. |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário: não declarado pelas fontes oficiais. Genéricos: não declarado. Tipos de valor: não declarado. Palavras do usuário com aparência de palavras nativas: em parte: "User-written functions (see Subprogram Types) never require the FUNCTION keyword when they are executed" [11]. |
+| E7b Crescimento: regras de significado | Substituição de texto: "The REPLACE statement provides a mechanism for changing all or part of one or more GnuCOBOL statements." [11] A instrução COPY "can edit the imported source code as it is being copied." [11] Nenhum mecanismo que estenda a própria gramática é declarado. |
+| E8 Preço e válvulas de escape | "Field size overflow conditions occur silently, usually without any runtime messages being generated, even though such events rarely lend themselves to generating correct results." [11] Válvula de escape: "The upcoming sections deal the issues pertaining to calling C language programs from GnuCOBOL programs, and vice versa." [11] Sobre velocidade, o guia afirma: "Effortlessly providing arithmetic accuracy to 31 digits, with performance approaching that of well-written assembly-language programs." [11] |
+
+**Escala de evidência:** todas as células vêm do guia do GnuCOBOL e das páginas
+do projeto listadas acima, lidas de novo em 2026-12-02 (a lista de Fontes dá as datas do primeiro
+acesso da maioria das páginas). Dezenove das 25 células de
+conceito são "não declarado pelas fontes oficiais".
+
+**Percepções**
+
+1. "The principle of structured data in COBOL is based on the idea of being able to group related and contiguously-allocated data items together into a single aggregate data item, called a Group Item." [11]
+   Nossa leitura: os dados são descritos como uma hierarquia com pictures, e o
+   registro vem antes de qualquer nome de tipo.
+2. "Field size overflow conditions occur silently, usually without any runtime messages being generated, even though such events rarely lend themselves to generating correct results." [11]
+   Nossa leitura: o programa precisa pedir para ser avisado, com uma cláusula
+   ON SIZE ERROR, quando um resultado aritmético não cabe.
+3. "The REPLACE statement provides a mechanism for changing all or part of one or more GnuCOBOL statements." [11]
+   Nossa leitura: a reutilização é feita editando o texto-fonte, por meio de
+   COPY e REPLACE, em vez de tipos ou objetos.
+
+**Use quando / evite quando:** use para processamento de dados empresariais: "it was
+designed to solve business problems" [11] O projeto não declara nenhum não
+objetivo; o limite mais próximo é: "Some functionality of the language, dealing with the sharing
+of files between concurrently executing GnuCOBOL programs and record locking on
+certain types of files, is sacrificed" nas compilações para Windows [11]
+
 ## Fontes
 1. FIPS PUB 21-2, COBOL (ANSI X3.23-1985, ISO 1989-1985), Appendix "Development of COBOL". National Institute of Standards and Technology, 1986. <https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub21-2.pdf> (acessado em 2026-11-01)
 2. FIPS PUB 21-1, COBOL (ANSI X3.23-1974), Appendix "History of COBOL". National Institute of Standards and Technology. <https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub21-1.pdf> (acessado em 2026-11-01)
@@ -183,3 +244,4 @@ gerenciamento de bancos de dados e a geração de relatórios").
 9. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (acessado em 2026-11-01)
 10. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (acessado em 2026-11-01)
 11. GnuCOBOL Programmer's Guide (SCREEN SECTION). Gary L. Cutler. <https://gnucobol.sourceforge.io/HTML/gnucobpg.html> (acessado em 2026-11-01)
+12. GnuCOBOL Manual. GnuCOBOL project. <https://gnucobol.sourceforge.io/doc/gnucobol.html> (acessado em 2026-12-02)

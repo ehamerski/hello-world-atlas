@@ -85,6 +85,64 @@ differences are the platform: a macOS window (desktop) and a full-screen iOS
 app that needs full Xcode and an iOS Simulator (mobile-ios). Command Line
 Tools alone build the macOS version only.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Swift facts come from The Swift Programming Language
+[16] (the book, updated for Swift 6.4), the swift.org pages [17] [18], a
+Swift Evolution proposal [19] and the package manager documentation [20].
+The documents describe Swift 6.4.
+The [comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** systems programming, mobile and desktop apps, and cloud services. The About Swift page says Swift is "Suitable for everything from systems programming, through mobile and desktop apps, to cloud services." [17] Guide: [Mobile and desktop apps](../../docs/which-language.md#mobile-and-desktop-apps), [Systems and embedded](../../docs/which-language.md#systems-and-embedded).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Creator and first-release year: not stated by the book or the swift.org pages read; see History for the dated announcements [1][3]. Current version: 6.4.3 [17]; "Swift 6.4 ... Released 2026-09-15" [18]. License: "Apache License Version 2.0" with a runtime library exception [21]. Standard: none stated; the book is the language reference and the language evolves through proposals [18]. |
+| 2 | Level of abstraction | In the book's words: "Swift code is compiled and optimized to get the most out of modern hardware." [16] Variables are named values: "You declare constants with the let keyword and variables with the var keyword." [16] Statements and expressions are separate: "Simple statements are the most common and consist of either an expression or a declaration." [16] Whole-collection work is in the library: "Functional programming patterns, e.g., map and filter" [17]. The pages read state no algebraic laws. |
+| 3 | Paradigms, execution, typing | The pages name no paradigm list; they describe structures with methods, closures, generics, functional patterns and classes with inheritance [17]. Compiled [16]. "This kind of checking makes Swift a type-safe language." [16] "Values of one type are never implicitly converted to another type." [16] The book does not use the word "strongly". Inference: "Swift can almost always infer the type to be used for that constant or variable" [16] (our reading: local). |
+| 5 | Where it is used and why | "Suitable for everything from systems programming, through mobile and desktop apps, to cloud services." [17] See also Importance then and now. |
+| 7 | Ecosystem | "The Swift Package Manager lets you share your code as a package, depend on and use other shared packages, as well as build, test, document, and run your code." [20] Governance: "Swift is growing and evolving, guided by a community-driven process referred to as the Swift evolution process." [18] |
+| 8 | Teaching value | Not stated by official sources in the pages read. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/), [mobile-ios](mobile-ios/) and [web](web/) implementations (see Implementations).  |
+
+| Question | Answer |
+|---|---|
+| E1 Locality |  "Enumerations similar to these are known as discriminated unions, tagged unions, or variants in other programming languages." [16] |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling |  The proposal says: "An instance of a noncopyable type always has unique ownership, unlike normal Swift types which can be freely copied." [19] |
+| E4 Information hiding | "Swift's access control model is based on the concept of modules, source files, and packages." [16] "Swift provides six different access levels for entities within your code." [16]: open, public, package, internal, `fileprivate` and private. "This feature enables you to hide the implementation details of your code, and to specify a preferred interface through which that code can be accessed and used." [16] |
+| E5 Notation | "Swift makes it easy to provide tailored implementations of these operators and to determine exactly what their behavior should be for each type you create." [16] Custom operators with their own symbols can be declared [16].  |
+| E6 Concurrency | "Swift has built-in support for writing asynchronous and parallel code in a structured way." [16] The book says: "When you use the language-level support for concurrency, Swift detects and prevents data races, and most data races produce a compile-time error." [16] It also says some races "can't be detected until your code is running" [16].  |
+| E7a Growing: vocabulary | User-defined operators on user types: yes, including new operator symbols [16]. Generics: yes [16]. Value types: yes, "All structures and enumerations are value types in Swift." [16] The basic types are library types you can extend: "named types, defined and implemented in the Swift standard library using structures" [16]. |
+| E7b Growing: rules of meaning | Macros: "Macros transform your source code when you compile it, letting you avoid writing repetitive code by hand." [16] "Swift has two kinds of macros", freestanding and attached [16], and "Expanding a macro is always an additive operation" [16]. |
+| E8 Price and escape hatches | "By default, Swift prevents unsafe behavior from happening in your code." [16] Escape hatches: "unsafe unowned references for cases where you need to disable runtime safety checks" [16], and unsafe pointers at call sites [16]. Ownership modifiers such as `borrowing` and `consuming` "impact only the relative efficiency of particular usage patterns, not correctness" [16]. |
+
+**Scale of evidence:** reference-text cells come from [16] (Swift 6.4 book),
+[17], [18], [19] and [21] (read 2026-11-30), and [20] (read 2026-12-07). Eight of the 25 concept cells are "not stated by official
+sources".
+
+**Insights**
+
+1. "Values of one type are never implicitly converted to another type." [16]
+    The book also lists a few call-site
+   pointer conversions, so the rule has a narrow exception [16].
+2. Noncopyable types have unique ownership: "An instance of a noncopyable type always has unique ownership, unlike normal Swift types which can be freely copied." [19] Our reading: this is the same idea as Rust's
+   move checking, but it is opt-in per type here.
+3. The book describes a compile-time check for data races [16], and says some races "can't be detected until your code is running" [16].
+4. "Error handling in Swift doesn't involve unwinding the call stack" [16]:
+   a stated difference in cost from exceptions in other languages.
+
+**Use it when / avoid it when:** use it when you want a language that is both
+approachable and fast: "Swift is a general-purpose programming language
+that's approachable for newcomers and powerful for experts. It is fast,
+modern, safe, and a joy to write." [17] Avoid it for code that must reach
+Apple frameworks from other platforms: the Objective-C runtime "is required
+to access Apple platform frameworks such as UIKit and AppKit", and "On other
+platforms, such as Linux, no Objective-C runtime is present" [17]. The
+project states no avoid-when sentence; this is the closest sourced limit.
+
 ## Sources
 
 1. Apple Releases iOS 8 SDK With Over 4,000 New APIs. Apple Inc., press release, 2014-06-02. <https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/> (accessed 2026-11-20)
@@ -102,5 +160,11 @@ Tools alone build the macOS version only.
 13. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-20)
 14. TIOBE Index for November 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-20)
 15. Vapor. Vapor.codes. <https://vapor.codes/> (accessed 2026-11-20)
+16. The Swift Programming Language (book for Swift 6.4). The Swift Project, swift.org. <https://docs.swift.org/swift-book/documentation/the-swift-programming-language/> (accessed 2026-11-30)
+17. About Swift. The Swift Project, swift.org. <https://www.swift.org/about/> (accessed 2026-11-30)
+18. Swift Evolution. The Swift Project, swift.org. <https://www.swift.org/swift-evolution/> (accessed 2026-11-30)
+19. Swift Evolution proposal SE-0390: Noncopyable structs and enums. The Swift Project (GitHub). <https://github.com/swiftlang/swift-evolution/tree/main/proposals> (accessed 2026-11-30)
+20. Swift Package Manager documentation. The Swift Project, swift.org. <https://docs.swift.org/latest/documentation/packagemanagerdocs/> (accessed 2026-12-07)
+21. Swift compiler license file. The Swift Project (GitHub). <https://raw.githubusercontent.com/swiftlang/swift/main/LICENSE.txt> (accessed 2026-11-30)
 
 [Vapor]: https://vapor.codes/

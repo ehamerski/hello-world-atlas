@@ -16,31 +16,35 @@ and UI library on a different platform.
 ## Prerequisites
 | Tool | Version used (macOS Intel) | Why it is needed |
 |---|---|---|
-| JDK (Java Development Kit) 21 or newer | Eclipse Temurin 21.0.8 | the Android Gradle plugin 9.5.1 needs JDK 17 or newer [2]; 21 is the version the other Kotlin folders use |
-| Gradle | 9.8.0 (9.6.0 or newer is required) | the build tool; the Android Gradle plugin 9.5.1 needs Gradle 9.6.0 or newer [2] |
-| Android Gradle plugin (AGP) | 9.5.1 (pinned in `build.gradle.kts`) | compiles the app and makes the APK; Gradle downloads it [2] |
+| JDK (Java Development Kit) 21 or newer | Eclipse Temurin 21.0.8 | the Android Gradle plugin 9.5.3 needs JDK 17 or newer [2]; 21 is the version the other Kotlin folders use |
+| Gradle | 9.8.0 (9.6.0 or newer is required) | the build tool; the Android Gradle plugin 9.5.3 needs Gradle 9.6.0 or newer [2] |
+| Android Gradle plugin (AGP) | 9.5.3 (pinned in `build.gradle.kts`) | compiles the app and makes the APK; Gradle downloads it [2] |
 | Kotlin | built into AGP 9, not installed by hand | AGP 9 has built-in Kotlin support, so the Kotlin Android plugin must not be applied [2] |
-| Jetpack Compose | BOM 2026.09.00 (pinned) | the UI library; the bill of materials sets the versions of its libraries [3] |
+| Jetpack Compose | BOM 2026.11.01 (pinned) | the UI library; the bill of materials sets the versions of its libraries [3] |
 | Android SDK command-line tools | build 15859902 | `sdkmanager` installs the SDK packages and `avdmanager` creates the emulator device [4] |
-| Android SDK Platform, Build-Tools | Android 37.0 (`android-37.0`), build-tools 37.0.0 | the Android APIs that the app compiles against, and the tools that package it; Compose 1.12 and later need `compileSdk 37` [3][4] |
+| Android SDK Platform, Build-Tools | Android 37.1 (`android-37.1`), build-tools 37.0.0 | the Android APIs that the app compiles against, and the tools that package it; the Compose libraries need `compileSdk` 37.1, so the app compiles against 37.1 (see below) [3][4][9][10] |
 | Android Emulator | 37.2.13 | runs the virtual device on the computer [5] |
-| System image | `google_apis` `x86_64`, Android 36 | the Android software that the emulator runs; the Intel CPU type matches an Intel Mac. The Android 37.0 image did not boot on the development machine (the device stayed `offline`, blank window), so the device runs Android 36 while the app still compiles against 37 [5] |
+| System image | `google_apis` `x86_64`, Android 36 | the Android software that the emulator runs; the Intel CPU type matches an Intel Mac. The Android 37 image did not boot on the development machine (the device stayed `offline`, blank window), so the device runs Android 36 while the app still compiles against 37.1 [5] |
 
-### Disk and time cost
+### Disk cost
 The Android SDK and the emulator are the largest parts of this folder. The
-measurements below come from a fresh install on the development machine
-(macOS Intel, 2026-11-11). Your numbers depend on your network and disk.
+sizes below come from `du -sh` on the development machine (macOS Intel,
+2026-11-26), taken from the packages that `install.sh` installs. Your sizes
+depend on the package versions you download. The download and boot times
+were not measured, so none is given: they depend on your network and disk.
 
-| Item | Size on disk | Time |
-|---|---|---|
-| Android SDK packages (the folder `ANDROID_HOME`, default `~/.local/android-sdk`) | <<SDK_SIZE>> | <<SDK_TIME>> |
-| Emulator device (AVD) `hello-mobile` | <<AVD_SIZE>> | <<AVD_TIME>> |
-| Gradle cache with AGP and the Compose libraries (`~/.gradle`) | <<GRADLE_SIZE>> | first `./build.sh`: <<BUILD_TIME>> |
-| First boot of the emulator | | <<BOOT_TIME>> |
-| Later boots and later builds | | a few minutes, mostly the boot |
+| Item | Size on disk |
+|---|---|
+| Command-line tools, platform-tools, emulator (in `ANDROID_HOME`, default `~/.local/android-sdk`) | 174 MB, 37 MB and 1.4 GB |
+| Android 37.1 platform and build-tools 37.0.0 | 153 MB and 192 MB |
+| System image `google_apis` `x86_64`, Android 36 | 4.3 GB |
+| Emulator device (AVD) `hello-mobile` (`~/.android/avd/hello-mobile.avd`) | 1.5 GB |
+| Gradle (`~/.gradle`: 4.1 GB of caches, 1.3 GB of downloaded Gradle versions) | 5.4 GB; other projects on the machine share it |
 
-The system image is the largest single package. You need about
-<<TOTAL_GB>> GB of free disk space for everything above.
+The system image is the largest single package. The SDK packages and the
+device add up to about 8 GB; the Gradle cache comes on top. On the
+development machine a later `./build.sh` ended with `BUILD SUCCESSFUL in 12s`
+and `in 16s` (2026-11-22 verify logs).
 
 If you already have an Android SDK, for example from Android Studio, set
 `ANDROID_HOME` to its folder before you run `./install.sh`. The script then
@@ -127,9 +131,14 @@ next to this list.
 6. **`AndroidManifest.xml`** says that `.MainActivity` starts when the user
    taps the icon (the `LAUNCHER` category). The `label` is the name under
    the icon.
-7. **`build.gradle.kts`** names the SDK levels. `compileSdk = 37` is the
-   Android API the code compiles against, and `minSdk = 24` is the oldest
-   Android that can install the app [3][4]. `compose = true` turns on the
+7. **`build.gradle.kts`** names the SDK levels. `compileSdk` is the
+   Android API the code compiles against. It is API 37 with minor level 1
+   (Android 37.1): the Compose release notes say that the `compileSdk` of the
+   Compose libraries moved to 37.1 and that apps using Compose must follow
+   [9]. The block `compileSdk { version = release(37) { minorApiLevel = 1 } }`
+   is the Android Gradle plugin's way to name a minor level [10]. `minSdk` is
+   24, the oldest Android that can install the app [3][4]. `compose = true`
+   turns on the
    Compose compiler for this module.
 
 ## Why this toolchain
@@ -148,10 +157,10 @@ next to this list.
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-11-11) | macOS 26.7.2, Temurin 21.0.8, Gradle 9.8.0, AGP 9.5.1, Android 36 emulator image (compiled against 37.0). The emulator uses Hypervisor.Framework [5]. |
+| macOS Intel | ✅ verified (2026-12-07) | macOS 26.7.2, Temurin 21.0.8, Gradle 9.8.0, AGP 9.5.3, Compose BOM 2026.11.01, Android 36 emulator image (compiled against 37.1). The emulator uses Hypervisor.Framework [5]. |
 | macOS Apple Silicon | ⚠️ not verified | The scripts download the arm64 command-line tools zip, and the system image must be the arm64 one. The image name in `android-env.sh` is for Intel and must change. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | No runner was used for this check, so the scripts are not run there. `install.sh` stops before download and prints the steps. Hardware acceleration on Linux uses KVM, which must be enabled [5]. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops before download and prints the steps. The Windows emulator needs a hypervisor [5]. WSL is not verified. |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | No runner was used for this check, so the scripts are not run there. Hardware acceleration on Linux uses KVM, which must be enabled [5]. `install.sh` installs the JDK with `sudo apt-get install -y openjdk-21-jdk` when you answer `y`. It does not install Gradle: if Gradle 9.6 or newer is missing it prints the SDKMAN! and Gradle installation steps and stops. It also does not download the Android command-line tools (it does that on macOS only): it prints the download address and the folder to unpack them into, then stops. Follow those steps, run `./install.sh` again, then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops before download and prints the steps. The Windows emulator needs a hypervisor [5]. WSL is not verified. Install the JDK with `winget install --id EclipseAdoptium.Temurin.21.JDK -e` and Gradle with `winget install --id Gradle.Gradle -e`; then run `./run.sh` in Git Bash or WSL. |
 
 This folder is not verified in continuous integration (CI): the Linux and
 Windows CI workflow has no Android emulator. The checks are the ones on the
@@ -187,10 +196,12 @@ The last line comes from the script, and the command ends with exit code 0.
 
 ## Sources
 1. Jetpack Compose. Android Developers. <https://developer.android.com/jetpack/compose> (accessed 2026-11-11)
-2. Android Gradle plugin release notes and built-in Kotlin. Android Developers. <https://developer.android.com/build/releases/gradle-plugin> and <https://developer.android.com/build/releases/past-releases/agp-9-0-0-release-notes> (accessed 2026-11-11). Maven metadata for the version: <https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml> (accessed 2026-11-11)
-3. Set up Compose: dependencies, the Compose compiler plugin and the BOM. Android Developers. <https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler> (accessed 2026-11-11). The BOM version: <https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml> (accessed 2026-11-11)
+2. Android Gradle plugin release notes and built-in Kotlin. Android Developers. <https://developer.android.com/build/releases/gradle-plugin> and <https://developer.android.com/build/releases/past-releases/agp-9-0-0-release-notes> (accessed 2026-11-11). Maven metadata for the version: <https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml> (accessed 2026-12-07)
+3. Set up Compose: dependencies, the Compose compiler plugin and the BOM. Android Developers. <https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler> (accessed 2026-11-11). The BOM version: <https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml> (accessed 2026-12-07)
 4. Android Studio downloads, command-line tools only. Android Developers. <https://developer.android.com/studio#command-line-tools-only> (accessed 2026-11-11). sdkmanager. <https://developer.android.com/tools/sdkmanager> (accessed 2026-11-11). avdmanager. <https://developer.android.com/tools/avdmanager> (accessed 2026-11-11)
 5. Run Android Emulator on the command line. Android Developers. <https://developer.android.com/studio/run/emulator-commandline> (accessed 2026-11-11)
 6. App manifest overview and the activity element. Android Developers. <https://developer.android.com/guide/topics/manifest/manifest-intro> (accessed 2026-11-11)
 7. Jetpack Compose is now 1.0: announcing Android's modern toolkit for building native UI. Android Developers Blog, 2021-07-28. <https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html> (accessed 2026-11-11)
 8. Google I/O 2019: Empowering developers to build the best experiences on Android + Play. Android Developers Blog, 2019-05-07. <https://android-developers.googleblog.com/2019/05/google-io-2019-empowering-developers-to-build-experiences-on-Android-Play.html> (accessed 2026-11-22)
+9. Compose Foundation release notes, version 1.13.0-alpha03 (2026-09-09): "`compileSdk` for Compose libraries updated to 37.1. This will require transitively updating `compileSdk` for all apps and libraries using Compose." Android Developers. <https://developer.android.com/jetpack/androidx/releases/compose-foundation> (accessed 2026-12-07)
+10. `CompileSdkSpec` (Android Gradle plugin 9.5 DSL reference). Android Developers. <https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/CompileSdkSpec> (accessed 2026-12-07)

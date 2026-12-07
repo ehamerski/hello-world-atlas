@@ -67,8 +67,8 @@ Source: [Swift 5 Released!](https://www.swift.org/blog/swift-5-released/)
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Swift 6.3.2 via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Swift is native on Apple Silicon; same commands apply |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Install Swift from swift.org; the Swift runtime must be available at runtime |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Run through WSL (Linux Swift) or MSYS2 |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | Install Swift from swift.org; the Swift runtime must be available at runtime. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` only prints the install steps and does not install Swift. On Ubuntu, install Swiftly with `curl -O https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz`, `tar zxf swiftly-$(uname -m).tar.gz` and `./swiftly init` [4]. Then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no `swiftc` and stopped. Run through WSL (Linux Swift) or MSYS2. Native route: `winget install --id Swift.Toolchain -e --source winget` [6], after the Visual Studio components listed there. Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 ```text
@@ -81,3 +81,4 @@ Hello, World!
 3. Swift 5 Released! Ted Kremenek, Swift.org, 2019-03-25. [swift.org/blog](https://www.swift.org/blog/swift-5-released/) (accessed 2026-11-17)
 4. Swift on Linux. Swift.org. [swift.org/install/linux](https://www.swift.org/install/linux/) (accessed 2026-11-06)
 5. print(_:separator:terminator:). Apple Inc. [developer.apple.com/documentation/swift](https://developer.apple.com/documentation/swift/print(_:separator:terminator%3A%29) (accessed 2026-11-19)
+6. Install Swift on Windows. Swift.org. <https://www.swift.org/install/windows/> (accessed 2026-11-25)

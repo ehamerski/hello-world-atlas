@@ -1,12 +1,16 @@
 # .github/dependabot.yml - which dependency files Dependabot keeps up to date.
 #
-# WHAT: one entry per folder that has a manifest or lockfile, for the
-#   website (npm), the workflows (github-actions, which also updates the
-#   commit SHAs the actions are pinned to) and the implementations that
-#   pin libraries. Each entry checks once a week, puts every update for
-#   that folder into one pull request, and keeps at most two open.
-# WHEN: Dependabot version updates run on GitHub Actions; while Actions is
-#   turned off for the repository this file starts nothing.
+# WHAT: one entry per package ecosystem. Each entry lists every folder that
+#   has a manifest or lockfile in `directories`: the website (npm), the
+#   workflows (github-actions, which also updates the commit SHAs the
+#   actions are pinned to) and the implementations that pin libraries.
+#   Each entry checks once a month, puts every update into one group, and
+#   keeps at most one pull request open, so the pull requests and the
+#   e-mails about them stay few.
+# WHEN: Dependabot version updates always run on GitHub Actions runners,
+#   even when Actions is disabled for the repository. On standard
+#   GitHub-hosted runners those runs do not count towards the included
+#   Actions minutes. This file therefore decides how often Dependabot runs.
 # NOT LISTED: npm in the implementation folders (their frontends and
 #   tools are small and pinned; Dependabot alerts still cover those
 #   lockfiles), the other .NET projects (they use no NuGet package), and
@@ -15,6 +19,7 @@
 #
 # References:
 #   Options reference: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+#   Dependabot on Actions runners: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/about-dependabot-on-github-actions-runners
 
 version: 2
 
@@ -22,8 +27,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -31,184 +36,77 @@ updates:
   - package-ecosystem: npm
     directory: /site
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
 
   - package-ecosystem: cargo
-    directory: /languages/rust/cli
+    directories:
+      - /languages/rust/cli
+      - /languages/rust/desktop
+      - /languages/rust/web
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: cargo
-    directory: /languages/rust/desktop
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: cargo
-    directory: /languages/rust/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
 
   - package-ecosystem: gomod
-    directory: /languages/go/cli
+    directories:
+      - /languages/go/cli
+      - /languages/go/desktop
+      - /languages/go/web
+      - /languages/go/web-vue/backend
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gomod
-    directory: /languages/go/desktop
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gomod
-    directory: /languages/go/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gomod
-    directory: /languages/go/web-vue/backend
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
 
   - package-ecosystem: gradle
-    directory: /languages/dart/mobile-flutter/android
+    directories:
+      - /languages/dart/mobile-flutter/android
+      - /languages/kotlin/desktop
+      - /languages/kotlin/mobile-android
+      - /languages/kotlin/web
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gradle
-    directory: /languages/kotlin/desktop
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gradle
-    directory: /languages/kotlin/mobile-android
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: gradle
-    directory: /languages/kotlin/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
 
   - package-ecosystem: maven
-    directory: /languages/java/cli
+    directories:
+      - /languages/java/cli
+      - /languages/java/desktop
+      - /languages/java/desktop-swing
+      - /languages/java/web
+      - /languages/java/web-react/backend
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
-
-  - package-ecosystem: maven
-    directory: /languages/java/desktop
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-    # JavaFX stays on the 21 line, which runs on JDK 21 LTS; newer majors
-    # need a newer JDK (JavaFX 27 is built for Java 25).
+    # JavaFX (java/desktop) stays on the 21 line, which runs on JDK 21 LTS;
+    # newer majors need a newer JDK (JavaFX 27 is built for Java 25).
     ignore:
       - dependency-name: 'org.openjfx:*'
         update-types: ['version-update:semver-major']
 
-  - package-ecosystem: maven
-    directory: /languages/java/desktop-swing
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: maven
-    directory: /languages/java/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: maven
-    directory: /languages/java/web-react/backend
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
   - package-ecosystem: bundler
-    directory: /languages/ruby/desktop
+    directories:
+      - /languages/ruby/desktop
+      - /languages/ruby/web
+      - /languages/ruby/web-rails
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: bundler
-    directory: /languages/ruby/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      all:
-        patterns: ['*']
-
-  - package-ecosystem: bundler
-    directory: /languages/ruby/web-rails
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -216,8 +114,8 @@ updates:
   - package-ecosystem: pub
     directory: /languages/dart/mobile-flutter
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -225,8 +123,8 @@ updates:
   - package-ecosystem: mix
     directory: /languages/elixir/web
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -234,8 +132,8 @@ updates:
   - package-ecosystem: pip
     directory: /languages/python/web
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -243,8 +141,8 @@ updates:
   - package-ecosystem: nuget
     directory: /languages/csharp/desktop
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']
@@ -252,8 +150,8 @@ updates:
   - package-ecosystem: swift
     directory: /languages/swift/web
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       all:
         patterns: ['*']

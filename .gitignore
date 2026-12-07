@@ -127,3 +127,4 @@ languages/smalltalk/.cache/
 /pharo-vm/
 /pharo-local/
 /PharoDebug.log
+.verify-linux/

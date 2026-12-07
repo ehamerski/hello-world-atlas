@@ -222,7 +222,65 @@ SWI-Prolog next to the Homebrew one used by [`cli`](cli/) and [`web`](web/),
 for a GUI toolkit that has run natively on all three operating systems only since
 December 2025.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The facts come from the SWI-Prolog manual, version 11.1.0
+(the live manual; it says "This manual describes version 11.1.0 of
+SWI-Prolog" [59]). The ISO standard is behind a paywall and was not read, so
+cells about "Prolog" are cells about SWI-Prolog as documented. The [comparison page](../../docs/expressiveness.md) puts this
+language next to the others.
+
+**Good for:** education and commercial applications. The manual says: "SWI-Prolog applications range from student assignments to commercial applications" [59], with some programs of more than one million lines of Prolog code [59]. Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Prolog came from Colmerauer and Kowalski (see History). SWI-Prolog's main developer and maintainer is Jan Wielemaker [58]. License: "the SWI-Prolog source code is distributed under the Simplified BSD license" [57]. Standard: ISO/IEC 13211-1 [4]; the manual says its "syntax and set of built-in predicates is based on the ISO standard" [48]. Release year of SWI-Prolog: not stated as a release date; the manual says it "started back in 1986" [48]. |
+| 2 | Level of abstraction | The manual describes a virtual machine: "SWI-Prolog is based on a simple Prolog virtual machine called ZIP" [48]. No one-sentence statement of the language's level is given. Variables are bound; the manual advises against assignment for global state: "Typically it is a bad idea to use any of the predicates in this section for realising global variables that can be assigned to." [51] Whole-collection work: "meta-predicates that apply a predicate on all members of a list" [56]. The manual states no algebraic laws. |
+| 3 | Paradigms, execution, typing | The manual describes constraint logic programming as "an important declarative programming paradigm" [53]. Compiled to virtual machine code: "Prolog can easily be compiled into this language" [48]. Typing: not stated by official sources as a word; type tests "succeed if the argument satisfies the requested type" [50], so types are inspected when the program runs (our reading). |
+| 5 | Where it is used and why | "SWI-Prolog is traditionally strong in education because it is free and portable" [48]; "applications range from student assignments to commercial applications that count more than one million lines of Prolog code" [59]. |
+| 6 | What it can do | See "Use it when" below. |
+| 7 | Ecosystem | "SWI-Prolog has a mechanism for incorporating community extensions called packs." [57] "As SWI-Prolog provides auto-loading, there is little difference between library predicates and built-in predicates." [56] Governance: not stated by official sources. |
+| 8 | Teaching value | A student sees unification and backtracking as the base mechanisms [50][57]. |
+| 9 | Hello World | [cli](cli/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources in the pages read. |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | The manual describes no type declarations. |
+| E4 Information hiding | The unit is the module: "A Prolog module is a collection of predicates which defines a public interface by means of a set of provided predicates and operators." [52] A helper can be hidden by not exporting it [52]. "Modules are organised in a single and flat namespace" [52]. |
+| E5 Notation | "All operators, except for the comma (,) can be redefined by the user." [51] Arithmetic is separate from terms: expressions are evaluated by predicates such as `is/2` [51]. |
+| E6 Concurrency | Operating-system threads and message queues: "Prolog threads have their own stacks and only share the Prolog heap" [54]. "All internal Prolog operations are thread-safe." [54] Multi-step updates need a mutex or a transaction, and the manual says `with_mutex/2` makes a predicate "no longer a nice logical non-deterministic relation" [54]. |
+| E7a Growing: vocabulary | User-defined operators: yes [51]. Generics: not stated by official sources. Value types: not stated by official sources. Library predicates and built-ins look alike because of auto-loading [56], but built-ins "cannot be redefined by the user" without an explicit override [57]. |
+| E7b Growing: rules of meaning | `term_expansion/2` and `goal_expansion/2` hooks, listed with "(macro-processing)" [49]. Grammar rules (DCG) are built in [49]. |
+| E8 Price and escape hatches | "SWI-Prolog is not good at fast calling of simple predicates, but it is fast with dynamic code, meta-calling and predicates that contain large numbers of clauses or require more advanced clauses indexing." [48] The `\=` test is incomplete: "In other cases, such as ?- X \= Y., the predicate fails although there are solutions." [50] Escape hatch: "SWI-Prolog offers a powerful interface to C" [55]. |
+
+**Scale of evidence:** reference-text cells come from the 11.1.0 manual.
+The manual quotes were
+checked against the 11.1.0 pages only.
+
+**Insights**
+
+1. Unification and backtracking are the base mechanisms [50][57], and
+   clause heads select what runs.
+2. Constraint solving is a shipped library on a small core: "Plain Prolog
+   can thus be regarded as a special case of CLP" [53], while CLP(FD),
+   CLP(B) and CHR are libraries [53].
+3. Threads and shared database updates need extra tools: mutexes or
+   transactions [54].
+
+**Use it when / avoid it when:** use it when the program is about search
+over facts and rules: the manual calls SWI-Prolog "a Prolog environment for
+'programming in the large'" [48] and says it is "traditionally strong in
+education" [48]. Avoid it when speed of simple calls is your first concern:
+"SWI-Prolog is not good at fast calling of simple predicates" [48]; the
+manual also lists other Prolog systems as "better at constraint handling" and
+"more suited for embedding" [48]. These are limits of the SWI-Prolog
+implementation, not of the language.
+
 ## Sources
+
 1. Predicate Logic as Programming Language. Robert Kowalski, Information Processing 74 (IFIP Congress), North-Holland, 1974. <https://www.doc.ic.ac.uk/~rak/papers/IFIP%2074.pdf> (accessed 2026-11-01)
 2. Algorithm = Logic + Control. Robert Kowalski, Communications of the ACM, July 1979. <https://www.doc.ic.ac.uk/~rak/papers/algorithm%20=%20logic%20+%20control.pdf> (accessed 2026-11-01)
 3. SWI-Prolog Reference Manual: Glossary of Terms. SWI-Prolog. <https://www.swi-prolog.org/pldoc/man?section=glossary> (accessed 2026-11-01)
@@ -246,3 +304,39 @@ December 2025.
 21. `swi-prolog.rb` (Homebrew formula). Homebrew/homebrew-core, GitHub. <https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/swi-prolog.rb> (accessed 2026-11-01)
 22. SWI-Prolog Reference Manual: format/1, format/2, format/3. SWI-Prolog. <https://www.swi-prolog.org/pldoc/man?predicate=format/1> (accessed 2026-11-01)
 23. SWI-Prolog Reference Manual: 1.1 Positioning SWI-Prolog. SWI-Prolog. <https://www.swi-prolog.org/pldoc/man?section=swiprolog> (accessed 2026-11-01)
+24. SWI-Prolog manual, 1 Introduction (version 11.1.0). Jan Wielemaker and others. <https://www.swi-prolog.org/pldoc/man?section=intro> (accessed 2026-11-30)
+25. SWI-Prolog manual, 2.13 Hook predicates (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=hooks> (accessed 2026-11-30)
+26. SWI-Prolog manual, 4 Built-in predicates: comparison, unification and exceptions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=compare> (accessed 2026-11-30)
+27. SWI-Prolog manual, 4.25 Operators (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=operators> (accessed 2026-11-30)
+28. SWI-Prolog manual, 6 Modules (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=modules> (accessed 2026-11-30)
+29. SWI-Prolog manual, 8 Constraint Logic Programming (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=clp> (accessed 2026-11-30)
+30. SWI-Prolog manual, 10 Multithreaded applications (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=threads> (accessed 2026-11-30)
+31. SWI-Prolog manual, 12 Foreign Language Interface (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=foreign> (accessed 2026-11-30)
+32. SWI-Prolog manual, Appendix A: the SWI-Prolog library (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=libpl> (accessed 2026-11-30)
+33. SWI-Prolog manual, Glossary of Terms, 15 Packs and License Conditions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=glossary> (accessed 2026-11-30)
+34. SWI-Prolog home page and Contributors. <https://www.swi-prolog.org/Contributors.html> (accessed 2026-11-30)
+35. SWI-Prolog manual, 1.2 Status and releases (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=status> (accessed 2026-11-30)
+36. SWI-Prolog manual, 1 Introduction (version 11.1.0). Jan Wielemaker and others. <https://www.swi-prolog.org/pldoc/man?section=intro> (accessed 2026-11-30)
+37. SWI-Prolog manual, 2.13 Hook predicates (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=hooks> (accessed 2026-11-30)
+38. SWI-Prolog manual, 4 Built-in predicates: comparison, unification and exceptions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=compare> (accessed 2026-11-30)
+39. SWI-Prolog manual, 4.25 Operators (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=operators> (accessed 2026-11-30)
+40. SWI-Prolog manual, 6 Modules (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=modules> (accessed 2026-11-30)
+41. SWI-Prolog manual, 8 Constraint Logic Programming (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=clp> (accessed 2026-11-30)
+42. SWI-Prolog manual, 10 Multithreaded applications (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=threads> (accessed 2026-11-30)
+43. SWI-Prolog manual, 12 Foreign Language Interface (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=foreign> (accessed 2026-11-30)
+44. SWI-Prolog manual, Appendix A: the SWI-Prolog library (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=libpl> (accessed 2026-11-30)
+45. SWI-Prolog manual, Glossary of Terms, 15 Packs and License Conditions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=glossary> (accessed 2026-11-30)
+46. SWI-Prolog home page and Contributors. <https://www.swi-prolog.org/Contributors.html> (accessed 2026-11-30)
+47. SWI-Prolog manual, 1.2 Status and releases (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=status> (accessed 2026-11-30)
+48. SWI-Prolog manual, 1 Introduction (version 11.1.0). Jan Wielemaker and others. <https://www.swi-prolog.org/pldoc/man?section=intro> (accessed 2026-11-30)
+49. SWI-Prolog manual, 2.13 Hook predicates (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=hooks> (accessed 2026-11-30)
+50. SWI-Prolog manual, 4 Built-in predicates: comparison, unification and exceptions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=compare> (accessed 2026-11-30)
+51. SWI-Prolog manual, 4.25 Operators (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=operators> (accessed 2026-11-30)
+52. SWI-Prolog manual, 6 Modules (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=modules> (accessed 2026-11-30)
+53. SWI-Prolog manual, 8 Constraint Logic Programming (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=clp> (accessed 2026-11-30)
+54. SWI-Prolog manual, 10 Multithreaded applications (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=threads> (accessed 2026-11-30)
+55. SWI-Prolog manual, 12 Foreign Language Interface (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=foreign> (accessed 2026-11-30)
+56. SWI-Prolog manual, Appendix A: the SWI-Prolog library (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=libpl> (accessed 2026-11-30)
+57. SWI-Prolog manual, Glossary of Terms, 15 Packs and License Conditions (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=glossary> (accessed 2026-11-30)
+58. SWI-Prolog home page and Contributors. <https://www.swi-prolog.org/Contributors.html> (accessed 2026-11-30)
+59. SWI-Prolog manual, 1.2 Status and releases (version 11.1.0). <https://www.swi-prolog.org/pldoc/man?section=status> (accessed 2026-11-30 and 2026-12-01)

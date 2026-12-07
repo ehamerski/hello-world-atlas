@@ -4,14 +4,14 @@
 # WHAT: 1. checks that a Java Development Kit (JDK) 21 or newer is installed;
 #       2. checks that Gradle 9.6 or newer is installed;
 #       3. checks the Android command-line tools (sdkmanager, avdmanager);
-#       4. checks the SDK packages: platform-tools, emulator, the Android 37.0
+#       4. checks the SDK packages: platform-tools, emulator, the Android 37.1
 #          platform, build-tools 37.0.0 and the Android 36 x86_64 system image;
 #       5. checks that the emulator can use hardware acceleration;
 #       6. checks the emulator device (AVD) that ./run.sh starts.
 #       Anything missing is explained, and installed only after you answer
 #       "y". The SDK downloads are several gigabytes. Nothing is accepted or
 #       installed silently, and sudo is never run.
-# WHY:  The Android Gradle plugin (AGP) builds the app. AGP 9.5.1 needs a JDK
+# WHY:  The Android Gradle plugin (AGP) builds the app. AGP 9.5.3 needs a JDK
 #       17 or newer and Gradle 9.6.0 or newer [1]. The app runs on an emulator,
 #       a virtual Android device that needs the SDK packages, an Android system
 #       image, and the hardware accelerator of the computer to run at a
@@ -63,8 +63,8 @@ gradle_ok() {
         | awk -F. '{ exit !($1 > 9 || ($1 == 9 && $2 >= 6)) }'
 }
 
-# package_dir "platforms;android-37.0" prints the folder where sdkmanager puts
-# that package: the semicolons become slashes, for example platforms/android-37.0.
+# package_dir "platforms;android-37.1" prints the folder where sdkmanager puts
+# that package: the semicolons become slashes, for example platforms/android-37.1.
 package_dir() {
     printf '%s/%s\n' "$ANDROID_HOME" "$(printf '%s' "$1" | tr ';' '/')"
 }
@@ -142,7 +142,7 @@ else
 fi
 
 step "2/6 Check whether Gradle 9.6 or newer is installed"
-explain "WHY: the Android Gradle plugin 9.5.1 needs Gradle 9.6.0 or newer [1]. Gradle reads the build files and downloads the plugins."
+explain "WHY: the Android Gradle plugin 9.5.3 needs Gradle 9.6.0 or newer [1]. Gradle reads the build files and downloads the plugins."
 if has_cmd gradle && gradle_ok; then
     ok "Gradle found: $(gradle --version 2>&1 | sed -n 's/^Gradle /Gradle /p' | head -n 1)"
 else

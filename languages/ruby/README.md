@@ -128,7 +128,73 @@ has the full comparison.
 All four categories planned for Ruby are implemented, so this page has no
 "why no <category>" section.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Ruby facts come from the Ruby 4.0 documentation
+(syntax pages and core class pages) [17] [18] [19] [20] [21] [22] [23]
+[24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35]
+[36] [40] [41] [42] and from the project website [1] [15] [16] [37]
+[38] [39]. The standard library pages were not read in full, so "not
+stated" means "not found in the pages read". The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** web development and scripting, in the project's words: "Ruby is an interpreted object-oriented programming language often used for web development. It also offers many scripting features to process plain text and serialized files, or manage system tasks." [17] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Web back end](../../docs/which-language.md#web-back-end).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Created by Yukihiro Matsumoto, who "blended parts of his favorite languages (Perl, Smalltalk, Eiffel, Ada, and Lisp)" [1]. "Since its public release in 1995, Ruby has drawn devoted coders worldwide." [1] Current version: "The current stable version is 4.0.10." [15] License: "You can redistribute it and/or modify it under either the terms of the 2-clause BSDL (see the file BSDL), or the conditions below:" [16] Standard: not stated by official sources; the website, license page, README and FAQ were searched for a published standard. See History [2]. |
+| 2 | Level of abstraction | "In Ruby, everything is an object. Every bit of information and code can be given their own properties and actions." [1] Assignment makes variables: "Assignment creates a local variable if the variable was not previously referenced." [18] Control constructs are expressions: "All the expressions described here return a value." [19] Whole-collection work: "+: Returns an array containing all elements of self followed by all elements of a given array." [32] Module Enumerable "provides methods that are useful to a collection class" [42]. The documentation states no algebraic laws. |
+| 3 | Paradigms, execution, typing | "a new language that balanced functional programming with imperative programming" [1]. "Ruby is an interpreted object-oriented programming language often used for web development." [17] The pages read do not say whether Ruby is statically or dynamically typed, do not use the word "strong", and do not describe type inference. Arguments are converted at call time: "Implicitly convertible to that class, in which case the called method converts the object" [34]. |
+| 5 | Where it is used and why | "Much of the growth is attributed to the popularity of software written in Ruby, particularly the Ruby on Rails web framework." [1] Adoption figures: see Market usage today. |
+| 7 | Ecosystem | "Gem: A package management framework for Ruby" [37]; the RubyGems guides cover installing and publishing gems [38]. "The Ruby Standard Library is a large collection of classes and modules you can require in your code to gain additional features." [37] Community: "This website is proudly maintained by members of the Ruby community." [39] A governance page was not found on the pages read. |
+| 8 | Teaching value | Our reading: a student sees that Ruby has no primitive types that stand apart from objects, that operators are methods [1], and that even a control construct returns a value [19], which a one-line Hello World does not show. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/), [web](web/) and [web-rails](web-rails/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of files edited. Searched the pages on modules and classes [21], refinements [23], Data [25] and pattern matching [41]. Related fact: "Due to Ruby's open classes you can redefine or add functionality to existing classes." [23] |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before run time. Searched the same pages. Pattern matching is described as "checking the structure and binding the matched parts to local variables" [41]. |
+| E3 Domain modeling | Not stated by official sources that illegal states are rejected before run time. Records: "Class Struct provides a convenient way to create a simple class that can store and fetch values." [24] Immutable values: "it is meant to be a storage for immutable atomic values" [25]. Tagged variants (sum types) were searched for and not found. |
+| E4 Information hiding | The unit is the module or the class: "A Module is a collection of methods and constants." [40] Visibility: "Ruby has three types of visibility. The default is public." [21] "The second visibility is protected." [21] |
+| E5 Notation | Whole-collection work uses the Array and Enumerable methods [32] [42], and chains can be lazy: "Enumerator::Lazy is a special type of Enumerator, that allows constructing chains of operations without evaluating them immediately, and evaluating values on as-needed basis." [28] "Ruby's operators are syntactic sugar for methods." [1] Operators are method names: "Each of these operators accepts only one argument." [20] Closures: "Proc objects are closures, meaning they remember and can use the entire context in which they were created." [26] Element-wise array arithmetic: not stated by official sources. |
+| E6 Concurrency | Three units: "Threads are the Ruby implementation for a concurrent programming model." [29] "Ractors do not share all objects with each other." [30] "Fibers are primitives for implementing light weight cooperative concurrency in Ruby." [31] Threads share objects, so state is guarded: "Thread::Mutex implements a simple semaphore that can be used to coordinate access to shared data from multiple concurrent threads." [36] `Ractor` objects forbid it: "across ractors, thread-safety concerns such as data-races and race-conditions are not possible." [30] Queues pass values between threads: "It is especially useful in threaded programming when information must be exchanged safely between multiple threads." [35] |
+| E7a Growing: vocabulary | User-defined operators on user types: yes, "You can redefine them as well." [1] Generics: not stated by official sources. Value types: not stated as copy-by-value; Data is immutable storage [25]. User words look like built-in ones: "you could add such a method to Ruby's builtin Numeric class." [1] A new number class implements "coerce" [33]. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated in the pages read. Related, not syntax extension: "Due to Ruby's open classes you can redefine or add functionality to existing classes." [23] |
+| E8 Price and escape hatches | "Unfortunately the scope of such changes is global." [23] "Creating an alternate meaning for the operator may lead to confusion as the user expects plus to add things, minus to subtract things, etc." [20] "On CRuby (the default implementation), the Global Virtual Machine Lock (GVL) is held per ractor, so ractors can run in parallel." [30] Escape hatches: "Writing C extensions in Ruby is easier than in Perl or Python, with a very elegant API for calling Ruby from C." [1] Performance claims: not stated by official sources in the pages read. |
+
+**Scale of evidence:** every cell comes from the Ruby 4.0 documentation pages
+and the project website pages listed above, read 2026-12-01. The full
+standard library reference was not read. Eleven of the 25 concept cells are
+"not stated by official sources".
+
+**Insights**
+
+1. "Ruby's operators are syntactic sugar for methods. You can redefine them
+   as well." [1] The project also warns that "Creating an alternate meaning
+   for the operator may lead to confusion" [20]. Our reading: the language
+   gives the power and leaves the restraint to the programmer.
+2. "All the expressions described here return a value." [19] Our reading: an
+   `if` or a loop can sit on the right of an assignment, which a Hello World
+   does not show.
+3. Ruby has three concurrency units. "Unlike in threads, ractors can't access
+   all the objects available in other ractors." [30] Our reading: only
+   `Ractor` objects forbid shared state; threads and fibers share objects.
+4. Continuations are not part of the language core: "Continuation objects are
+   generated by Kernel#callcc, after having +require+d continuation." [27]
+   Our reading: a feature that needs a `require` is a library, not a syntax
+   rule.
+
+**Use it when / avoid it when:** use it for web development and scripting
+work: "It also offers many scripting features to process plain text and
+serialized files, or manage system tasks." [17] The project states no
+avoid-when sentence. The closest sourced limit is that `Ractor` objects, the unit for
+parallel work, do not share most objects: "Unlike in threads, ractors can't
+access all the objects available in other ractors." [30]
+
 ## Sources
+
 1. About Ruby. Ruby community. <https://www.ruby-lang.org/en/about/> (accessed 2026-11-04)
 2. Ruby FAQ: What is the history of Ruby? (a summary of a posting by Matz, ruby-talk:00382, 1999-06-04). Ruby community. <https://www.ruby-lang.org/en/documentation/faq/1/> (accessed 2026-11-04)
 3. Ruby FAQ: Why the name “Ruby”? Ruby community. <https://www.ruby-lang.org/en/documentation/faq/1/> (accessed 2026-11-04)
@@ -145,3 +211,31 @@ All four categories planned for Ruby are implemented, so this page has no
 12. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-04)
 13. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (accessed 2026-11-04)
 14. Ruby on Rails. Rails team. <https://rubyonrails.org/> (accessed 2026-11-04)
+15. Download Ruby. Ruby community. <https://www.ruby-lang.org/en/downloads/> (accessed 2026-12-01)
+16. Ruby's License. Ruby community. <https://www.ruby-lang.org/en/about/license.txt> (accessed 2026-12-01)
+17. README, Ruby 4.0 documentation. Ruby community. <https://docs.ruby-lang.org/en/4.0/README_md.html> (accessed 2026-12-01)
+18. Ruby syntax: Assignment (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html> (accessed 2026-12-01)
+19. Ruby syntax: Control Expressions (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html> (accessed 2026-12-01)
+20. Ruby syntax: Methods (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html> (accessed 2026-12-01)
+21. Ruby syntax: Modules and Classes (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html> (accessed 2026-12-01)
+22. Ruby syntax: Exception Handling (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html> (accessed 2026-12-01)
+23. Ruby syntax: Refinements (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/refinements_rdoc.html> (accessed 2026-12-01)
+24. class Struct (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Struct.html> (accessed 2026-12-01)
+25. class Data (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Data.html> (accessed 2026-12-01)
+26. class Proc (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Proc.html> (accessed 2026-12-01)
+27. class Continuation (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Continuation.html> (accessed 2026-12-01)
+28. class Enumerator::Lazy (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html> (accessed 2026-12-01)
+29. class Thread (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Thread.html> (accessed 2026-12-01)
+30. class `Ractor` (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Ractor.html> (accessed 2026-12-01)
+31. class Fiber (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Fiber.html> (accessed 2026-12-01)
+32. class Array (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Array.html> (accessed 2026-12-01)
+33. class Numeric (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Numeric.html> (accessed 2026-12-01)
+34. Implicit Conversions (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/language/implicit_conversion_rdoc.html> (accessed 2026-12-01)
+35. class Thread::Queue (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Thread/Queue.html> (accessed 2026-12-01)
+36. class Thread::Mutex (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Thread/Mutex.html> (accessed 2026-12-01)
+37. Ruby Standard Library (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/standard_library_md.html> (accessed 2026-12-01)
+38. RubyGems Guides. RubyGems team. <https://guides.rubygems.org/> (accessed 2026-12-01)
+39. Ruby community. Ruby community. <https://www.ruby-lang.org/en/community/> (accessed 2026-12-01)
+40. class Module (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Module.html> (accessed 2026-12-01)
+41. Ruby syntax: Pattern matching (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html> (accessed 2026-12-01)
+42. module Enumerable (Ruby 4.0 documentation). Ruby community. <https://docs.ruby-lang.org/en/4.0/Enumerable.html> (accessed 2026-12-01)

@@ -1,0 +1,6 @@
+# Versions installed and tested on 2026-11-24 with Python 3.12.16.
+# langgraph 1.2.24 needs Python >=3.10; langchain-anthropic 1.7.12 needs
+# Python >=3.11,<4.0 (pypi.org JSON metadata, read 2026-11-24).
+langgraph==1.2.24
+langchain-anthropic==1.7.12
+langchain-core==1.8.4

@@ -1,6 +1,6 @@
 ---
 source: languages/kotlin/web/README.md
-source_sha: 3cd655fbef961c5143196f9f56e1cee54e24f088
+source_sha: ad8a674086cfc854e6c9cbdb65cd5936356885d5
 ---
 # Kotlin · web: Hello, World!
 
@@ -24,12 +24,12 @@ tarefa em Java, veja o [Spring Boot](../../java/web/).
 | JDK (Java Development Kit) 21 ou superior | Eclipse Temurin 21.0.8 | o Gradle e o servidor rodam na JVM |
 | Gradle | 9.8.0 | a ferramenta de build: baixa as dependências, compila e empacota o jar |
 | Plugin do Kotlin para o Gradle | 2.4.21 (fixada em `build.gradle.kts`) | compila o código Kotlin; baixado pelo Gradle |
-| Ktor | 3.6.1 (fixada em `build.gradle.kts`) | o framework web; **não é instalado manualmente**: o Gradle o baixa durante o `./build.sh` |
+| Ktor | 3.6.2 (fixada em `build.gradle.kts`) | o framework web; **não é instalado manualmente**: o Gradle o baixa durante o `./build.sh` |
 | Netty | 4.2.17.Final (escolhido pelo Ktor) | o motor dentro do Ktor que trata as conexões de rede |
-| Logback | 1.6.7 | imprime as mensagens de log do Ktor |
+| Logback | 1.6.8 | imprime as mensagens de log do Ktor |
 | curl | curl do sistema | apenas para `./run.sh --verify` e para testes manuais |
 
-O Ktor 3.6.1 é a "Latest release" na página inicial do Ktor e a versão que
+O Ktor 3.6.2 é a "Latest release" na página inicial do Ktor e a versão que
 a documentação do Ktor mostra [1][6], e o Maven Central o lista como o
 `ktor-server-core` mais recente [2]. O mesmo Kotlin 2.4.21 das outras
 pastas de Kotlin o compila. O Gradle 9.8.0 é mais novo que o 9.7.0, que o
@@ -132,14 +132,14 @@ exemplo de `embeddedServer` da documentação do Ktor [6].
   único arquivo e documentado pela JetBrains.
 - **O Netty** é um dos quatro motores da JVM na documentação do Ktor [6] e o
   motor de seu primeiro exemplo [1].
-- **O Ktor 3.6.1** é a versão atual (veja Pré-requisitos) [1][2].
+- **O Ktor 3.6.2** é a versão atual (veja Pré-requisitos) [1][2].
 - **A porta 8080** é a convenção deste repositório para toda implementação
   web e a porta dos exemplos da documentação do Ktor [6].
 
 ## Notas por plataforma
 | Plataforma | Situação | Notas |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-11-04) | macOS 26, Temurin 21.0.8, Gradle 9.8.0, Kotlin 2.4.21, Ktor 3.6.1, Netty 4.2.17.Final. O `./build.sh` levou cerca de 1 minuto com o cache de dependências vazio. O servidor inicia em menos de 1 s. |
+| macOS Intel | ✅ verificado (2026-12-07) | macOS 26, Temurin 21.0.8, Gradle 9.8.0, Kotlin 2.4.21, Ktor 3.6.2, Netty 4.2.17.Final, Logback 1.6.8. O `./build.sh` levou cerca de 1 minuto com o cache de dependências vazio. O servidor inicia em menos de 1 s. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. O fat jar é bytecode Java puro, de modo que roda em qualquer JVM para Java 21 ou superior. |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` com o apt quando nenhum Java 21 é encontrado. Ele não instala o Gradle: se ele não existe, imprime como obter uma versão atual [4] e para. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` coloca no PATH o JDK de `JAVA_HOME_21_X64` quando essa variável está definida. Ele não instala um JDK: se o Java 21 não existe, imprime o comando `winget` do Temurin 21 e para. Ele também não instala o Gradle: se ele não existe, imprime `winget install --id Gradle.Gradle -e` [4] e para. O WSL não foi verificado; ele se comporta como o Linux. |
@@ -170,8 +170,8 @@ O navegador exibe: **Hello, World!**
 `chrome --headless=new --window-size=640,240 --screenshot=screenshot.png http://localhost:8080/`.)
 
 ## Fontes
-1. Ktor: Build Asynchronous Servers and Clients in Kotlin. JetBrains. <https://ktor.io/> (acessado em 2026-11-04)
-2. `ktor-server-core`, `maven-metadata.xml`. Maven Central. <https://repo1.maven.org/maven2/io/ktor/ktor-server-core/maven-metadata.xml> (acessado em 2026-11-04)
+1. Ktor: Build Asynchronous Servers and Clients in Kotlin. JetBrains. <https://ktor.io/> (acessado em 2026-12-07)
+2. `ktor-server-core`, `maven-metadata.xml`. Maven Central. <https://repo1.maven.org/maven2/io/ktor/ktor-server-core/maven-metadata.xml> (acessado em 2026-12-07)
 3. Configure a Gradle project (Kotlin Gradle plugin compatibility). JetBrains. <https://kotlinlang.org/docs/gradle-configure-project.html> (acessado em 2026-11-04)
 4. Installing Gradle. Gradle. <https://docs.gradle.org/current/userguide/installation.html> (acessado em 2026-11-04)
 5. Creating fat JARs using the Ktor Gradle plugin. JetBrains. <https://ktor.io/docs/server-fatjar.html> (acessado em 2026-11-04)

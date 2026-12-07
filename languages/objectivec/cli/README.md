@@ -94,8 +94,8 @@ Sources: [Clang user manual](https://clang.llvm.org/docs/UsersManual.html),
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-06) | Clang 21.0.0 via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; Clang is native on Apple Silicon |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep for Foundation; `sudo apt install gnustep-devel` |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Run through WSL with GNUstep |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep for Foundation; `sudo apt install gnustep-devel`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Install by hand with `sudo apt-get install gnustep-devel` [5], then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Run through WSL with GNUstep. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
 
 ## Expected output
 ```text
@@ -107,3 +107,5 @@ Hello, World!
 2. Foundation framework. Apple Inc. [developer.apple.com/documentation/foundation](https://developer.apple.com/documentation/foundation) (accessed 2026-11-06)
 3. Objective-C Programming Language. Apple Inc. [developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) (accessed 2026-11-06)
 4. GNUstep — Open-source Cocoa. [GNUstep](https://www.gnustep.org/) (accessed 2026-11-06)
+5. Package `gnustep-devel` (trixie). Debian. <https://packages.debian.org/stable/gnustep-devel> (accessed 2026-11-25)
+6. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

@@ -1,5 +1,5 @@
 source: languages/erlang/meta.yml
-source_sha: 5e17b816a04f142fab34056318982e2d0576a53c
+source_sha: 286ce15a88ce1fb2f4d64c7106980f447c470b52
 year_note: "desenvolvimento inicial no Ericsson Computer Science Laboratory em 1986; Erlang de código aberto anunciado em 1998-12-02"
 categories:
   - folder: "cli"

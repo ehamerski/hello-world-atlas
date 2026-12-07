@@ -1,6 +1,6 @@
 ---
 source: languages/lua/desktop/README.md
-source_sha: bdb574729415f86153bd51ea71b22a491fa9ac90
+source_sha: bafd8968d70b2a235a7170d1b428993ce64dfa6e
 ---
 # Lua · desktop: Hello, World!
 
@@ -145,7 +145,7 @@ Abra o [`main.lua`](main.lua) e o [`conf.lua`](conf.lua) ao lado desta lista.
 | macOS Intel | ✅ verificado (2026-11-04) | LÖVE 11.5 do zip oficial, descompactado em `vendor/`. O `run.sh` inicia o programa diretamente dentro do bundle do aplicativo. |
 | macOS Apple Silicon | ⚠️ não verificado | O zip oficial é um aplicativo universal, de modo que os mesmos comandos devem valer. |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o `love` com o apt quando ele não existe [9]. A janela abre em um display X virtual (Xvfb). |
-| Windows (Git Bash / WSL) | ⚠️ não verificado | O `install.sh` baixa o zip oficial de 64 bits do LÖVE 11.5 [5] para `vendor/` e confere seu checksum SHA-256. O CI não o executa: o runner `windows-latest` do GitHub não tem GPU, e o LÖVE exige o OpenGL 2.1 ou posterior [10]. O WSL exige uma sessão gráfica (WSLg). |
+| Windows (Git Bash / WSL) | ⚠️ não verificado | O `install.sh` baixa o zip oficial de 64 bits do LÖVE 11.5 [5] para `vendor/` e confere seu checksum SHA-256. O CI não o executa: o runner `windows-latest` do GitHub não tem GPU, e o LÖVE exige o OpenGL 2.1 ou posterior [10]. O WSL exige uma sessão gráfica (WSLg). Depois de `./install.sh`, execute `./run.sh` no Git Bash ou no WSL. |
 
 ## Saída esperada
 `./run.sh` abre esta janela:

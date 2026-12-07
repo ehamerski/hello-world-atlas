@@ -35,7 +35,7 @@ data. The two parts talk over HTTP.
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 | Google Chrome or Chromium | optional | `./run.sh --verify` uses it, if present, to check the page React draws |
 
-"Vite requires Node.js version 20.19+, 22.12+" [7]. Spring Boot 4.1.2
+"Vite requires Node.js version 20.19+, 22.12+" [7]. Spring Boot 4.2.0
 "requires at least Java 17" [1].
 
 ## Quick start
@@ -168,7 +168,7 @@ web-react/
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-10-31) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.1.2, Node.js 26.8.2, npm 12.2.1, Vite 8.3.5, React 19.3.1. |
+| macOS Intel | ✅ verified (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.2.0, Node.js 26.8.2, npm 12.2.1, Vite 8.3.5, React 19.3.1. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. `brew install node` for Node.js [19]. |
 | Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. It does not install Node.js: if a supported version is missing it prints the nodejs.org steps and stops. It runs `npm ci` in `frontend` when Vite is not installed there. `run.sh --verify` looks for `google-chrome` or `chromium` on `PATH` and skips the browser check if neither is found. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. It does not install Node.js: if a supported version is missing it prints `winget install --id OpenJS.NodeJS.LTS -e` and stops. It runs `npm ci` in `frontend` when Vite is not installed there. |
@@ -178,7 +178,7 @@ web-react/
 ```text
 ==> 1/2 Start the backend (Spring Boot API) on http://localhost:8080
     WHY: the API must be up before the front end can ask it for the message.
- :: Spring Boot ::                (v4.1.2)
+ :: Spring Boot ::                (v4.2.0)
 ... INFO ... : Started HelloApiApplication in 2.688 seconds (process running for 3.685)
 {"message":"Hello, World!"}
 
@@ -217,7 +217,7 @@ React. The browser shows: **Hello, World!**
 `chrome --headless=new --window-size=640,240 --virtual-time-budget=10000 --screenshot=screenshot.png http://localhost:4173/`.)
 
 ## Sources
-1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (accessed 2026-10-31)
+1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (accessed 2026-12-07)
 2. Introduction to the Standard Directory Layout. Apache Maven. <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html> (accessed 2026-10-31)
 3. Developing Your First Spring Boot Application. Spring Boot. <https://docs.spring.io/spring-boot/tutorial/first-application/index.html> (accessed 2026-10-31)
 4. `createRoot`. React. <https://react.dev/reference/react-dom/client/createRoot> (accessed 2026-10-31)

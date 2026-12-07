@@ -1,0 +1,8 @@
+source: languages/julia/meta.yml
+source_sha: a218cd1f69ca979b6739f610d7dbd7b5cc4baabc
+year_note: "o Julia está em desenvolvimento desde 2009; a versão pública foi anunciada em 2012-02-14; a versão 1.0 veio em 2018-08-08"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O Julia quer a velocidade do C e compila cada função na primeira vez em que ela é chamada; por isso, até um programa de uma linha espera pelo próprio compilador."

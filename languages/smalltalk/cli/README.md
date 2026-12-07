@@ -55,8 +55,8 @@ GNU Smalltalk (gst) is the free implementation of the Smalltalk language, part o
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-06) | GNU Smalltalk 3.2.5, Homebrew `gnu-smalltalk` |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew `gnu-smalltalk` provides arm64 builds |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | APT package `gnu-smalltalk` |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Use WSL or build from source |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | APT package `gnu-smalltalk`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `gnu-smalltalk` is not in the Ubuntu 24.04 package lists. On releases that lack the package, build from source (see the GNU Smalltalk page [2]). Run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Use WSL or build from source. Install WSL with `wsl --install` in an administrator PowerShell [4], then follow the Linux steps in the Ubuntu shell and run `./run.sh` there. |
 
 ## Expected output
 
@@ -69,3 +69,4 @@ Hello, World!
 1. GNU Smalltalk manual. GNU Project. <https://www.gnu.org/software/smalltalk/manual/> (accessed 2026-11-06; archived copy: <https://web.archive.org/web/20250123115149/https://www.gnu.org/software/smalltalk/manual/>, accessed 2026-11-22)
 2. GNU Smalltalk. GNU Project. <https://www.gnu.org/software/smalltalk/> (accessed 2026-11-06; archived copy: <https://web.archive.org/web/20261103070437/http://www.gnu.org/software/smalltalk/>, accessed 2026-11-22)
 3. Goldberg, A. and Robson, D. Smalltalk-80: The Language and Its Implementation. Addison-Wesley, 1983. <https://archive.org/details/smalltalk-80> (accessed 2026-11-06)
+4. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

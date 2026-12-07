@@ -3,8 +3,9 @@
 // references.
 //
 // WHAT: runs on the HTML tree (HAST) of every Markdown page and
-//   - adds <caption>Table n. <heading></caption> to each table, where
-//     <heading> is the text of the nearest heading above it;
+//   - names each table after the nearest heading above it (aria-label; a
+//     visible caption would repeat that heading), or, when no heading comes
+//     before it, adds <caption>Table n</caption>;
 //   - turns a paragraph that holds only an image into
 //     <figure><img><figcaption>Figure n. <alt text></figcaption></figure>;
 //   - marks the list right after a "Sources" or "References" heading with
@@ -68,8 +69,13 @@ export default function academic({ fileURL }) {
             return;
           }
           if (node.tagName === 'table') {
+            // The caption would repeat the heading right above the table, so
+            // the heading names the table instead (aria-label), and the
+            // visible text is not said twice. Without a heading the table
+            // keeps a numbered caption.
             tables++;
-            ctx.prependChild(node, el('caption', {}, [txt(`${labels.table} ${tables}` + (heading ? `. ${heading}` : ''))]));
+            if (heading) ctx.setProperty(node, 'ariaLabel', heading);
+            else ctx.prependChild(node, el('caption', {}, [txt(`${labels.table} ${tables}`)]));
             return;
           }
           // A paragraph that holds one image and nothing else (whitespace aside).

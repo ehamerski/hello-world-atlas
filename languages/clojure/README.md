@@ -168,7 +168,74 @@ map, as the Ring specification defines it [10].
 All three categories are implemented for Clojure, so the page has no "why
 no category" section.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Clojure facts come from the reference and about pages
+on clojure.org [11] [12] [13] [14] [15] [16] [17] [20] [21], from the
+rationale [2] and from Rich Hickey's history paper [1]. The standard
+library API reference was not read, so "not stated" means "not found in the
+pages read". The [comparison page](../../docs/expressiveness.md) puts this
+language next to the others.
+
+**Good for:** "a general-purpose language suitable in those areas where Java is suitable", in the project's words [2]; the project also calls its niche "a functional Lisp for the JVM with strong concurrency support" [2]. Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Clojure was created by Rich Hickey and is developed by a core team of developers [24]. "Initially designed in 2005 and released in 2007, Clojure is a dialect of Lisp, but is not a direct descendant of any prior Lisp." [1] Stable release: "1.12.7 (Nov 18, 2026)" [18]. License: "the Eclipse Public License 1.0" [19]. Standard: not stated by official sources; the rationale says of Common Lisp and Scheme: "Slow/no innovation post standardization" [2]. See History [1]. |
+| 2 | Level of abstraction | "Clojure is designed to be a hosted language, sharing the JVM type system, GC, threads etc. It compiles all functions to JVM bytecode." [21] There are no assignable local variables: "since Clojure does not have mutable local variables, instead of building up values in a mutating loop, you can instead do it functionally with recur or reduce." [11] "recur is the only non-stack-consuming looping construct in Clojure." [14] Whole-collection work: "Clojure defines many algorithms in terms of sequences (seqs)." [21] Whether the language splits expressions from statements: not stated by official sources. Laws: "Clojure is impure, in that it doesn’t force your program to be referentially transparent, and doesn’t strive for 'provable' programs." [13] |
+| 3 | Paradigms, execution, typing | "Clojure is a functional language with a dynamic emphasis" [2]. "Anything you enter into the REPL or load using load-file is automatically compiled to JVM bytecode on the fly. Compiling ahead-of-time is also possible, but not required." [21] Types are checked at run time: "First and foremost, Clojure is dynamic." [21] Type hints are optional: "Clojure supports the use of type hints to assist the compiler in avoiding reflection in performance-critical areas of code." [20] The pages read do not say "strong" for Clojure and do not describe type inference. |
+| 5 | Where it is used and why | "It endeavors to be a general-purpose language suitable in those areas where Java is suitable." [2] Adoption figures: not stated by official sources in the pages read. See also Importance then and now. |
+| 7 | Ecosystem | "These tools allow you to start a REPL for interactive use, download Clojure libraries (including Clojure itself), and run Clojure programs." [18] Governance: a core team develops the language [24]. The API reference page was not read. |
+| 8 | Teaching value | Our reading: a student sees that Clojure has no assignable local variables and that changing state is a choice among four reference types, Vars, Refs, Agents and Atoms [17], which a one-line Hello World does not show. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of files edited. Searched the protocol pages and the page on dispatch with hierarchies. Protocols are named as a mechanism: "Provide a high-performance, dynamic polymorphism construct as an alternative to interfaces" [16]. |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before run time. Searched the protocol, dispatch and datatype pages. The language checks types at run time [21]. Protocol functions "dispatch on the type of their first argument, and thus must have at least one argument" [16]. |
+| E3 Domain modeling | Not stated by official sources that illegal states are rejected before run time. Records: "deftype and defrecord dynamically generate compiled bytecode for a named class with a set of given fields, and, optionally, methods for one or more protocols and/or interfaces." [15] Tagged variants (sum types) were searched for and not found. |
+| E4 Information hiding | The unit is the namespace: "Namespaces are mappings from simple (unqualified) symbols to Vars and/or Classes." [21] One marker exists: ":private - a boolean flag, often set by defn-, used by the author to state the intent that this var is an implementation detail." [17] The default is public: "If this key is not present, the default access is public (e.g. as if :private false)." [14] The pages read do not say fields of a datatype can be hidden. |
+| E5 Notation | Whole-collection work uses sequences: "A seq is a logical list, and unlike most Lisps where the list is represented by a concrete, 2-slot structure, Clojure uses the ISeq interface to allow many data structures to provide access to their elements as sequences." [21] "Sequence functions are typically applied lazily, in order, create intermediate results, and in a single thread." [21] Code is data: "Clojure extends the code-as-data system beyond parenthesized lists (s-expressions) to vectors and maps." [12] User-defined operator syntax: not stated by official sources. |
+| E6 Concurrency | "Clojure simplifies multi-threaded programming in several ways. Because the core data structures are immutable, they can be shared readily between threads." [21] State changes under rules: "Changes to atoms are always free of race conditions." [17] Warnings: "The values placed in Refs must be, or be considered, immutable!! Otherwise, Clojure can’t help you." [17] "Transients require thread isolation." [17] On the actor model: "I chose not to use the actor model for same-process state management in Clojure for several reasons:" [11] Channels are in a contrib library: "core.async is a new contrib library for Clojure that adds support for asynchronous programming using channels." [22] |
+| E7a Growing: vocabulary | User-defined operators on user types: not stated by official sources. Generics: not stated. Value types: not stated. User words look like built-in ones: "Many core constructs of Clojure are not, in fact, primitives, but are normal macros." [21] |
+| E7b Growing: rules of meaning | Macros: "Clojure has a programmatic macro system which allows the compiler to be extended by user code." [21] "Thus macros are functions that are called at compile time to perform transformations of code." [12] "Macros should be reserved for situations for which functions are insufficient, e.g. when you need to control evaluation, generate identifiers etc." [12] |
+| E8 Price and escape hatches | "The reason is performance - you simply can’t get as fast using only pure functions and immutable data." [17] "it is an error if more than one thread manipulates a transient at once." [17] "Normally, one should avoid the use of type hints until there is a known performance bottleneck." [20] Escape hatch: "Clojure is a great Java library consumer, offering the dot-target-member notation for calls to Java." [21] Locks: "These are synchronization primitives that should be avoided in user code. Use the locking macro." [14] |
+
+**Scale of evidence:** every cell comes from the clojure.org pages [11] to
+[16], [17], [18] to [21] and [24], the rationale [2], the history paper [1]
+and the contrib library pages [22] [23], read 2026-11-30. The API reference
+was not read. Ten of the 25 concept cells are "not stated by official
+sources".
+
+**Insights**
+
+1. "In the case of Refs, any interaction you do must occur within a
+   transaction (else Clojure will throw an exception)" [11]. The language has
+   four reference types for state, "Vars, Refs, Agents and Atoms" [17], each
+   with its own coordination rule. Our reading: a Hello World cannot show that
+   state is a choice among four mechanisms.
+2. "The reason is performance - you simply can’t get as fast using only pure
+   functions and immutable data." [17] Our reading: the language gives
+   transients as a controlled mutable escape, with a thread-isolation rule.
+3. "Many core constructs of Clojure are not, in fact, primitives, but are
+   normal macros." [21] Our reading: words such as `when` and `and` are
+   library-level, so user code can add words of the same kind.
+4. "Clojure is impure, in that it doesn’t force your program to be
+   referentially transparent" [13]. The reference guarantees no equational
+   laws, though it states the aim that "programs that are more functional are
+   more robust." [13]
+
+**Use it when / avoid it when:** use it where Java is suitable and you want
+a functional Lisp with strong concurrency support, in the project's words:
+"It endeavors to be a general-purpose language suitable in those areas where
+Java is suitable." [2] The project states no avoid-when sentence. The closest
+sourced limits are: "There is no tail-call optimization and the use of
+self-calls for looping of unknown bounds is discouraged." [14] and that
+Clojure does not strive for "provable" programs [13].
+
 ## Sources
+
 1. A History of Clojure. Rich Hickey, Proc. ACM Program. Lang. 4, HOPL, Article 71, June 2020 (author's PDF as linked from clojure.org/about/history; Internet Archive copy, because download.clojure.org redirects to dl.acm.org, which refuses automated downloads). <https://web.archive.org/web/2023/https://download.clojure.org/papers/clojure-hopl-iv-final.pdf> (accessed 2026-11-04). The published version: <https://doi.org/10.1145/3386321>.
 2. Rationale. Rich Hickey, clojure.org. <https://clojure.org/about/rationale> (accessed 2026-11-04)
 3. Older Downloads (release dates of Clojure 1.0.0 to 1.12.x). clojure.org. <https://clojure.org/releases/downloads_older> (accessed 2026-11-04)
@@ -179,3 +246,17 @@ no category" section.
 8. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-04)
 9. State of Clojure 2025 Results. Christoph Neumann, clojure.org, 2026-02-18. <https://clojure.org/news/2026/02/18/state-of-clojure-2025> (accessed 2026-11-04)
 10. The Ring Specification (SPEC.md). ring-clojure, GitHub. <https://github.com/ring-clojure/ring/blob/master/SPEC.md> (accessed 2026-11-04)
+11. Values and Change: Clojure's approach to Identity and State. clojure.org. <https://clojure.org/about/state> (accessed 2026-11-30)
+12. Clojure as a Dialect of Lisp. clojure.org. <https://clojure.org/about/lisp> (accessed 2026-11-30)
+13. Functional Programming. clojure.org. <https://clojure.org/about/functional_programming> (accessed 2026-11-30)
+14. Special Forms. clojure.org. <https://clojure.org/reference/special_forms> (accessed 2026-11-30)
+15. Datatypes: deftype, defrecord and reify. clojure.org. <https://clojure.org/reference/datatypes> (accessed 2026-11-30)
+16. Protocols. clojure.org. <https://clojure.org/reference/protocols> (accessed 2026-11-30)
+17. Refs and Transactions; Atoms; Agents; Vars and the Global Environment; Transients (reference pages). clojure.org. <https://clojure.org/reference/refs> (accessed 2026-11-30)
+18. Clojure Downloads (stable release 1.12.7, Nov 18, 2026). clojure.org. <https://clojure.org/releases/downloads> (accessed 2026-11-30)
+19. License. clojure.org. <https://clojure.org/community/license> (accessed 2026-11-30)
+20. Java Interop. clojure.org. <https://clojure.org/reference/java_interop> (accessed 2026-11-30)
+21. Concurrent Programming; Dynamic Development; JVM Hosted; Macros; Namespaces; Sequences; Data Structures; Lazy; Reducers. clojure.org. <https://clojure.org/about/jvm_hosted> (accessed 2026-11-30)
+22. core.async README and Rationale. Clojure contrib, GitHub and clojure.github.io. <https://clojure.github.io/core.async/rationale.html> (accessed 2026-11-30)
+23. core.logic README. Clojure contrib, GitHub. <https://raw.githubusercontent.com/clojure/core.logic/master/README.md> (accessed 2026-11-30)
+24. Contributing; Getting Started. clojure.org. <https://clojure.org/community/contributing> (accessed 2026-11-30)

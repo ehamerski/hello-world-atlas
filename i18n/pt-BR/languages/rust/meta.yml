@@ -1,5 +1,5 @@
 source: languages/rust/meta.yml
-source_sha: 072661d3b05e496ab0dde8508ed5cfe45ffb3510
+source_sha: 5cad2e75bd24b6ea538549202a95703d8b29a9f8
 year_note: "iniciado em 2006 como projeto pessoal de Graydon Hoare; investimento da Mozilla a partir de 2009; Rust 1.0 lançado em 2015-05-15"
 categories:
   - folder: "cli"

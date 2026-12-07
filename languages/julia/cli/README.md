@@ -92,8 +92,8 @@ Julia needs no project layout for a single script.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | Julia 1.13.4 from the official tarball; `install.sh`, `run.sh` and `run.sh --verify` run, each exit status 0 |
 | macOS Apple Silicon | ⚠️ not verified | the pinned tarball is for Intel; `install.sh` stops and says so. Julia publishes other tarballs [10] |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | same: pick the Linux tarball and digest from [10] and put them in `julia-env.sh` |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; see the Julia downloads page [3] |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | same: pick the Linux tarball and digest from [10] and put them in `julia-env.sh`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Once `julia` is on `PATH`, run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` downloads Julia only for macOS and Linux and stops on Windows. See the Julia downloads page [3], then run `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 Run these commands in this folder:

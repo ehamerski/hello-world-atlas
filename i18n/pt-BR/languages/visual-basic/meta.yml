@@ -1,0 +1,15 @@
+source: languages/visual-basic/meta.yml
+source_sha: 3f09d9c5fa642a225f1b34bc2b659eb565cfbaed
+year_note: "primeira versão do Visual Basic .NET com o Visual Studio .NET 2002; o Visual Basic em si data de 1991, e o suporte ao IDE do Visual Basic 6.0 terminou em 2008-04-08"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "abre uma janela que mostra `Hello, World!`"
+  - folder: "web"
+    run: "http://localhost:8080 (PORT)"
+humor:
+  line: "O Visual Basic .NET ainda se lê como inglês, e é por isso que ele é tão educado com os seus colchetes."
+  dictionary:
+    - term: "Visual Basic"
+      definition: "uma linguagem que pede para escrever Then e End If com tanta frequência que o teclado começa a parecer educado."

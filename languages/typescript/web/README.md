@@ -128,8 +128,8 @@ Open [`src/server.ts`](src/server.ts) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | Node.js 26.8.2 (nvm), npm 12.2.1, TypeScript 7.0.2, `@types/node` 26.6.6. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. The `typescript` package lists a separate native package for `darwin-arm64` [3]. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` does not install Node.js: if version 24 or newer is missing it prints the nodejs.org steps [12] and stops. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` prints `winget install --id OpenJS.NodeJS.LTS -e` [13] and stops if Node.js is missing. |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` does not install Node.js: if version 24 or newer is missing it prints the nodejs.org steps [12] and stops. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` does not install Node.js 24. Then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no Node.js 24 or newer and stopped. It prints `winget install --id OpenJS.NodeJS.LTS -e` [13]. Then run `./run.sh` in Git Bash or WSL. |
 
 On macOS, if Node.js is missing, `install.sh` offers `brew install node`
 [14].

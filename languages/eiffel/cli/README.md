@@ -87,8 +87,8 @@ assignment. Compare [Java](../../java/README.md) and
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh` (gec already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the Gobo bottle exists for other systems; not run here |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` stops and points to gobosoft.com |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` stops and points to gobosoft.com. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Install Gobo Eiffel by hand from [2], then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh. Install Gobo Eiffel by hand from [2] (release files: [5]), then run `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

@@ -27,14 +27,14 @@ clojure       2  cli desktop web
 cobol         1  cli
 cpp           1  cli desktop web
 csharp        1  cli desktop web web-angular
-dart          2  cli web mobile-flutter
+dart          2  cli desktop web mobile-flutter
 dbase         2  cli
 delphi        2  cli desktop
 eiffel        2  cli
 elixir        2  cli web
 erlang        2  cli desktop web
 fortran       1  cli
-fsharp        3  cli
+fsharp        3  cli web
 go            1  cli desktop web web-vue
 haskell       1  cli web
 java          1  cli desktop desktop-swing web web-react
@@ -61,5 +61,5 @@ simula        2  cli
 smalltalk     2  cli desktop web
 swift         2  cli desktop web mobile-ios
 typescript    3  cli web
-visual-basic  2  cli web
+visual-basic  2  cli desktop web
 zig           3  cli

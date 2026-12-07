@@ -1,6 +1,6 @@
 ---
 source: languages/fortran/README.md
-source_sha: d8617487f037e922587661497b70d22455d62220
+source_sha: 02dbb23fe5b10c01a6e816e1791f94876f68fd65
 ---
 # Fortran
 
@@ -152,7 +152,69 @@ desktop e web:
 
 O Hello World em Fortran é, portanto, apenas um programa de linha de comando.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos de Fortran vêm do rascunho de trabalho do J3 do
+Fortran 2023 [19], da página inicial da Fortran-lang [2], da página de história
+da IBM [3], da página do WG5 sobre o Fortran 2023 [8], do manual do GNU Fortran
+[15] [20] e das páginas da Fortran-lang sobre o gerenciador de pacotes, a
+comunidade e os pacotes [21] [22] [16]. O rascunho é o texto gratuito do
+comitê; o texto do padrão ISO é pago e não foi lido, então a redação final da
+ISO pode diferir. "Não declarado" significa "não encontrado nas páginas lidas".
+A [página de comparação](../../docs/expressiveness.md) põe esta linguagem ao
+lado das outras.
+
+**Bom para:** aritmética rápida sobre grandes arrays numéricos, nas palavras do projeto: "If you're writing a program or a library to perform fast arithmetic computation over large numeric arrays, Fortran is the optimal tool for the job." [2] Guia: [Matemática e física](../../docs/which-language.md#math-and-physics), [Dados e estatística](../../docs/which-language.md#data-and-statistics).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "John Backus, Fortran's primary author" [3]. "In 1957, the IBM Mathematical Formula Translating System, or Fortran, debuted." [3] Padrão atual: "Fortran 2023, ISO/IEC 1539:2023, is the current standard, published November 2023." [8] Licença da linguagem: não declarada pelas fontes oficiais. |
+| 2 | Nível de abstração | "The purpose of this document is to promote portability, reliability, maintainability, and efficient execution of Fortran programs for use on a variety of computing systems." [19] O estado vive em variáveis: "Execution of an intrinsic assignment causes, in effect, the evaluation of the expression expr and all expressions within variable (10.1), the possible conversion of expr to the type and type parameters of the variable (Table 10.9), and the definition of the variable with the resulting value." [19] Trabalho com coleções inteiras: "An elemental operation is an intrinsic operation or a defined operation for which the function is elemental (15.9)." [19] O rascunho não declara leis algébricas; ele permite que o processador "evaluate any mathematically equivalent expression, provided that the integrity of parentheses is not violated." [19] |
+| 3 | Paradigmas, execução, tipagem | "Fortran allows you to write code in a style that best fits your problem: imperative, procedural, array-oriented, object-oriented, or functional." [2] "Fortran is statically and strongly typed, which allows the compiler to catch many programming errors early on for you." [2] O compilador GNU Fortran traduz programas para código de máquina: "The result after compilation of a program is machine code" [20]; o próprio padrão não especifica como os programas são transformados [19]. Inferência de tipos: não declarada pelas fontes oficiais; existe tipagem implícita pela primeira letra, a menos que seja desligada [19]. |
+| 5 | Onde é usada e por quê | "Fortran is mostly used in domains that adopted computation early-science and engineering." [2] "Fortran is the dominant language of High Performance Computing and is used to benchmark the fastest supercomputers in the world." [2] Números de adoção: ver Uso no mercado hoje. |
+| 7 | Ecossistema | "Package manager and build system for Fortran" [21]. "The fortran-lang package index is community-maintained and lists open source Fortran-related projects." [16] "A community-driven project for a de facto 'standard' library for Fortran." [22] Governança: "Fortran is developed by the Working Group 5 of Sub-Committee 22 of the Joint Technical Committee 1 of the International Organization for Standardization and the International Electrotechnical Commission (IEC)." [20] |
+| 8 | Valor didático | Nossa leitura: o estudante vê que a aritmética sobre arrays inteiros e as operações elementais fazem parte da linguagem [19], que o paralelismo é embutido por meio de images e coarrays [19], e que o padrão deixa o processador reescrever a aritmética ao mesmo tempo que avisa que os resultados podem diferir [19], o que um Hello World de uma linha não mostra. |
+| 9 | Hello World | Implementação [cli](cli/) (ver Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais como uma contagem de lugares editados. Pesquisadas as cláusulas do rascunho sobre tipos, expressões, instruções e módulos, e as páginas da Fortran-lang [19] [2]. |
+| E2 Extensão | Não declarado pelas fontes oficiais se um caso esquecido é encontrado antes da execução. Pesquisadas as mesmas páginas. |
+| E3 Modelagem de domínio | "A type is a named categorization of data that, together with its type parameters, determines the set of values, syntax for denoting these values, and the set of operations that interpret and manipulate the values." [19] "Fortran is statically and strongly typed, which allows the compiler to catch many programming errors early on for you." [2] Tipos variantes fechados e genéricos sobre tipos foram procurados e não encontrados. |
+| E4 Ocultação de informação | A unidade é o módulo, com submódulos: "A module contains declarations, specifications, and definitions." [19] "A submodule is a program unit that extends a module or another submodule." [19] "The accessibility attribute specifies the accessibility of an entity via a particular identifier." [19] "If a derived type is defined in the scoping unit of a module, and its name is private in that module, then the type name, and thus the structure constructor (7.5.10) for the type, are accessible only within that module and its descendants." [19] |
+| E5 Notação | "Expressing most mathematical and arithmetic operations over large arrays is as simple as writing them as equations on a whiteboard." [2] "An elemental operation is an intrinsic operation or a defined operation for which the function is elemental (15.9)." [19] Reduções como "Array reduced by addition." [19] Operadores podem receber significado para tipos do usuário: "For intrinsic operator symbols, the generic properties include the intrinsic operations they represent." [19] Economia: "Fortran is a relatively small language that is surprisingly easy to learn and use." [2] |
+| E6 Concorrência | "Execution of a program consists of the asynchronous execution of a fixed number (which may be one) of its images." [19] "Coarrays, teams, events, and collective subroutines allow you to express different parallel programming patterns that best fit your problem at hand." [2] "The restrictions on the statements in a DO CONCURRENT construct are designed to ensure there are no data dependencies between iterations of the loop." [19] Sobre variáveis compartilhadas: "if a variable is defined or becomes undefined on an image in a segment, it shall not be referenced, defined, or become undefined in a segment on another image unless the segments are ordered" [19] |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário: sim: "A defined operation is either a unary operation or a binary operation." [19] Genéricos sobre tipos: não declarado pelas fontes oficiais; interfaces genéricas sobrecarregam procedimentos [19]. Tipos de valor: sim: atribuir um valor de tipo derivado o copia componente por componente [19]. Palavras do usuário que se parecem com as embutidas: sim para operadores e atribuição: "For intrinsic operator symbols, the generic properties include the intrinsic operations they represent." [19] |
+| E7b Crescimento: regras de significado | Nenhum mecanismo de macro ou de extensão de sintaxe é declarado no rascunho. O manual do GNU Fortran diz "The capitalized versions of either form are run through preprocessing." [15] o que é um recurso do compilador, não da linguagem. |
+| E8 Preço e válvulas de escape | "However, mathematically equivalent expressions of numeric type can produce different computational results." [19] A tipagem implícita é um padrão herdado que pode ser desligado: "An IMPLICIT NONE statement can indicate that no implicit typing rules are to apply in a particular scoping unit" [19]. Saída de emergência: "Fortran's standardized C interoperability enables seamless integration into multi-language projects, enabling the optimization of performance-critical components." [2] Sobre velocidade: "Mature and battle-tested compilers and libraries allow you to write code that runs close to the metal, fast." [2] |
+
+**Escala de evidência:** cada célula vem do rascunho de trabalho do J3 do
+Fortran 2023 e das páginas de projeto listadas acima, lidos em 2026-12-02.
+Treze das 25 células de conceitos são "não declarado pelas fontes oficiais".
+
+**Percepções**
+
+1. "An elemental operation is an intrinsic operation or a defined operation for which the function is elemental (15.9)." [19]
+   Nossa leitura: a aritmética sobre arrays inteiros é uma única expressão, e
+   as operações sobre os elementos podem rodar "simultaneously or in any order" [19].
+2. "Execution of a program consists of the asynchronous execution of a fixed number (which may be one) of its images." [19]
+   Nossa leitura: o paralelismo faz parte da linguagem, não de uma biblioteca,
+   com uma regra de ordenação declarada para dados compartilhados.
+3. "the processor may evaluate any mathematically equivalent expression, provided that the integrity of parentheses is not violated." [19]
+   Nossa leitura: o padrão permite que o compilador reescreva a aritmética, e
+   avisa que os resultados podem diferir.
+
+**Use quando / evite quando:** use para trabalho numérico sobre grandes arrays: "If
+you're writing a program or a library to perform fast arithmetic computation
+over large numeric arrays, Fortran is the optimal tool for the job." [2] O
+projeto não declara nenhum não-objetivo; o limite mais próximo é o domínio
+central que ele declara:
+"Fortran is mostly used in domains that adopted computation early-science and
+engineering." [2]
+
 ## Fontes
+
 1. The New Features of Fortran 2003 (WG5 N1648). John Reid. ISO/IEC JTC1/SC22/WG5. <https://wg5-fortran.org/N1601-N1650/N1648.pdf> (acessado em 2026-11-01)
 2. The Fortran Programming Language (home page and FAQ). Fortran-lang. <https://fortran-lang.org/> (acessado em 2026-11-01)
 3. Fortran. IBM Heritage. <https://www.ibm.com/history/fortran> (acessado em 2026-11-01)
@@ -171,3 +233,7 @@ O Hello World em Fortran é, portanto, apenas um programa de linha de comando.
 16. Fortran packages (categories). Fortran-lang. <https://fortran-lang.org/packages/> (acessado em 2026-11-01)
 17. Graphics, plotting and user interfaces. Fortran-lang. <https://fortran-lang.org/packages/graphics/> (acessado em 2026-11-01)
 18. `vmagnin/gtk-fortran`. GitHub. <https://github.com/vmagnin/gtk-fortran> (acessado em 2026-11-01)
+19. Draft Fortran 2023, J3/23-007r1 (WD 1539-1), 13 June 2023 (rascunho gratuito do comitê da ISO/IEC 1539-1:2023, não o texto pago da ISO). INCITS/Fortran (J3) and ISO/IEC JTC1/SC22/WG5. <https://j3-fortran.org/doc/year/23/23-007r1.pdf> (acessado em 2026-12-02)
+20. GNU Fortran manual, 1.1 About GNU Fortran and 1.3 Standards. GCC. <https://gcc.gnu.org/onlinedocs/gfortran/About-GNU-Fortran.html> (acessado em 2026-12-02)
+21. Fortran Package Manager (fpm) documentation. Fortran-lang. <https://fpm.fortran-lang.org/> (acessado em 2026-12-02)
+22. Fortran-lang Community. Fortran-lang. <https://fortran-lang.org/community/> (acessado em 2026-12-02)

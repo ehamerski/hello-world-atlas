@@ -51,6 +51,8 @@ install_ghcup() {
     explain "into ~/.ghcup (no sudo)."
     # --proto '=https' and --tlsv1.2 refuse plain HTTP and old TLS, as on
     # the GHCup page; -fsSL: quiet, but show errors and fail on HTTP errors.
+    # No digest is checked here: the installer is the vendor's own script, fetched over
+    # HTTPS and saved first, so you can read it before it runs; install_pkg asks before each step.
     install_pkg "GHCup's bootstrap script (download only)" \
         curl --proto '=https' --tlsv1.2 -fsSL --create-dirs https://get-ghcup.haskell.org -o "$ghcup_script" \
         || exit 1

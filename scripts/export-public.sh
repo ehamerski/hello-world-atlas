@@ -24,11 +24,11 @@
 #
 # USAGE:
 #   scripts/export-public.sh --dry-run                  # list what HEAD would export
-#   scripts/export-public.sh --dry-run --ref v2.0.0     # ... at a tag
+#   scripts/export-public.sh --dry-run --ref vX.Y.Z     # ... at a tag
 #   scripts/export-public.sh ../public-export           # export HEAD into a folder
-#   scripts/export-public.sh --ref v2.0.0 ../hello-world-public   # into a clone
+#   scripts/export-public.sh --ref vX.Y.Z ../hello-world-public   # into a clone
 # Then, in a clone:
-#   git -C ../hello-world-public commit -m "release v2.0.0"
+#   git -C ../hello-world-public commit -m "release vX.Y.Z"
 
 set -eu
 cd -- "$(dirname -- "$0")/.."

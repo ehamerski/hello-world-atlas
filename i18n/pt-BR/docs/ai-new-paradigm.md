@@ -1,6 +1,6 @@
 ---
 source: docs/ai-new-paradigm.md
-source_sha: 07f4ed2d1e9f9097c051cd91881822fac3c2c188
+source_sha: 3f80f4184d318e975f33c1d49866fbc2cb94ae60
 ---
 # A IA dará origem a um novo paradigma de programação?
 
@@ -340,7 +340,7 @@ se a saída contém `Hello, World!`;
 relativo. Um revisor humano aprovou cada etapa.
 
 Esta é uma pequena versão do laço descrito acima: a intenção é a
-especificação, as verificações são os scripts e as revisões, e as 101
+especificação, as verificações são os scripts e as revisões, e as 104
 implementações em 47 linguagens listadas em
 [`languages/README.md`](../languages/README.md#all-implementations) são os
 artefatos gerados. A segunda rodada acrescentou a categoria `mobile`, em que

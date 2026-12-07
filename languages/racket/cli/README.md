@@ -123,8 +123,8 @@ created `compiled/hello_rkt.zo` and `compiled/hello_rkt.dep`, and
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-12) | Racket 9.3 [cs], Minimal Racket, tarball `racket-minimal-9.3-x86_64-macosx-cs.tgz`, downloaded and checked with the SHA-256 digest from the release page [1]. Run from a clean shell with `env -i`, and installed into an empty folder. The Racket project reported in October 2026 that macOS binaries of versions 8.12 to 9.3 signed with a possibly compromised certificate would stop working once Apple revokes it, and advises installing the current binaries from the download page [11]. `install.sh` downloads the current file. |
 | macOS Apple Silicon | ⚠️ not verified | The release page lists a separate `aarch64-macosx` tarball [1]. `install.sh` stops and names the download page. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` stops and names the download page. The command `racket hello.rkt` is the same. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | The release page lists a Windows installer [1]. The command `racket hello.rkt` is the same in a terminal. |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` stops and names the download page. The command `racket hello.rkt` is the same. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` unpacks only the macOS Intel tarball. Take the Linux installer from the release page [1], then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` downloads Racket only for macOS and Linux and stops on Windows. The release page lists a Windows installer [1]. The command `racket hello.rkt` is the same in a terminal. Run `./run.sh` in Git Bash or WSL after the install. |
 
 ## Expected output
 Run this command in this folder (output from a run on 2026-11-12; `./run.sh

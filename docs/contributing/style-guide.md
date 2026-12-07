@@ -120,6 +120,26 @@ The source rules are in [About the sources](../sources.md). In short:
   web framework this example uses."* An error message says what failed
   and what the reader can do.
 
+### Platform notes rows
+Every README has a **Platform notes** table with one row for Linux and one
+for Windows. A student must be able to act on each row, whether or not it
+was verified:
+- **Install:** give the exact command (`apt-get install …`, `winget install …`,
+  `pacman -S …`) or the official download page, with a numbered citation
+  to the page you read.
+- **Run:** in a row that is not verified, give the run command in code
+  formatting (`./run.sh`; on Windows, in Git Bash or WSL).
+- **Differences:** name what differs from macOS, for example another
+  package name or GUI back end.
+- Do not write only *not run*. A platform that cannot run the program
+  says why, with a source.
+- Mark **verified** only after a run passed on that platform, and give the
+  date.
+
+`scripts/check-platform-notes.py` (step 10 of `scripts/check-language.sh`)
+rejects a row without an install route, and a row that is not verified
+without the run command.
+
 ## 7. Links
 - Link text describes the target: *see [About the sources](../sources.md)*,
   not *click here*.

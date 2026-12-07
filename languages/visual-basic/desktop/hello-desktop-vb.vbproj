@@ -1,0 +1,28 @@
+<!--
+  hello-desktop-vb.vbproj - Visual Basic (VB.NET) desktop: the project file read by
+  MSBuild ("dotnet build"). Avalonia, the cross-platform UI toolkit, is not part of
+  .NET: it comes from NuGet, the .NET package registry. "dotnet restore" (run by
+  ./install.sh and again by "dotnet build") downloads the PackageReference items.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe: a GUI program. On Windows it opens no console window;
+         on macOS and Linux it is the same as Exe. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>HelloDesktop</RootNamespace>
+    <!-- The program starts in Sub Main of Module Program, not in a Form. -->
+    <StartupObject>HelloDesktop.Program</StartupObject>
+    <OptionStrict>On</OptionStrict>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exact versions, so every student builds with the same Avalonia
+         (the same three package names as ../../csharp/desktop, an earlier version). -->
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+  </ItemGroup>
+
+</Project>

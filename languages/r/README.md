@@ -97,6 +97,69 @@ package. The CRAN package `shiny` is described as a web application framework
 for R [8]. The R distribution does not include it, and this repository does
 not add it.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The R facts come from the R project manuals on CRAN: the
+language definition [6], the introduction [12], the FAQ [3] and the guide to
+writing extensions [13]. The standard library reference was not read, so "not
+stated" means "not found in the pages read". The
+[comparison page](../../docs/expressiveness.md) puts this language next to the
+others.
+
+**Good for:** statistical computation and graphics, in the project's words "a system for statistical computation and graphics" [6]. Guide: [Data and statistics](../../docs/which-language.md#data-and-statistics).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "R was initially written by Ross Ihaka and Robert Gentleman at the Department of Statistics of the University of Auckland in Auckland, New Zealand." [3] Version read: "This manual is for R, version 4.6.2 (2026-10-29)." [6] License: "R is released under the GNU General Public License (GPL), version 2 or version 3." [3] Standard: not stated by official sources; searched the manuals for a standard or specification. See History [1]. |
+| 2 | Level of abstraction | "The language syntax has a superficial similarity with C, but the semantics are of the FPL (functional programming language) variety with stronger affinities with Lisp and APL." [6] Whole-collection work is the normal style: "In addition many operations, especially arithmetic ones, are vectorized so you may not need to use a loop." [6] Explicit loops and assignment exist: "R has three statements that provide explicit looping." [6] Whether the language splits expressions from statements: not stated by official sources. Laws for reasoning about programs: not stated. |
+| 3 | Paradigms, execution, typing | "R is a functional programming language and allows dynamic creation and manipulation of functions and language objects" [6]. "The core of R is an interpreted computer language which allows branching and looping as well as modular programming using functions." [3] A byte code compiler ships as a package: "compiler R byte code compiler (added in R 2.13.0)." [3] Static or dynamic checking, strength and type inference: not stated by official sources; the manuals do not use those terms. |
+| 5 | Where it is used and why | "It provides, among other things, a programming language, high level graphics, interfaces to other languages and debugging facilities." [6] Adoption figures: see Market usage today [10] [11]. |
+| 7 | Ecosystem | The Comprehensive R Archive Network (CRAN) is "a collection of sites which carry identical material, consisting of the R distribution(s), the contributed extensions, documentation for R, and binaries." [3] "The R Foundation is a not for profit organization working in the public interest." [3] |
+| 8 | Teaching value | Our reading: a student sees that a number in R is already a vector, single numbers and strings "are still vectors, of length 1; there are no more basic types." [6] A one-line Hello World does not show this. |
+| 9 | Hello World | [cli](cli/) implementation (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of files edited. Searched the object-oriented chapter. Methods are ordinary functions found by class: "Generic functions should consist of a single statement." [6] |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before run time. Searched the object-oriented chapter. It says of the checks that other object systems give: "Unfortunately because of the way that the object system is incorporated into R this advantage does not obtain." [6] |
+| E3 Domain modeling | Not stated by official sources that illegal states are rejected before run time. Records are lists: "Lists have elements, each of which can contain any type of R object, i.e. the elements of a list do not have to be of the same type." [6] Tagged variants (sum types) were searched for and not found. |
+| E4 Information hiding | The unit is the package namespace: "This system allows the package writer to specify which variables in the package should be exported to make them available to package users, and which variables should be imported from other packages." [13] "Namespaces are sealed once they are loaded." [13] Visibility levels inside a function or a class: not stated by official sources. |
+| E5 Notation | Arrays are first-class: "a suite of operators for calculations on arrays, in particular matrices" [12]. Users can add infix operators: "R allows user-defined infix operators." [6] Operators can be changed per class: "This means that operators such as == or < can have their behaviour modified for members of special classes." [6] |
+| E6 Concurrency | Not stated by official sources as a model in the language manuals. Searched the language definition, the introduction and the FAQ. One package is named: "parallel Support for parallel computation, including by forking and by sockets, and random-number generation (added in R 2.14.0)." [3] State is shared by reference only through environments: "Unlike most other R objects, environments are not copied when passed to functions or used in assignments." [6] |
+| E7a Growing: vocabulary | User-defined operators: yes, "R allows user-defined infix operators." [6] Generics: not stated. Value types: not stated. User words look like built-in ones: "Technically speaking, switch is just another function, but its semantics are close to those of control structures of other programming languages." [6] "Most of the user-visible functions in R are written in R." [3] |
+| E7b Growing: rules of meaning | Macros: not stated by official sources; searched the language definition and the introduction. Closest: "R belongs to a class of programming languages in which subroutines have the ability to modify or construct other subroutines and evaluate the result as an integral part of the language itself." [6] |
+| E8 Price and escape hatches | "R is very much a vehicle for newly developing methods of interactive data analysis." [12] "However, most programs written in R are essentially ephemeral, written for a single piece of data analysis." [12] Escape hatch: "It is possible for the user to interface to procedures written in the C, C++, or FORTRAN languages for efficiency." [3] "Functions .C and .Fortran provide a standard interface to compiled code that has been linked into R, either at build time or via dyn.load." [6] |
+
+**Scale of evidence:** every cell comes from the four R manuals [6] to [13],
+read 2026-12-01. The standard library reference was not read. Twelve of the 25
+concept cells are "not stated by official sources".
+
+**Insights**
+
+1. "The class system is facilitated through the class attribute." [6] The
+   manual also warns: "Users are cautioned to use the object system in a
+   straightforward manner." [6] Our reading: a student sees no class
+   declaration in R, only an attribute that functions look up.
+2. "When the argument is accessed, the stored expression is evaluated in the
+   stored environment, and the result is returned." [6] Our reading: arguments
+   are promises, which is why a function can read the expression a caller wrote
+   with `substitute` [6].
+3. "Unlike most other R objects, environments are not copied when passed to
+   functions or used in assignments." [6] Our reading: most values behave as
+   if copied, and environments are the exception that gives shared state.
+4. "Free variables become local variables if they are assigned to." [12]
+   Our reading: plain assignment inside a function makes a local variable, so
+   changing an outer one takes a separate operator, which Hello World cannot
+   show.
+
+**Use it when / avoid it when:** use it for statistical computation and
+graphics, in the project's words: "R is a system for statistical computation
+and graphics." [6] The project states no avoid-when sentence. The closest
+sourced limit is that the object system gives none of the usual consistency
+checks [6], and that "most programs written in R are essentially ephemeral"
+[12].
+
 ## Sources
 
 1. Ross Ihaka and Robert Gentleman. R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314, 1996. <https://doi.org/10.1080/10618600.1996.10474713> (accessed 2026-11-11; the publisher site refuses automated access, so the citation is checked against section 2.7 of the R FAQ [3])
@@ -111,3 +174,4 @@ not add it.
 10. TIOBE Index for November 2026. TIOBE Software BV. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-11)
 11. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-20)
 12. An Introduction to R, for R 4.6.2 (2026-10-29), section 1.5 and appendix B. R Core Team. CRAN. <https://cran.r-project.org/doc/manuals/r-release/R-intro.html> (accessed 2026-11-11)
+13. Writing R Extensions, for R 4.6.2 (2026-10-29). R Core Team. CRAN. <https://cran.r-project.org/doc/manuals/r-release/R-exts.html> (accessed 2026-12-01)

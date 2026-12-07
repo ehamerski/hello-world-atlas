@@ -34,7 +34,13 @@
 #                       "no screenshot";
 #   9. implementations table - the table in the language README.md has the
 #                       toolchain and status of each category in meta.yml
-#                       (scripts/check-impl-table.py).
+#                       (scripts/check-impl-table.py);
+#  10. platform notes - the Linux and Windows rows of each README give an
+#                       install route, and a not-verified row gives the run
+#                       command too (scripts/check-platform-notes.py);
+#  11. markdown shape - no <<PLACEHOLDER>> is left in the Markdown, and no
+#                       text line follows a table directly
+#                       (scripts/check-markdown-shape.py).
 #   Every check runs, even after one fails, and the summary lists the ones
 #   that failed. Exit code 0 = the language is complete, 1 = it is not.
 #
@@ -142,6 +148,16 @@ run "screenshots" check_screenshots "$@"
 step "9. The implementations table of each language README matches meta.yml"
 explain "The table is written by hand; meta.yml is the source, so a changed status or toolchain must reach it too."
 run "implementations table" python3 scripts/check-impl-table.py "$@"
+
+step "10. The Linux and Windows rows tell a student what to do"
+explain "A row that only says 'not run' gives no install route; docs/contributing/style-guide.md has the standard."
+run "platform notes" python3 scripts/check-platform-notes.py "$@"
+
+step "11. No placeholder is left and no table swallows the next paragraph"
+explain "An unfilled <<NAME>> publishes an empty value; a text line right after a table renders as a table row."
+for lang in "$@"; do
+    run "markdown shape ($lang)" python3 scripts/check-markdown-shape.py "languages/$lang"
+done
 
 if [ -n "$FAILED" ]; then
     fail "Not complete. These checks failed (their messages are above):$FAILED"

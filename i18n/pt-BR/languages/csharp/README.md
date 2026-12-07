@@ -1,6 +1,6 @@
 ---
 source: languages/csharp/README.md
-source_sha: 9b56289b5fdb4673490caae83be370a958e68fbc
+source_sha: 0e02550d6a7c657fbc771cee968b89dd0c757e77
 ---
 # C#
 
@@ -166,6 +166,67 @@ para junto do programa.
 
 O C# tem uma implementação em cada uma dessas quatro categorias.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos sobre o C# vêm do Microsoft Learn: o tour da
+linguagem [1], as páginas da especificação do C# [14], as páginas da
+referência da linguagem (por exemplo [16], [20], [22], [23]) e as páginas do
+.NET. As páginas da especificação são marcadas ali como uma renderização em
+rascunho do texto da Ecma International. As páginas atuais descrevem o C# 15,
+lançado em novembro de 2026 [24]; o C# 15 é o padrão apenas para projetos que
+têm como alvo `net11.0` [24]. A [página de comparação](../../docs/expressiveness.md)
+coloca esta linguagem ao lado das outras.
+
+**Bom para:** aplicativos para dispositivos, servidores e a nuvem. O tour diz: "C# programs can run on many different devices, from Internet of Things (IoT) devices to the cloud and everywhere in between. You can write apps for phone, desktop, and laptop computers and servers." [1] Guia: [Engenharia de software, do simples ao complexo](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Aplicativos mobile e desktop](../../docs/which-language.md#mobile-and-desktop-apps).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "The principal inventors of this language were Anders Hejlsberg, Scott Wiltamuth, and Peter Golde." [14] "The first widely distributed implementation of C# was released by Microsoft in July 2000" [14]. Versão atual: C# 15 [24]. Padrão: ECMA-334 [6]. Licença: o repositório `dotnet/runtime` está sob "The MIT License (MIT)" [15]; uma página de licença do próprio compilador C#: não declarado pelas fontes oficiais. |
+| 2 | Nível de abstração | Nas palavras do tour: "C# apps benefit from the runtime's automatic memory management." [1] Variáveis são armazenamento: "Variables represent storage locations." [29] Expressões e instruções são capítulos separados da especificação [29]. Trabalho sobre coleções inteiras: Language-Integrated Query (LINQ), "a set of technologies based on the integration of query capabilities directly into the C# language" [27]. As páginas lidas não declaram leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "Based on object-oriented principles, it incorporates many features from other paradigms, not least functional programming." [1] "C# is a compiled language." [1] O código-fonte é compilado para uma linguagem intermediária comum, e "a just-in-time (JIT) compiler translates the CIL into native code" [26]. "C# is a strongly typed language." [16] O tipo `dynamic` "bypasses static type checking" [25], portanto a verificação é de ambos os tipos (nossa leitura). Inferência local com `var` [16]. |
+| 5 | Onde é usada e por quê | "C# programs can run on many different devices, from Internet of Things (IoT) devices to the cloud and everywhere in between." [1] Essa é a declaração do fabricante, não uma pesquisa. Veja também Importância antes e agora. |
+| 7 | Ecossistema | "NuGet, which defines how packages for .NET are created, hosted, and consumed" [30]. A linguagem é projetada de forma aberta: "C# language design takes place in the open with community participation." [28] |
+| 8 | Valor didático | Não declarado pelas fontes oficiais nas páginas lidas. |
+| 9 | Hello World | implementações [cli](cli/), [desktop](desktop/), [web](web/) e [web-angular](web-angular/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E2 Extensão | O C# 15 acrescenta tipos união com "exhaustive pattern matching" [23]. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E4 Ocultação de informação | O namespace organiza nomes e o assembly é a unidade de acesso: "internal: Only code in the same assembly can access this type or member." [18] Níveis: public, private, protected, internal, protected internal e private protected [18]. "By default, class and struct members ... have private access." [18] |
+| E5 Notação | "You can overload a predefined C# operator in a user-defined type." [20] O trabalho sobre coleções inteiras é a sintaxe de consulta [27]. Nenhum operador de arranjo elemento a elemento foi encontrado. |
+| E6 Concorrência | Threads, tarefas com `async`/`await`, canais e travas, da biblioteca do .NET e da sintaxe da linguagem [1]. Estado nomeado e concorrência são combinados com travas: "The lock statement acquires the mutual-exclusion lock for a given object" [21]. A página adverte: "Avoid using the same lock object instance for different shared resources, as it might result in deadlock or lock contention." [21] Se a linguagem verifica corridas de dados: não declarado pelas fontes oficiais. |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário em tipos do usuário: sim [20]. Novos símbolos de operador: não declarado pelas fontes oficiais. Genéricos: sim, "Generics let you write code that works with any type while keeping full type safety." [19] Tipos de valor: sim, "Structure types have value semantics." [17] |
+| E7b Crescimento: regras de significado | Não há sistema de macros: "Unlike C and C++ directives, you can't use these directives to create macros." [31] A geração em tempo de compilação existe por meio de geradores de código-fonte, que as páginas situam na plataforma do compilador, não na referência da linguagem. |
+| E8 Preço e válvulas de escape | "the language was not intended to compete directly on performance and size with C or assembly language" [14] Válvulas de escape: "C# also supports an unsafe context, in which you can write unverifiable code." [22]; o tipo `dynamic`; e chamadas a código não gerenciado por meio de serviços de interoperabilidade. |
+
+**Escala de evidência:** as células de texto de referência vêm de [1], [14], [6], [15], [25], [26], [27], [28], [29],
+[16], [17], [18], [19], [20], [21], [22], [23], [24], [31] e [30] (lidas em
+2026-11-30).
+
+**Percepções**
+
+1. O C# 15 acrescenta tipos união: "A union type represents a value that can be one
+   of several case types." [23] Nossa leitura: o material mais antigo usa uma hierarquia de classes ou de records, de modo que qualquer comparação do problema da expressão
+   deve dizer qual versão do C# foi executada.
+2. "Unlike C and C++ directives, you can't use these directives to create
+   macros." [31] Nossa leitura: a nova sintaxe vem da equipe do compilador e
+   de geradores de código-fonte, não de código na referência da linguagem.
+3. A própria referência da linguagem oferece três válvulas de escape: `unsafe` [22],
+   `dynamic` [25] e interoperabilidade. Junto com a frase em E8,
+   nossa leitura é que o C# troca um pouco de desempenho bruto por segurança gerenciada
+   por padrão e deixa o programador optar por sair dela.
+
+**Use quando / evite quando:** use quando quiser código produtivo e portável:
+"C# is a cross-platform general purpose language that makes developers
+productive while writing highly performant code." [1] Evite quando for preciso
+competir com C ou assembly em desempenho e tamanho: "the language was not
+intended to compete directly on performance and size with C or assembly
+language." [14] O projeto não declara nenhum outro não-objetivo; a segunda
+parte é o limite com fonte mais próximo.
+
 ## Fontes
 1. Overview - A tour of C#. Microsoft Learn. <https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/overview> (acessado em 2026-11-01)
 2. The history of C#. Microsoft Learn. <https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history> (acessado em 2026-11-01)
@@ -180,3 +241,21 @@ O C# tem uma implementação em cada uma dessas quatro categorias.
 11. 2026 Stack Overflow Developer Survey: programming languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (acessado em 2026-11-01)
 12. 2026 Stack Overflow Developer Survey: admired and desired languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/da-language> (acessado em 2026-11-01)
 13. 2026 Stack Overflow Developer Survey: web frameworks and technologies (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/web-framework> (acessado em 2026-11-01)
+14. Introduction - C# language specification. Microsoft Learn (rendering of the Ecma International text). <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction> (acessado em 2026-11-30)
+15. LICENSE.TXT of dotnet/runtime. .NET Foundation and Contributors (GitHub). <https://raw.githubusercontent.com/dotnet/runtime/main/LICENSE.TXT> (acessado em 2026-11-30)
+16. The C# type system. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/> (acessado em 2026-11-30)
+17. Structure types - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/struct> (acessado em 2026-11-30)
+18. Access Modifiers. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers> (acessado em 2026-11-30)
+19. Generic types and methods. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics> (acessado em 2026-11-30)
+20. Operator overloading - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading> (acessado em 2026-11-30)
+21. The lock statement - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock> (acessado em 2026-11-30)
+22. Unsafe code, pointers to data, and function pointers - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/unsafe-code> (acessado em 2026-11-30)
+23. Union types - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union> (acessado em 2026-11-30)
+24. "What's new in C# 15". Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15> (acessado em 2026-11-30)
+25. Using type dynamic. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/advanced-topics/interop/using-type-dynamic> (acessado em 2026-11-30)
+26. Managed Execution Process - .NET. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process> (acessado em 2026-11-30)
+27. Language Integrated Query (LINQ) - C#. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/linq/> (acessado em 2026-11-30)
+28. Annotated C# strategy (Language strategy - A tour of C#). Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/strategy> (acessado em 2026-11-30)
+29. C# language specification (chapters 8, 9, 12, 13, 15, 19, 24). Microsoft Learn (rendering of the Ecma International text). <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/> (acessado em 2026-11-30)
+30. What is NuGet and what does it do?. Microsoft Learn. <https://learn.microsoft.com/en-us/nuget/what-is-nuget> (acessado em 2026-11-30)
+31. Preprocessor directives - C# reference. Microsoft Learn. <https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/preprocessor-directives> (acessado em 2026-11-30)

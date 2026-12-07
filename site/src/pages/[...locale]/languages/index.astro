@@ -140,25 +140,25 @@ const finderData = {
   </div>
 
   <div class="finder-table" id="finder-table" role="region" aria-labelledby="finder-caption" tabindex="0" hidden>
-    <table>
+    <table class="stack-table" role="table">
       <caption id="finder-caption" lang={langOf('cards.tableCaption')}>{format(ui['cards.tableCaption'], { sort: ui['cards.sort.name'].charAt(0).toLowerCase() + ui['cards.sort.name'].slice(1) })}</caption>
-      <thead lang={langOf('cards.col.language')}>
-        <tr>
-          <th scope="col" data-sort="name">{ui['cards.col.language']}</th>
-          <th scope="col" data-sort="oldest newest">{ui['cards.col.released']}</th>
-          <th scope="col">{ui['cards.col.paradigms']}</th>
-          <th scope="col">{ui['cards.col.platforms']}</th>
-          <th scope="col" data-sort="most">{ui['cards.col.implementations']}</th>
+      <thead lang={langOf('cards.col.language')} role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader" data-sort="name">{ui['cards.col.language']}</th>
+          <th scope="col" role="columnheader" data-sort="oldest newest">{ui['cards.col.released']}</th>
+          <th scope="col" role="columnheader">{ui['cards.col.paradigms']}</th>
+          <th scope="col" role="columnheader">{ui['cards.col.platforms']}</th>
+          <th scope="col" role="columnheader" data-sort="most">{ui['cards.col.implementations']}</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {languages.map((l) => (
-          <tr data-slug={l.slug}>
-            <td><a href={l.url}>{l.name}</a> <span class="finder-via" lang={langOf('cards.alsoCalled')} hidden></span>{!l.translated && <span> ({ui['cards.inEnglish']})</span>}</td>
-            <td>{year(l.year)}</td>
-            <td>{l.paradigms.join(', ')}</td>
-            <td lang={langOf('cards.kind.cli')}>{platforms(l.kinds)}</td>
-            <td>{l.implementations}</td>
+          <tr data-slug={l.slug} role="row">
+            <td role="rowheader" class="stack-title"><a href={l.url}>{l.name}</a> <span class="finder-via" lang={langOf('cards.alsoCalled')} hidden></span>{!l.translated && <span> ({ui['cards.inEnglish']})</span>}</td>
+            <td role="cell" data-label={ui['cards.col.released']}>{year(l.year)}</td>
+            <td role="cell" data-label={ui['cards.col.paradigms']}>{l.paradigms.join(', ')}</td>
+            <td role="cell" data-label={ui['cards.col.platforms']} lang={langOf('cards.kind.cli')}>{platforms(l.kinds)}</td>
+            <td role="cell" data-label={ui['cards.col.implementations']}>{l.implementations}</td>
           </tr>
         ))}
       </tbody>

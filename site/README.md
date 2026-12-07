@@ -29,6 +29,10 @@ cd site && npm run preview       # serve an existing build
 | `scripts/source-code.mjs` | finds the comment lines, entry point and greeting line of a source file (used by the Anatomy sections, the comparator and the facts) | yes |
 | `scripts/test-source-code.mjs` | fixture tests for the language tables and for `generate.mjs --check` | yes |
 | `scripts/measure-facts.mjs` | measures every implementation (lines, files, dependencies, build output, run time) into `data/facts.json`; run it by hand, it builds and runs every cli program; `--check` only checks that `data/facts.json` is up to date | yes |
+| `scripts/capture-cli-output.mjs` | runs every cli implementation and saves what `run.sh` prints into `data/cli-output.json`; run it by hand, it needs each toolchain; `--check` only checks that the file is up to date | yes |
+| `data/cli-output.json` | the captured output, drawn as the terminal images of the cli pages | yes |
+| `scripts/svg-art.mjs` | draws the terminal image and the flow diagram as SVG text | yes |
+| `scripts/make-diagrams.mjs` | writes the two diagrams of the home page to `../docs/images/`; `--check` fails when they are out of date | yes |
 | `data/facts.json` | the measured facts, with the method and the machine, shown on the Measured facts page | yes |
 | `scripts/check-a11y.mjs` | checks the built site against WCAG 2.2 AA with axe-core in light and dark mode; `--screenshots <dir>` also saves PNGs | yes |
 | `plugins/academic.mjs` | numbered table and figure captions, bibliography-style Sources lists | yes |

@@ -1,6 +1,6 @@
 ---
 source: README.md
-source_sha: 9118e7db04da53f662b8fd66b555fc327fa93ab1
+source_sha: 11f46998e221f0637cb453a9dc0538f8e3d61ea0
 ---
 # Hello World em várias linguagens de programação
 
@@ -41,7 +41,7 @@ mas marcados como **não verificados**
 ## Linguagens
 <!-- BEGIN GENERATED: language-table -->
 <!-- Do not edit by hand: run python3 scripts/gen-readme.py (source: languages/*/meta.yml). -->
-**101 implementações** em **47 linguagens**: 100 são executadas por `scripts/verify-all.sh` e 1 é somente documentada.
+**104 implementações** em **47 linguagens**: 103 são executadas por `scripts/verify-all.sh` e 1 é somente documentada.
 
 Situação: ✅ verificado · 🔶 compromisso · ⚠️ não verificado · 📄 somente documentado · – não implementado (o README da linguagem explica o motivo).
 
@@ -59,13 +59,13 @@ Situação: ✅ verificado · 🔶 compromisso · ⚠️ não verificado · 📄
 | [Clojure](languages/clojure/README.md) | 2007 | Rich Hickey | [functional](docs/paradigms.md#functional) / concurrent | ✅ [cli](languages/clojure/cli/) | ✅ [Swing](languages/clojure/desktop/) | ✅ [Ring](languages/clojure/web/) | – | – |
 | [COBOL](languages/cobol/README.md) | 1959 | CODASYL | [imperative](docs/paradigms.md#imperative) | ✅ [cli](languages/cobol/cli/) | – | – | – | – |
 | [Common Lisp](languages/lisp/README.md) | 1958 | John McCarthy | multi-paradigm / [functional](docs/paradigms.md#functional) | ✅ [cli](languages/lisp/cli/) | – | ✅ [web](languages/lisp/web/) | – | – |
-| [Dart](languages/dart/README.md) | 2011 | Lars Bak | [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/dart/cli/) | – | ✅ [web](languages/dart/web/) | – | ✅ [mobile-flutter](languages/dart/mobile-flutter/) |
+| [Dart](languages/dart/README.md) | 2011 | Lars Bak | [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/dart/cli/) | ✅ [desktop](languages/dart/desktop/) | ✅ [web](languages/dart/web/) | – | ✅ [mobile-flutter](languages/dart/mobile-flutter/) |
 | [dBASE](languages/dbase/README.md) | 1981 | Wayne Ratliff | [imperative](docs/paradigms.md#imperative) | 🔶 [cli](languages/dbase/cli/) | – | – | – | – |
 | [Delphi (Object Pascal dialect)](languages/delphi/README.md) | 1995 | Anders Hejlsberg | [imperative](docs/paradigms.md#imperative) / [object-oriented](docs/paradigms.md#object-oriented) | 🔶 [cli](languages/delphi/cli/) | 🔶 [desktop](languages/delphi/desktop/) | – | – | – |
 | [Eiffel](languages/eiffel/README.md) | 1986 | Bertrand Meyer, Jean-Marc Nerson | [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/eiffel/cli/) | – | – | – | – |
 | [Elixir](languages/elixir/README.md) | 2012 | José Valim | [functional](docs/paradigms.md#functional) / concurrent | ✅ [cli](languages/elixir/cli/) | – | ✅ [web](languages/elixir/web/) | – | – |
 | [Erlang](languages/erlang/README.md) | 1986 | Joe Armstrong, Robert Virding, Mike Williams | [functional](docs/paradigms.md#functional) / concurrent | ✅ [cli](languages/erlang/cli/) | ✅ [desktop](languages/erlang/desktop/) | ✅ [web](languages/erlang/web/) | – | – |
-| [F#](languages/fsharp/README.md) | 2002 | Don Syme | [functional](docs/paradigms.md#functional) / multi-paradigm | ✅ [cli](languages/fsharp/cli/) | – | – | – | – |
+| [F#](languages/fsharp/README.md) | 2002 | Don Syme | [functional](docs/paradigms.md#functional) / multi-paradigm | ✅ [cli](languages/fsharp/cli/) | – | ✅ [web](languages/fsharp/web/) | – | – |
 | [Fortran](languages/fortran/README.md) | 1957 | John Backus | [imperative](docs/paradigms.md#imperative) / [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/fortran/cli/) | – | – | – | – |
 | [Go](languages/go/README.md) | 2009 | Robert Griesemer, Rob Pike, Ken Thompson | [imperative](docs/paradigms.md#imperative) / concurrent | ✅ [cli](languages/go/cli/) | ✅ [desktop](languages/go/desktop/) | ✅ [web](languages/go/web/) | ✅ [Vue](languages/go/web-vue/) | – |
 | [Haskell](languages/haskell/README.md) | 1990 | Haskell committee | [functional](docs/paradigms.md#functional) | ✅ [cli](languages/haskell/cli/) | – | ✅ [web](languages/haskell/web/) | – | – |
@@ -92,7 +92,7 @@ Situação: ✅ verificado · 🔶 compromisso · ⚠️ não verificado · 📄
 | [Smalltalk](languages/smalltalk/README.md) | 1972 | Adele Goldberg, Dan Ingalls, Ted Kaehler, Larry Tesler, Xerox PARC | [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/smalltalk/cli/) | ✅ [desktop](languages/smalltalk/desktop/) | ✅ [web](languages/smalltalk/web/) | – | – |
 | [Swift](languages/swift/README.md) | 2014 | Chris Lattner | multi-paradigm / [object-oriented](docs/paradigms.md#object-oriented) / [functional](docs/paradigms.md#functional) | ✅ [cli](languages/swift/cli/) | ✅ [desktop](languages/swift/desktop/) | ✅ [web](languages/swift/web/) | – | ✅ [mobile-ios](languages/swift/mobile-ios/) |
 | [TypeScript](languages/typescript/README.md) | 2012 | Anders Hejlsberg | multi-paradigm / [object-oriented](docs/paradigms.md#object-oriented) | ✅ [cli](languages/typescript/cli/) | – | ✅ [web](languages/typescript/web/) | – | – |
-| [Visual Basic (VB.NET)](languages/visual-basic/README.md) | 2002 | Microsoft | [object-oriented](docs/paradigms.md#object-oriented) / [imperative](docs/paradigms.md#imperative) | ✅ [cli](languages/visual-basic/cli/) | – | ✅ [web](languages/visual-basic/web/) | – | – |
+| [Visual Basic (VB.NET)](languages/visual-basic/README.md) | 2002 | Microsoft | [object-oriented](docs/paradigms.md#object-oriented) / [imperative](docs/paradigms.md#imperative) | ✅ [cli](languages/visual-basic/cli/) | ✅ [desktop](languages/visual-basic/desktop/) | ✅ [web](languages/visual-basic/web/) | – | – |
 | [Zig](languages/zig/README.md) | 2016 | Andrew Kelley | [imperative](docs/paradigms.md#imperative) | ✅ [cli](languages/zig/cli/) | – | – | – | – |
 <!-- END GENERATED: language-table -->
 

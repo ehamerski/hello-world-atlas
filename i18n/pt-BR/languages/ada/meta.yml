@@ -1,5 +1,5 @@
 source: languages/ada/meta.yml
-source_sha: ab414c2401d28d4d4ce5963fe8889c92ad3ff5b8
+source_sha: ed30c517578e2aec4e7a779c92f2f9259fd86a26
 year_note: "Programa do DoD iniciado em 1974; requisitos Steelman em 1978; nome Ada em 1979; Ada 83 publicado como MIL-STD-1815 em 1983, ISO 8652:1987"
 categories:
   - folder: "cli"

@@ -234,7 +234,63 @@ installed on every OS (`gi-gtk`, Monomer), depend on a binding with no
 release since 2017 (wxHaskell), or be a web page (threepenny-gui). None shows Haskell in "the
 most simple and direct way".
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Haskell facts come from the Haskell 2010 Language
+Report [35] and, for features that are not in the Report, from the GHC
+User's Guide 9.10.3 [40]; a feature taken from the guide says so. The [comparison page](../../docs/expressiveness.md)
+puts this language next to the others.
+
+**Good for:** teaching, research and applications, including building large systems. The Haskell 2010 Report preface gives this as a design goal: "It should be suitable for teaching, research, and applications, including building large systems." [36] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Designed by a committee that formed after a 1987 meeting at FPCA '87 [36]; the Report's editor is Simon Marlow [35]. Individual designers: not stated in the pages read (see History). The language definition read is Haskell 2010. GHC 9.10.3 is the compiler version used here; the GHC home page does not label a release "stable" [41]. License of GHC: BSD-style conditions [41]. |
+| 2 | Level of abstraction | In the Report's words: "Haskell is a general purpose, purely functional programming language incorporating many recent innovations in programming language design." [35] The core has no assignment; a mutable variable is a library type: "A mutable variable in the IO monad." [43] Expressions are the unit of the language: "An expression denotes a value and has a static type" [35]. Whole-collection work: list comprehensions and folds [35]. The Report states laws for classes, for example that instances of Functor "should satisfy" `fmap id = id` [39]. |
+| 3 | Paradigms, execution, typing | "Purely functional" [35]. GHC "compiles Haskell programs either directly to native code or by using LLVM as a back-end" and its interactive environment "quickly compiles Haskell to bytecode" [41]. Static: "Haskell uses a traditional Hindley-Milner polymorphic type system to provide a static type semantics" [37], with inference of principal types [37]. The Report does not use the word "strong". The GHC guide names loopholes, for example `unsafePerformIO` [40]. |
+| 5 | Where it is used and why | The committee's goal: "It should be suitable for teaching, research, and applications, including building large systems." [36] Adoption figures: not stated by official sources. |
+| 6 | What it can do | See "Use it when" below. |
+| 7 | Ecosystem | "Cabal is a system for building and packaging Haskell libraries and programs." and "Hackage is the Haskell community's central package archive of open source software." [45] |
+| 8 | Teaching value | Our reading: a student sees evaluation by need ("a function argument is evaluated only when required" [39]) and effects kept out of the core (the `IORef` and STM entries above), which Hello World does not show. |
+| 9 | Hello World | [cli](cli/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources in the pages read. |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | The type system allows user-defined algebraic data types [35], and a type can be exported without its constructors to make an abstract type [38]. |
+| E4 Information hiding | The unit is the module: "Modules provide a way to control namespaces and to re-use software in large programs." [35] An export list chooses what is visible [38]; "The ability to export a datatype without its constructors allows the construction of abstract datatypes (ADTs)." [38] |
+| E5 Notation | User operators with fixity declarations [37]; the Prelude is specified in Haskell source ("It constitutes a specification for the Prelude.") [35]. |
+| E6 Concurrency | "Concurrent Haskell introduces no new language constructs; rather, it appears simply as a library, Control.Concurrent." [40] Lightweight threads, `MVar` and `Chan` [43], and software transactional memory with a bounded queue [44]. Parallelism needs a flag: "By default GHC runs your program on one processor" [40]. |
+| E7a Growing: vocabulary | User-defined operators on user types: yes [37]. Generics: yes, "parametric polymorphism" [35]. Value types: not stated by official sources. |
+| E7b Growing: rules of meaning | Template Haskell, from the GHC guide, not the Report: "Template Haskell allows you to do compile-time meta-programming in Haskell." [40] The Report defines no macro mechanism. |
+| E8 Price and escape hatches | Laziness has a cost: "seq is usually introduced to improve performance by avoiding unneeded laziness." [39] The guide says eliminating thunks from an inner loop "can be a huge win" [40]. Escape hatches: the foreign function interface [40] and `unsafePerformIO` [40]. |
+
+**Scale of evidence:** reference-text cells come from the Report, the GHC
+guide 9.10.3 and Hackage pages for base 4.20.2.0 and the STM package 2.5.3.1 (no source
+ties that base version to GHC 9.10.3; the pairing is ours).
+
+**Insights**
+
+1. Mutable state is not part of the Report's core: it is a library type,
+   `IORef` [43], and the documentation recommends `MVar` when more than
+   one reference is involved.
+2. Laziness is the default rule in the Report [39], and the escape from it
+   is a per-program choice (`seq`, or strictness extensions in GHC [40]).
+   Hello World does not show that choice.
+
+**Use it when / avoid it when:** use it when you want types to rule out
+illegal states and effects kept apart from values: the Report calls the
+language "purely functional" and "suitable for teaching, research, and
+applications, including building large systems" [35][36]. Avoid it when you
+need parallel speed-up without extra setup: "By default GHC runs your program
+on one processor; if you want it to run in parallel you must link your
+program with the -threaded" [40]. The project states no "avoid" rule; the
+second part is the closest sourced limit.
+
 ## Sources
+
 1. Haskell 2010 Language Report, Chapter 1: Introduction. Simon Marlow (editor), haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch1.html> (accessed 2026-11-01)
 2. Haskell Language (home page: features and testimonials). haskell.org. <https://www.haskell.org/> (accessed 2026-11-01)
 3. Haskell 2010 Language Report, Chapter 6: Predefined Types and Classes (6.1.5 The Unit Datatype, 6.1.7 The IO and IOError Types). haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch6.html> (accessed 2026-11-01)
@@ -258,3 +314,25 @@ most simple and direct way".
 21. threepenny-gui: GUI framework that uses the web browser as a display. Hackage. <https://hackage.haskell.org/package/threepenny-gui> (accessed 2026-11-01)
 22. monomer: A GUI library for writing native Haskell applications. Hackage. <https://hackage.haskell.org/package/monomer> (accessed 2026-11-01)
 23. Monomer tutorial 00: Setup (Libraries: SDL2 and GLEW). fjvallarino/monomer, GitHub. <https://github.com/fjvallarino/monomer/blob/main/docs/tutorials/00-setup.md> (accessed 2026-11-01)
+24. Haskell 2010 Language Report, ch. 1 Introduction. Simon Marlow (editor), haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch1.html> (accessed 2026-11-30)
+25. Haskell 2010 Language Report, Preface. Simon Marlow (editor), haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellli2.html> (accessed 2026-11-30 and 2026-12-01)
+26. Haskell 2010 Language Report, ch. 4 Declarations and Bindings. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch4.html> (accessed 2026-11-30)
+27. Haskell 2010 Language Report, ch. 5 Modules. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch5.html> (accessed 2026-11-30)
+28. Haskell 2010 Language Report, ch. 6 Predefined Types and Classes. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch6.html> (accessed 2026-11-30)
+29. GHC User's Guide 9.10.3, language extensions (Template Haskell, Strict Haskell, Concurrent and STM, Safe Haskell). GHC team. <https://downloads.haskell.org/ghc/9.10.3/docs/users_guide/exts/template_haskell.html> (accessed 2026-11-30)
+30. The Glasgow Haskell Compiler (home page and license). haskell.org. <https://www.haskell.org/ghc/> (accessed 2026-11-30)
+31. Haskell.org (home page). haskell.org. <https://www.haskell.org/> (accessed 2026-11-30)
+32. base-4.20.2.0: Control.Concurrent, Control.Concurrent.Chan and Data.IORef. Hackage. <https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-IORef.html> (accessed 2026-11-30)
+33. stm-2.5.3.1: Control.Concurrent.STM and TBQueue. Hackage. <https://hackage.haskell.org/package/stm/docs/Control-Concurrent-STM.html> (accessed 2026-11-30)
+34. Cabal and Hackage. haskell.org. <https://www.haskell.org/cabal/> (accessed 2026-11-30)
+35. Haskell 2010 Language Report, ch. 1 Introduction. Simon Marlow (editor), haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch1.html> (accessed 2026-11-30)
+36. Haskell 2010 Language Report, Preface. Simon Marlow (editor), haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellli2.html> (accessed 2026-11-30 and 2026-12-01)
+37. Haskell 2010 Language Report, ch. 4 Declarations and Bindings. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch4.html> (accessed 2026-11-30)
+38. Haskell 2010 Language Report, ch. 5 Modules. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch5.html> (accessed 2026-11-30)
+39. Haskell 2010 Language Report, ch. 6 Predefined Types and Classes. haskell.org. <https://www.haskell.org/onlinereport/haskell2010/haskellch6.html> (accessed 2026-11-30)
+40. GHC User's Guide 9.10.3, language extensions (Template Haskell, Strict Haskell, Concurrent and STM, Safe Haskell). GHC team. <https://downloads.haskell.org/ghc/9.10.3/docs/users_guide/exts/template_haskell.html> (accessed 2026-11-30)
+41. The Glasgow Haskell Compiler (home page and license). haskell.org. <https://www.haskell.org/ghc/> (accessed 2026-11-30)
+42. Haskell.org (home page). haskell.org. <https://www.haskell.org/> (accessed 2026-11-30)
+43. base-4.20.2.0: Control.Concurrent, Control.Concurrent.Chan and Data.IORef. Hackage. <https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-IORef.html> (accessed 2026-11-30)
+44. stm-2.5.3.1: Control.Concurrent.STM and TBQueue. Hackage. <https://hackage.haskell.org/package/stm/docs/Control-Concurrent-STM.html> (accessed 2026-11-30)
+45. Cabal and Hackage. haskell.org. <https://www.haskell.org/cabal/> (accessed 2026-11-30)

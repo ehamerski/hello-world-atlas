@@ -130,7 +130,70 @@ options are:
 Pascal therefore keeps the cli and the desktop versions, where Free Pascal
 and Lazarus are the standard free tools.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The language facts come from the Free Pascal Reference Guide
+[20], which describes the Pascal language as the compiler used here (Free
+Pascal 3.2.2) implements it. The guide covers the Object Pascal dialect of the
+[desktop](desktop/) folder; the [cli](cli/) folder uses the ISO 7185 mode, which
+the User's Guide [21] describes. Other facts come from the Programmer's Guide
+[22], the Run-Time Library reference [23], the Free Pascal home page [12], FAQ
+[8] and wiki [24], the IEEE Computer Society page on Niklaus Wirth [4] and the
+Lazarus page [9]. The ISO 7185 text is paywalled and was not read, and the
+original 1970 report is a scanned image that could not be read as text. "Not
+stated" means "not found in the pages read".
+The [comparison page](../../docs/expressiveness.md) puts this language next
+to the others.
+
+**Good for:** teaching programming, in the project's words: "Easy syntax, rather verbose, yet easy to read. Ideal for teaching." [20] Guide: [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "The language Pascal was originally designed by Niklaus Wirth around 1970." [20] "in 1968 he joined ETH Zurich, where he developed the languages Pascal between 1968 and 1970 and Modula-2 between 1979 and 1981." [4] The compiler used here: "Free Pascal was started by Florian Klämpfl, Germany" [8]. Current version: "Version 3.2.2 is the latest stable version of Free Pascal." [12] License of Free Pascal: "The packages and runtime library come under a modified Library GNU Public License to allow the use of static libraries when creating applications." [12] License of the language: not stated by official sources. Standard: "ISO Standard Pascal, ISO 7185 mode. In this mode, the compiler complies with the requirements of level 0 and level 1 of ISO/IEC 7185." [21] |
+| 2 | Level of abstraction | "Variables are explicitly named memory locations with a certain type." [20] Jumps exist: "A label is a name for a location in the source code to which can be jumped to from another location with a goto statement." [20] Statements and expressions are separate chapters: "A simple statement cannot be decomposed in separate statements." [20] Whole-collection work: "When static array-type variables are assigned to each other, the contents of the whole array is copied." [20] "The following operations on sets can be performed with operators: union, difference, symmetric difference, inclusion and intersection." [20] The reference states no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Procedural." [20] "Free Pascal supports object oriented programming." [20] "Strongly typed." [20] Compiled: "Free Pascal is a 32- and 64-bit Pascal compiler." [21] Checks happen at both times: "The type of this data must be known at compile time." [20] "Trying to access an element with an index that is outside the declared range will generate a run-time error (if range checking is on)." [20] Type inference: not stated by official sources. |
+| 5 | Where it is used and why | "Easy syntax, rather verbose, yet easy to read. Ideal for teaching." [20] "Free Pascal is a mature, versatile, open source Pascal compiler." [12] "Lazarus is a Delphi compatible cross-platform IDE for Free Pascal." [9] Adoption figures: see Market usage today. |
+| 7 | Ecosystem | Packages: "Fppkg is the Free Pascal package manager." [24] Standard library: Free Pascal "consists of several parts : 1. The compiler program itself. 2. The Run-Time Library (RTL). 3. The packages." [21] The home page lists Wiki, Forum, Documentation, Bug tracker and Mailing Lists [12]. Governance rules: not stated by official sources in the pages read. |
+| 8 | Teaching value | Our reading: a student sees that Pascal puts hiding in the unit (an interface part and an implementation part) [20], that a record can hold a variant part chosen by a tag [20], and that one compiler offers two dialects through modes, ISO 7185 for the cli folder and Object Pascal for the desktop folder [21], which a one-line Hello World does not show. |
+| 9 | Hello World | [cli](cli/) and [desktop](desktop/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of places edited. Searched the reference chapters on classes, interfaces, generics and units [20]. |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before run time. Searched the same chapters. |
+| E3 Domain modeling | The reference lists what exists: "Free Pascal supports fixed records and records with variant parts." [20] Classes, interfaces and generics have their own chapters [20]. |
+| E4 Information hiding | "The interface part declares all identifiers that must be exported from the unit." [20] "Strict Private All fields and methods that are in a strict private block, can only be accessed from methods of the class itself." [20] "Private All fields and methods that are in a private block, can only be accessed in the module (i. e. unit) that contains the class definition." [20] |
+| E5 Notation | "Operator overloading is, in essence, a powerful notational tool; but it is also not more than that, since the same results can be obtained with regular function calls." [20] Sets have operators [20], and "There is only one dynamic array operator: +." [20] Style: "Easy syntax, rather verbose, yet easy to read." [20] Element-wise arithmetic on numeric arrays: not stated by official sources. |
+| E6 Concurrency | The model is threads from the run-time library: "BeginThread starts a new thread and executes ThreadFunction in the new thread." [23] The language has one construct for it: "There is a language construct available for thread-local storage ( ThreadVar )" [22]. Global variables are shared by default: "For a program which uses threads, the variables can be really global, i. e. the same for all threads, or thread-local: this means that each thread gets a copy of the variable." [20] "When programming threads, it is sometimes necessary to avoid concurrent access to certain resources, or to avoid having a certain routine executed by two threads." [22] "The programmer must make sure that the data is accessible from the thread and does not go out of scope before the thread has accessed it." [22] |
+| E7a Growing: vocabulary | User-defined operators: yes: "This means that it is possible to define the action of some operators on self-defined types, and thus allow the use of these types in mathematical expressions." [20] Generics: yes: "Generics are templates for generating other types." [20] Value types: not stated by official sources beyond value parameters: "When parameters are declared as value parameters, the procedure gets a copy of the parameters that the calling statement passes." [20] User words that look like built-in ones: "Class, record and type helpers can be used to add methods to an existing class, record or simple type, without making a derivation of the class or re-declaring the record." [20] |
+| E7b Growing: rules of meaning | The compiler has text macros, off by default: "any occurrence of the macro in the pascal source will be replaced with the value of the macro (much like the macro support in the C preprocessor)" [22]. The reference describes generics as a compiler-side replay: "They are implemented as a kind of macro which is stored in the unit files that the compiler generates, and which is replayed as soon as a generic class is specialized." [20] |
+| E8 Price and escape hatches | "By default, pascal types are unmanaged. That means that variables must be explicitly initialized, finalized, memory allocated and so on." [20] "Free Pascal treats pointers much the same way as C does." [20] The Programmer's Guide lists a speed cost: "Do not use ansistrings, widestrings and exception support, as these require a lot of code overhead." [22] Escape hatches: "The external modifier can be used to declare a function that resides in an external object file." [20] "Free Pascal supports the use of assembler in code, but not inline assembler macros." [20] Range checking can be switched off: "(if range checking is on)" [20]. |
+
+**Scale of evidence:** every cell comes from the Free Pascal Reference Guide,
+the User's Guide, the Programmer's Guide, the Run-Time Library reference and
+the project pages listed above, read 2026-12-02. Nine of the 25 concept cells
+are "not stated by official sources".
+
+**Insights**
+
+1. "The variant part must be last in the record." [20]
+   Our reading: a tagged union is a part of the record declaration, not a
+   separate kind of type.
+2. "Strict Private All fields and methods that are in a strict private block, can only be accessed from methods of the class itself." [20]
+   Our reading: hiding works at two levels, the unit and the class section.
+3. "This requires that the sources be compiled in macpas or ISO mode, or that the nestedprocvars modeswitch be activated" [20]
+   Our reading: a nested procedure can be stored in a procedural variable only
+   under a mode or switch, and ISO mode is one of them, so the strict dialect
+   of the cli folder has this feature; the manual does not say whether the
+   value may outlive its enclosing procedure.
+
+**Use it when / avoid it when:** use it for teaching: "Ideal for teaching." [20]
+The project states no non-goal; the closest limit is: "Do not use ansistrings,
+widestrings and exception support, as these require a lot of code overhead." [22]
+
 ## Sources
+
 1. Niklaus Wirth, *The Programming Language Pascal*, ETH Zürich, November 1970 (second edition July 1971). ETH Research Collection, DOI 10.3929/ethz-a-004150844. <https://www.research-collection.ethz.ch/server/api/core/bitstreams/8bd8f312-3c90-4bc5-9081-63943ff3902a/content> (accessed 2026-11-01)
 2. Free Pascal User's Guide, compiler modes, LaTeX source. Free Pascal, GitLab. <https://gitlab.com/freepascal.org/fpc/documentation/-/blob/main/tex/user.tex> (accessed 2026-11-01)
 3. Niklaus Wirth (profile). IEEE Computer Society. <https://www.computer.org/profiles/niklaus-wirth> (accessed 2026-11-01)
@@ -150,3 +213,8 @@ and Lazarus are the standard free tools.
 17. pas2js README. Free Pascal, GitLab. <https://gitlab.com/freepascal.org/fpc/pas2js/-/blob/main/README.md> (accessed 2026-11-01)
 18. risoflora/brookframework. GitHub. <https://github.com/risoflora/brookframework> (accessed 2026-11-01)
 19. synopse/mORMot2. GitHub. <https://github.com/synopse/mORMot2> (accessed 2026-11-01)
+20. Free Pascal Reference Guide, version 3.2.2. Michael Van Canneyt. Free Pascal. <https://www.freepascal.org/docs-html/ref/ref.html> (accessed 2026-12-02)
+21. Free Pascal User's Guide, version 3.2.2 (compiler modes). Free Pascal. <https://www.freepascal.org/docs-html/user/user.html> (accessed 2026-12-02)
+22. Free Pascal Programmer's Guide, version 3.2.2 (macros, threads, tips for faster code). Free Pascal. <https://www.freepascal.org/docs-html/prog/prog.html> (accessed 2026-12-02)
+23. Free Pascal Run-Time Library reference, unit System: BeginThread. Free Pascal. <https://www.freepascal.org/docs-html/rtl/system/beginthread.html> (accessed 2026-12-02)
+24. Fppkg. FPC/Lazarus wiki. <https://wiki.freepascal.org/fppkg> (accessed 2026-12-02)

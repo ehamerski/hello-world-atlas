@@ -1,6 +1,6 @@
 ---
 source: languages/rust/README.md
-source_sha: a1ccb87a0ffdd4821fbe47dfdcc5b91278691195
+source_sha: 3ea730d382935b61ff1374985af35bc147d2307a
 ---
 # Rust
 
@@ -199,11 +199,66 @@ com o [Python](../python/README.md), que não tem etapa de compilação.
 O Rust tem uma implementação em cada uma de suas três categorias, de modo
 que esta página não tem seção que explique uma categoria ausente.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos de Rust vêm da Rust Reference [29], da documentação
+da biblioteca padrão [30] e da página inicial do projeto [4]. A documentação
+online é do Rust 1.100.1. A
+[página de comparação](../../docs/expressiveness.md) põe esta linguagem ao lado
+das outras.
+
+**Bom para:** ferramentas de linha de comando, WebAssembly, redes e dispositivos embarcados. A página inicial do Rust lista "Command Line", "WebAssembly", "Networking" e "Embedded", e diz que Rust pode "power performance-critical services, run on embedded devices" [4]. Guia: [Sistemas e embarcados](../../docs/which-language.md#systems-and-embedded).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | Graydon Hoare iniciou o Rust; a primeira versão estável, 1.0, saiu em 2015-05-15 (ver História) [5][6]. Versão atual: 1.100.1 [4], com "a new language release every six weeks" [29]. Licença: "dual-licensed: Apache License, Version 2.0, MIT license" [31]. Padrão: não declarado pelas fontes oficiais; a Reference é a descrição principal [29]. |
+| 2 | Nível de abstração | Nas palavras do projeto: "with no runtime or garbage collector" [4]. Variáveis são mutáveis com `mut` [29]. Instruções e expressões são separadas: "Rust has two kinds of statement: declaration statements and expression statements." [29] O trabalho com coleções inteiras se faz por métodos de iterador na biblioteca padrão [30]. A Reference não declara leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | O projeto não declara uma lista de paradigmas. Compilada com `rustc` [29]. A página inicial diz que o sistema de tipos e o modelo de propriedade (ownership) "guarantee memory-safety and thread-safety" e eliminam bugs "at compile-time" [4]. A Reference não usa a palavra "strong". Os tipos dos parâmetros de closures "will be inferred from context" [29]. |
+| 5 | Onde é usada e por quê | "Hundreds of companies around the world are using Rust in production today for fast, low-resource, cross-platform solutions." [4] Ver também Importância antes e agora. |
+| 7 | Ecossistema | "Cargo is the Rust package manager." [32] A biblioteca padrão é "the foundation of portable Rust software" [30]. A governança é feita por equipes [33]. |
+| 8 | Valor didático | O estudante vê a saída de emergência nomeada na fonte: `unsafe` [29]. |
+| 9 | Hello World | Implementações [cli](cli/), [desktop](desktop/) e [web](web/) (ver Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | O enum é um tipo soma [29]. |
+| E2 Extensão | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E3 Modelagem de domínio | Enums são "a nominal, heterogeneous disjoint union type" [29]. |
+| E4 Ocultação de informação | As unidades são o módulo e o crate [29]. "By default, everything is private" [29]. Os níveis de visibilidade incluem `pub`, `pub(crate)`, `pub(super)` e `pub(in path)` [29]. |
+| E5 Notação | Operadores sobre tipos do usuário são sobrecarregados por traits: "Many of the following operators can also be overloaded using traits in std::ops or std::cmp." [29] Nenhum operador de array elemento a elemento é declarado. |
+| E6 Concorrência | Threads nativas do sistema operacional [30], canais [30], locks e atômicos [30]. A Reference marca valores "safe to send from one thread to another" com `Send` e "safe to share between multiple threads" com `Sync` [29]. Corridas de dados são comportamento indefinido; deadlocks não são considerados inseguros [29]. |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: sim, por meio de traits [29]; novos símbolos de operador: não declarado pelas fontes oficiais. Genéricos: sim [29]. Tipos de valor: sim, tipos `Copy` "are copied rather than moved upon assignment" [29]. |
+| E7b Crescimento: regras de significado | "The functionality and syntax of Rust can be extended with custom definitions called macros." [29] Macros por exemplo e macros procedurais [29]. |
+| E8 Preço e válvulas de escape | "The memory model of Rust is incomplete and not fully decided." [29] Saídas de emergência: `unsafe` ("avoiding undefined behavior is on the programmer") e declarações de funções externas em blocos `extern` [29]. A Reference "does not specify what optimizations are allowed or disallowed" [29]. |
+
+**Escala de evidência:** as células de texto de referência vêm de [29], [30] e
+[4] (documentação do Rust 1.100.1).
+
+**Percepções**
+
+1. As páginas lidas não descrevem nenhuma herança de implementação, e a
+   Reference restringe a subtipagem: "Subtyping is restricted to two cases:
+   variance with respect to lifetimes and between types with higher ranked
+   lifetimes." [29] A reutilização entre tipos passa por traits e genéricos.
+2. A saída de emergência `unsafe` faz parte da mesma linguagem e é marcada no
+   código-fonte: "unsafe only means that avoiding undefined behavior is on the
+   programmer" [29].
+
+**Use quando / evite quando:** use quando você quer que o compilador verifique
+a segurança de memória e de threads: "Rust's rich type system and ownership model
+guarantee memory-safety and thread-safety — enabling you to eliminate many
+classes of bugs at compile-time." [4] Evite quando você precisa de um modelo de
+memória totalmente especificado: "The memory model of Rust is incomplete and not
+fully decided." [29] O projeto não declara nenhum outro limite; a segunda parte
+é o limite mais próximo com fonte.
+
 ## Fontes
+
 1. The Rust Programming Language, ch. 18.1 "Characteristics of Object-Oriented Languages". The Rust Project. <https://doc.rust-lang.org/book/ch18-01-what-is-oo.html> (acessado em 2026-10-31)
 2. The Rust Programming Language, ch. 13 "Functional Language Features: Iterators and Closures". The Rust Project. <https://doc.rust-lang.org/book/ch13-00-functional-features.html> (acessado em 2026-10-31)
 3. The Rust Programming Language, ch. 18 "Object-Oriented Programming Features". The Rust Project. <https://doc.rust-lang.org/book/ch18-00-oop.html> (acessado em 2026-10-31)
-4. Rust Programming Language (home page). The Rust Project. <https://www.rust-lang.org/> (acessado em 2026-10-31)
+4. Rust Programming Language (home page). The Rust Project. <https://www.rust-lang.org/> (acessado em 2026-10-31 e 2026-12-01)
 5. 10 Years of Stable Rust: An Infrastructure Story. Graydon Hoare, Rust Foundation, 2025-05-15. <https://rustfoundation.org/media/10-years-of-stable-rust-an-infrastructure-story/> (acessado em 2026-10-31)
 6. Announcing Rust 1.0. The Rust Core Team, 2015-05-15. <https://blog.rust-lang.org/2015/05/15/Rust-1.0/> (acessado em 2026-10-31)
 7. The Rust Programming Language, appendix G "How Rust is Made and Nightly Rust". The Rust Project. <https://doc.rust-lang.org/book/appendix-07-nightly-rust.html> (acessado em 2026-10-31)
@@ -228,3 +283,8 @@ que esta página não tem seção que explique uma categoria ausente.
 26. A proactive approach to more secure code. Microsoft Security Response Center, 2019-07-16. <https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code> (acessado em 2026-10-31)
 27. The Case for Memory Safe Roadmaps. CISA, NSA, FBI and international partners, December 2023. <https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps> (acessado em 2026-10-31)
 28. The Rust Programming Language, ch. 4 "Understanding Ownership". The Rust Project. <https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html> (acessado em 2026-10-31)
+29. The Rust Reference. The Rust Project. <https://doc.rust-lang.org/reference/> (acessado em 2026-11-30)
+30. The Rust Standard Library, version 1.100.1. The Rust Project. <https://doc.rust-lang.org/std/> (acessado em 2026-11-30)
+31. Licenses. The Rust Project. <https://www.rust-lang.org/policies/licenses> (acessado em 2026-11-30)
+32. The Cargo Book. The Rust Project. <https://doc.rust-lang.org/cargo/> (acessado em 2026-11-30)
+33. Governance. The Rust Project. <https://www.rust-lang.org/governance> (acessado em 2026-11-30)

@@ -89,6 +89,64 @@ No web version is implemented. Delphi is known for its visual form builder for
 Windows desktop programs [6], so this folder shows a console program and a
 desktop form, the two kinds that Free Pascal and Lazarus build here [2][8].
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The language facts come from the Free Pascal Reference Guide
+[12], which describes the Pascal language as the compiler used here (Free Pascal
+in Delphi mode) implements it, from the Free Pascal User's Guide [2], from the
+Embarcadero Delphi anniversary page [4] and from the Free Pascal home page
+[9]. The Embarcadero documentation pages could not be read by automated
+requests, so facts about Embarcadero Delphi itself are limited to [4]. "Not
+stated" means "not found in the pages read". The
+[comparison page](../../docs/expressiveness.md) puts this language next to the
+others.
+
+**Good for:** building desktop and mobile applications quickly with a visual environment, in the vendor's words: "Rapid application development is a core philosophy behind Delphi and is infused into every aspect of the development tool." [4] Guide: [Mobile and desktop apps](../../docs/which-language.md#mobile-and-desktop-apps), [Legacy and business systems](../../docs/which-language.md#legacy-and-business-systems).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "The R&D team at Borland Software Corporation which included Anders Hejlsberg, Gary Whizin, Chuck Jazdzewski, Dave Scofield, Allen Bauer, Hank Cox, Marc Cousineau, and Ray Kaestner released Delphi and changed the software development world forever." [4] Current version: "Delphi 13.2 (September 2026)" [4]. The repo compiles with Free Pascal: "Version 3.2.2 is the latest stable version of Free Pascal." [9] License of Free Pascal: "The packages and runtime library come under a modified Library GNU Public License to allow the use of static libraries when creating applications." [9] Delphi license and a standard for Delphi: not stated by official sources. Delphi mode: "Delphi compatibility mode. In this mode, the compiler tries to resemble the Delphi compiler as best as it can: Most Delphi 7 and above features are implemented." [2] |
+| 2 | Level of abstraction | "Variables are explicitly named memory locations with a certain type." [12] Jumps exist: "A label is a name for a location in the source code to which can be jumped to from another location with a goto statement." [12] Statements and expressions are separate chapters: "A simple statement cannot be decomposed in separate statements." [12] Whole-collection work: "When static array-type variables are assigned to each other, the contents of the whole array is copied." [12] "The following operations on sets can be performed with operators: union, difference, symmetric difference, inclusion and intersection." [12] The reference states no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Procedural." [12] "Free Pascal supports object oriented programming." [12] "Strongly typed." [12] Compiled: "Free Pascal is a 32- and 64-bit Pascal compiler." [2] Static or dynamic checking is not stated in those words; related: "If no such function is found, a compiler error is generated." [12] Type inference is not described. |
+| 5 | Where it is used and why | "Object Pascal is the core language at the heart of the Delphi development environment." [4] "Rapid application development is a core philosophy behind Delphi and is infused into every aspect of the development tool." [4] Adoption figures: see Market usage today. |
+| 7 | Ecosystem | The Free Pascal home page lists Packages, Wiki, Forum, Documentation, Bug tracker and Mailing Lists [9]. Embarcadero package manager and community pages: not stated by official sources in the pages read. |
+| 8 | Teaching value | Our reading: a student sees that Pascal puts hiding in the unit (an interface part and an implementation part) [12], that generics, operator overloading and variant records are part of the dialect [12], and that the Delphi dialect is a compiler mode, not a separate language [2], which a one-line Hello World does not show. |
+| 9 | Hello World | [cli](cli/) and [desktop](desktop/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of places edited. Searched the reference chapters on classes, interfaces, generics and units [12]. |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before run time. Searched the same chapters. |
+| E3 Domain modeling | The reference lists what exists: "Free Pascal supports fixed records and records with variant parts." [12] Classes, interfaces and generics have their own chapters [12]. |
+| E4 Information hiding | "The interface part declares all identifiers that must be exported from the unit." [12] "Strict Private All fields and methods that are in a strict private block, can only be accessed from methods of the class itself." [12] "Private All fields and methods that are in a private block, can only be accessed in the module (i. e. unit) that contains the class definition." [12] |
+| E5 Notation | "Operator overloading is, in essence, a powerful notational tool; but it is also not more than that, since the same results can be obtained with regular function calls." [12] Sets have operators [12]. Style: "Easy syntax, rather verbose, yet easy to read." [12] |
+| E6 Concurrency | Not stated by official sources as a model in the language reference. The only rule found: "For a program which uses threads, the variables can be really global, i. e. the same for all threads, or thread-local: this means that each thread gets a copy of the variable." [12] Whether named state together with concurrency is risky: not stated. |
+| E7a Growing: vocabulary | User-defined operators: yes: "This means that it is possible to define the action of some operators on self-defined types, and thus allow the use of these types in mathematical expressions." [12] Generics: yes: "Generics are templates for generating other types." [12] Value types: not stated by official sources. User words that look like built-in ones: not stated. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism for the programmer is stated. The reference calls its own implementation of generics a macro that the compiler replays [12], which is not a facility for the programmer. |
+| E8 Price and escape hatches | Cost: not stated as a trade-off. Escape hatches: "The external modifier can be used to declare a function that resides in an external object file." [12] Inline assembler: "The following is an example of assembler inclusion in Pascal code." [12] "Free Pascal treats pointers much the same way as C does." [12] On speed, the vendor states a compile-time claim: "The Object Pascal compiler can compile over a million lines of code in only a few seconds in some cases." [4] |
+
+**Scale of evidence:** every cell comes from the Free Pascal Reference Guide,
+the Free Pascal User's Guide and the two project pages listed above, read
+2026-12-02; the Embarcadero documentation could not be read. Fourteen of the 25
+concept cells are "not stated by official sources".
+
+**Insights**
+
+1. "The variant part must be last in the record." [12]
+   Our reading: a tagged union is a part of the record declaration, not a
+   separate kind of type.
+2. "Strict Private All fields and methods that are in a strict private block, can only be accessed from methods of the class itself." [12]
+   Our reading: hiding works at two levels, the unit and the class section.
+3. "They are implemented as a kind of macro which is stored in the unit files that the compiler generates" [12]
+   Our reading: generics are expanded by the compiler when a type is specialized.
+
+**Use it when / avoid it when:** use it for fast application building with a
+visual environment: "The Ultimate IDE For Creating Cross-Platform, Natively
+Compiled Apps" [4]. The project states no non-goal; the closest limit of the
+compiler used here is: "Unlike Delphi, Free Pascal does not support the keyword
+Packed for all structured types." [12]
+
 ## Sources
 
 1. Free Pascal Reference Guide, chapter 6 "Classes" (the Delphi approach to object-oriented programming). Free Pascal. <https://www.freepascal.org/docs-html/ref/refch6.html> (accessed 2026-11-20)
@@ -102,3 +160,4 @@ desktop form, the two kinds that Free Pascal and Lazarus build here [2][8].
 9. Free Pascal home page (version 3.2.2 as the latest stable release). Free Pascal. <https://www.freepascal.org/> (accessed 2026-11-10)
 10. TIOBE Index for November 2026 (Delphi/Object Pascal). TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-20)
 11. 2026 Stack Overflow Developer Survey: programming languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-20)
+12. Free Pascal Reference Guide, version 3.2.2. Michael Van Canneyt. Free Pascal. <https://www.freepascal.org/docs-html/ref/ref.html> (accessed 2026-12-02)

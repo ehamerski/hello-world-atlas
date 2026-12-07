@@ -156,7 +156,58 @@ those two folders use `-std=c99`.
 C has an implementation in each of its three categories, so this page has
 no section that explains a missing category.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The C facts come from the working draft of the C23
+standard [5], which is a draft and not the published ISO text. The [comparison page](../../docs/expressiveness.md)
+puts this language next to the others.
+
+**Good for:** operating system kernels and database libraries. The Linux kernel documentation says: "The Linux kernel is written in the C programming language" [8]. SQLite describes itself as "a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine." [9] Guide: [Systems and embedded](../../docs/which-language.md#systems-and-embedded).
+
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Created by Dennis Ritchie, 1972 (see History) [3]. The standard is ISO/IEC 9899; the current edition is C23, adopted in 2024 [4]. License: not stated by official sources. |
+| 2 | Level of abstraction | In the standard's words: "The semantic descriptions in this document describe the behavior of an abstract machine in which issues of optimization are irrelevant." [5] Variables are objects, "region of data storage in the execution environment" [5]. Expressions and statements are separate [5]. Whole-collection operations exist only as library functions such as `qsort` and `memcpy` [5]. The standard states no algebraic laws for reasoning about programs. |
+| 3 | Paradigms, execution, typing | The standard states no paradigm. Translated to machine code before it runs [5]. A conforming implementation must diagnose violations of syntax rules and constraints [5], so checking is static; some errors are undefined behavior and are not checked. The standard does not use the word "strong". Type inference exists only for `auto` objects [5]. |
+| 5 | Where it is used and why | The standard does not say. See Importance then and now for sourced uses. |
+| 7 | Ecosystem | The standard defines no package manager. Its library is clause 7 [5]; the standard is kept by ISO/IEC JTC1/SC22/WG14 [4]. |
+| 8 | Teaching value | Our reading: a student sees what the other languages hide: threads are an optional library ("may not provide this header") and a data race "results in undefined behavior" [5]. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | The concepts that explain locality of change: no sum type (unions have no tag) [5]. |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | A union has no tag, so the tag and its payload are written by hand. Struct types with an incomplete definition keep a representation out of a header [5]. |
+| E4 Information hiding | The unit is the translation unit. "There are three kinds of linkage: external, internal, and none." [5] An incomplete structure type can be declared without its members [5]. The standard does not call this information hiding. |
+| E5 Notation | The standard has no element-wise array operators and no user-defined operators. GCC vector types allow `+ - * /` as an extension [15]. |
+| E6 Concurrency | Threads, mutexes and condition variables are an optional library; atomics are also optional [5]. Named state and concurrency combine freely: "Any such data race results in undefined behavior." [5] |
+| E7a Growing: vocabulary | User-defined operators: not stated by official sources. Generics: not stated by official sources (only `_Generic` selection and macros) [5]. Value types: yes, structures are assigned by value [5]. |
+| E7b Growing: rules of meaning | The preprocessor and function-like macros [5]; `_Generic` selection by type [5]. |
+| E8 Price and escape hatches | Undefined behavior is "behavior, upon use of a nonportable or erroneous program construct or of erroneous data, for which this document imposes no requirements" [5]. The standard names no escape hatch because it has no safe subset. GCC, as an extension, adds nested functions; calling one after its container returns breaks the program ("all hell breaks loose") [14]. |
+
+**Scale of evidence:** reference-text cells come from [5].
+
+**Insights**
+
+1. C has threads and atomics, but they are optional: "Implementations that
+   define the macro __STDC_NO_THREADS__ may not provide this header nor
+   support any of its facilities." [5] Our reading: a portable C program
+   cannot assume the concurrency library exists.
+2. C separates struct types, so passing the wrong struct is a compile
+   error, but it has no tagged variant, so the tag is the programmer's job
+   [5].
+
+**Use it when / avoid it when:** use it when the standard's own aim fits:
+"to promote portability, reliability, maintainability, and efficient
+execution of C language programs on a variety of computing systems" [5].
+Avoid it when you need the language to reject data races by default: the standard leaves them as undefined behavior [5]. The standard itself states no "avoid" rule; this one is our reading
+of its undefined-behavior text.
+
 ## Sources
+
 1. ISO/IEC 9899:TC3, committee draft WG14/N1256 (C99 with corrigenda; Foreword list of changes; 6.8 Statements and blocks). ISO/IEC JTC1/SC22/WG14, 2007-09-07. <https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf> (accessed 2026-10-31)
 2. Language Standards Supported by GCC (C Language: C89/C90, C99, C11, C17, C23, C2Y). GCC, the GNU Compiler Collection. <https://gcc.gnu.org/onlinedocs/gcc/Standards.html> (accessed 2026-10-31)
 3. The Development of the C Language. Dennis M. Ritchie, Second History of Programming Languages conference (HOPL-II), ACM, 1993. Author's reprint, archived copy of bell-labs.com (2015-12-31). <https://web.archive.org/web/20151231162516/http://www.bell-labs.com/usr/dmr/www/chist.html> (accessed 2026-10-31)
@@ -164,9 +215,11 @@ no section that explains a missing category.
 5. ISO/IEC 9899:2024, working draft WG14/N3220 (C23; Annex M, list of changes). WG14. <https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf> (accessed 2026-10-31)
 6. TIOBE Index for October 2026 (ranking, Programming Language of the Year). TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-10-31)
 7. 2026 Stack Overflow Developer Survey: Technology, programming languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> and <https://survey.stackoverflow.co/2026/technology/data> (accessed 2026-10-31)
-8. Programming Language (Linux kernel documentation). The kernel development community. <https://docs.kernel.org/process/programming-language.html> (accessed 2026-10-31)
-9. SQLite home page. SQLite. <https://www.sqlite.org/index.html> (accessed 2026-10-31)
+8. Programming Language (Linux kernel documentation). The kernel development community. <https://docs.kernel.org/process/programming-language.html> (accessed 2026-10-31 and 2026-12-01)
+9. SQLite home page. SQLite. <https://www.sqlite.org/index.html> (accessed 2026-10-31 and 2026-12-01)
 10. The GTK Project (home page). GNOME. <https://www.gtk.org/> (accessed 2026-10-31)
 11. GNU libmicrohttpd. GNU Project. <https://www.gnu.org/software/libmicrohttpd/> (accessed 2026-10-31; archived copy: <https://web.archive.org/web/20261113123927/http://www.gnu.org/software/libmicrohttpd/>, accessed 2026-11-22)
 12. Package `fmt`. The Go Authors. <https://pkg.go.dev/fmt> (accessed 2026-10-31)
 13. Class Formatter (Java SE 21 API). Oracle. <https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Formatter.html> (accessed 2026-10-31)
+14. Using the GNU Compiler Collection (GCC), 6.12.4 Nested Functions. GCC, the GNU Compiler Collection. <https://gcc.gnu.org/onlinedocs/gcc/Nested-Functions.html> (accessed 2026-11-30)
+15. Using the GNU Compiler Collection (GCC), Vector Extensions. GCC, the GNU Compiler Collection. <https://gcc.gnu.org/onlinedocs/gcc/Vector-Extensions.html> (accessed 2026-11-30)

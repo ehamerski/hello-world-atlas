@@ -126,10 +126,64 @@ There is no desktop version because ALGOL 68 defines no window or graphics facil
 
 There is no web version because ALGOL 68 defines no network facilities, and Genie provides only client routines. The Revised Report contains no socket or network procedures [1]. The Genie documentation describes `https content`, which fetches a web page, and routines for a PostgreSQL client [11] (section 11.19.5). A text search of the documentation finds no routine that listens for connections. A web server in Genie would need a library that this repository does not add.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The language facts come from the Revised Report on ALGOL 68
+[1]; the interpreter facts come from the book Learning Algol 68 Genie [11] and
+the Algol 68 Genie project page [12]. The Report is a scanned document with a
+recognized text layer, so only passages that read cleanly are quoted. "Not
+stated" means "not found in the pages read". The
+[comparison page](../../docs/expressiveness.md) puts this language next to the
+others.
+
+**Good for:** communicating algorithms and teaching them, in the Report's words: "ALGOL 68 is designed to communicate algorithms, to execute them efficiently on a variety of different computers, and to aid in teaching them to students." [1] Guide: [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | The Revised Report was edited by "A. van Wijngaarden, B. J. Mailloux, J. E. L. Peck, C.H. A. Koster, M. Sintzoff, C.H. Lindsey, L. G. L. T. Maertens and R. G. Fisker" [1]. "Algol 68 was designed by the International Federation for Information Processing Working Group 2.1 on Algorithmic Languages and Calculi." [12] Current interpreter release on the project page: algol68g-3.14.0, 9 November 2026 [12]. License: "Algol 68 Genie is free software distributed under the GNU General Public License." [12] Standard: no ISO standard is stated by official sources; the definition is the IFIP Working Group report [1]. |
+| 2 | Level of abstraction | "ALGOL 68 is designed to communicate algorithms, to execute them efficiently on a variety of different computers, and to aid in teaching them to students." [1] State lives in names: "In ALGOL 68 the concept of a "name" is introduced." [1] Statements and expressions are not split: "A serial-clause may be an expression and yield a value." [1] Whole-collection work: "ALGOL 68 provides row-displays and structure-displays, which serve to compose the multiple and structured values mentioned in 0.2.1.c from other, simpler, values." [1] but "no operators are defined in the Revised Report for rows" apart from a few [11]. The Report states no algebraic laws and warns: "Thus the user who expects his .. side effects .. to take place in any well determined manner will receive no support from this Report." [1] |
+| 3 | Paradigms, execution, typing | "It is an interpreter like Python, offering many runtime-checks and a GDB-style debugger." [12] "On platforms as Linux or FreeBSD, fully-debugged Algol 68 code can optionally be partially precompiled by A68G." [12] The Report has a section called "Static mode checking" [1], and a united value "may be subject to a primitive action only after being dynamically tested in a conformity-clause" [1]. "ALGOL 68 has been designed in such a way that most syntactical and many other errors can be detected easily before they lead to calamitous results." [1] The words strong or weak and type inference are not used by the sources read. |
+| 5 | Where it is used and why | "The Algol 68 Genie project preserves Algol 68 out of educational as well as scientific-historical interest" [12]. Adoption figures: see Market usage today. |
+| 7 | Ecosystem | Package manager: not stated by official sources. The standard environment is the Report's standard prelude [1]. The project page offers "Comments, questions or bug reports" [12]. |
+| 8 | Teaching value | Our reading: a student sees that operators, their priorities and their overloads are declarations [1], that a union of modes is paired with a run-time test [1], and that parallel clauses with semaphores are part of the language [1], which a one-line Hello World does not show. |
+| 9 | Hello World | [cli](cli/) implementation (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of places edited. Searched the Report's chapters on design aims, declarations and coercion [1] and the guide [11]. |
+| E2 Extension | Not stated by official sources whether a forgotten case is found before the program runs. Related aim: "ALGOL 68 has been designed in such a way that most syntactical and many other errors can be detected easily before they lead to calamitous results." [1] |
+| E3 Domain modeling | The Report lists the means: "a union of modes may be defined, allowing each value referred to by a given name to be of any one of the uniting modes." [1] Structured values and new modes are part of the language [1]. |
+| E4 Information hiding | Not stated by official sources as a module or visibility facility. Independent compilation is stated: "The syntax of ALGOL 68 is such that the main-line programs and procedures can be compiled independently of one another without loss of object-program efficiency" [1]. Visibility levels such as private or public: not stated. |
+| E5 Notation | "Priority-declarations are used to specify the priority of operators." [1] Operators and their meaning can be extended: "a priority-declaration and an operation- declaration permit the introduction of new operators, the definition of their operation and the extension of the class of operands of, and the revision of the meaning of, already established operators." [1] Whole-row operators are few in the Report [11]; the interpreter adds more: "Algol 68 Genie has extensions to support vectors, matrices and tensors provided they are represented as rows." [11] |
+| E6 Concurrency | "Parallel-clauses provide, moreover, levels of coordination for the synchronization (10.2.4) of that merging." [1] "Semaphores are the classic solution to preventing race conditions in the dining philosophers problem" [11], though the same passage says they do not prevent resource deadlocks. The Report's warning about side effects is quoted in row 2 [1]. |
+| E7a Growing: vocabulary | User-defined operators on user modes: yes: "a priority-declaration and an operation- declaration permit the introduction of new operators" [1]. Generics: not stated by official sources. Value types: yes: "examples of structured values are complex numbers and symbolic formulae." [1] User words that look like built-in ones: not stated as a general rule. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated. Operators and priorities can be declared [1]. The project adds one extension: "Algol 68 Genie implements partial parametrization" [12]. |
+| E8 Price and escape hatches | Efficiency aim: "ALGOL 68 allows the programmer to specify programs which can be run efficiently on present-day computers and yet do not require sophisticated and time-consuming optimization features of a compiler" [1]. In the interpreter: "Many runtime checks are disabled in optimising mode for the sake of efficiency." [11] Escape hatch: "jumps have their use when it is required to jump out of nested clauses when something unexpected occurs from which recovery is not practical." [11] A foreign-function interface: not stated in the pages read. |
+
+**Scale of evidence:** every cell comes from the Revised Report, the Algol 68
+Genie book and the project page listed above, read 2026-12-02. Fifteen of the
+25 concept cells are "not stated by official sources".
+
+**Insights**
+
+1. "A serial-clause may be an expression and yield a value." [1]
+   Our reading: blocks, compound statements and expressions are one construct,
+   so there is no statement-versus-expression split.
+2. "that value may be subject to a primitive action only after being dynamically tested in a conformity-clause" [1]
+   Our reading: a union of modes is safe because the program must test which
+   mode it holds before using the value.
+3. "Priority-declarations are used to specify the priority of operators." [1]
+   Our reading: even the priority of an operator is a declaration, so new
+   operators fit in beside the standard ones.
+
+**Use it when / avoid it when:** use it to communicate and teach algorithms:
+"ALGOL 68 is designed to communicate algorithms, to execute them efficiently on
+a variety of different computers, and to aid in teaching them to students." [1]
+The project states no non-goal; the closest limit is: "it is not the intention
+of this project to modernise the language." [12]
+
 ## Sources
-
-<!-- vale off -->
-
 
 1. van Wijngaarden, A. et al. *Revised Report on the Algorithmic Language ALGOL 68*. IFIP Working Group 2.1; edition with errata to 1978, ALGOL Bulletin 47 supplement. Software Preservation Group, Computer History Museum. <https://www.softwarepreservation.org/projects/ALGOL/report/Algol68_revised_report-AB-600dpi.pdf> (accessed 2026-11-11)
 2. van Wijngaarden, A. et al. "Revised report on the algorithmic language ALGOL 68". *Acta Informatica* 5, 1975, pp. 1–236. Springer. <https://link.springer.com/article/10.1007/BF00265077> (accessed 2026-11-11)
@@ -143,8 +197,9 @@ There is no web version because ALGOL 68 defines no network facilities, and Geni
 10. Bourne, S. R. "UNIX Time-Sharing System: The UNIX Shell". *Bell System Technical Journal* 57(6), part 2, July–August 1978, from p. 1971, with the contributor notes of the same issue. Scan at Bitsavers. <https://bitsavers.mirrorservice.org/magazines/Bell_System_Technical_Journal/BSTJ_V57N06_197807_Part_2.pdf> (accessed 2026-11-11)
 11. van der Veer, Marcel (ed.). *Learning Algol 68 Genie* (Algol 68 Genie 3.14, edition of November 2026). <https://algol68genie.nl/learning-algol-68-genie.pdf> (accessed 2026-11-20)
 12. van der Veer, Marcel. "The Algol 68 Genie project". algol68genie.nl. <https://algol68genie.nl/en/algol-68-genie/> (accessed 2026-11-11)
-13. Bourne, S. R. `mac.h`, UNIX Seventh Edition shell source (`V7/usr/src/cmd/sh/mac.h`). The Unix Heritage Society. <https://www.tuhs.org/cgi-bin/utree.pl?file=V7/usr/src/cmd/sh/mac.h> (accessed 2026-11-11)
+13. Bourne, S. R. `mac.h`, Unix Seventh Edition shell source (`V7/usr/src/cmd/sh/mac.h`). The Unix Heritage Society. <https://www.tuhs.org/cgi-bin/utree.pl?file=V7/usr/src/cmd/sh/mac.h> (accessed 2026-11-11)
 14. TIOBE Index for November 2026. TIOBE Software BV. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-11)
 15. GCC 16 Release Series: Changes, New Features, and Fixes. GNU Project. <https://gcc.gnu.org/gcc-16/changes.html> (accessed 2026-11-11)
 
+<!-- vale off -->
 <!-- vale on -->

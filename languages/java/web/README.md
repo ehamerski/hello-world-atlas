@@ -15,10 +15,10 @@ that, see [../web-react](../web-react/)).
 |---|---|---|
 | JDK (Java Development Kit) 21 or newer | Eclipse Temurin 21.0.8 | compiles and runs the server |
 | Apache Maven | 3.9.16 | builds the project and downloads Spring Boot |
-| Spring Boot | 4.1.2 (pinned in `pom.xml`) | the web framework, with the embedded Tomcat 11.0.27 server; **not installed by hand**: Maven downloads it during `./build.sh` |
+| Spring Boot | 4.2.0 (pinned in `pom.xml`) | the web framework, with the embedded Tomcat 11.0.27 server; **not installed by hand**: Maven downloads it during `./build.sh` |
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 
-"Spring Boot 4.1.2 requires at least Java 17 and is compatible with
+"Spring Boot 4.2.0 requires at least Java 17 and is compatible with
 versions up to and including Java 27", and needs "Maven 3.6.3 or later" [1].
 
 ## Quick start
@@ -106,18 +106,18 @@ application" [2].
 - It also keeps the example short: a
   working server is one class plus the `pom.xml`, with no separate server
   program to install, because Tomcat is embedded in the JAR file [2].
-- **Spring Boot 4.1** is the current line: 4.1.2 was released on
-  2026-10-22 [9], and Spring lists open-source support for 4.1.x until
-  2027-07-31 [10].
+- **Spring Boot 4.2** is the current line: the GitHub releases page marks
+  4.2.0 as the latest release, published on 19 November 2026 [9], and
+  Spring lists open-source support for 4.2.x until 2027-12-31 [11].
 - **Port 8080** is Spring Boot's default `server.port` [6] and the
   convention of this repository for every web implementation.
 
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-10-31) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.1.2, Tomcat 11.0.27. Starts in about 2–3 s. |
+| macOS Intel | ✅ verified (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.2.0, Tomcat 11.0.27. Starts in about 2–3 s. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Spring Boot is pure Java, so the same JAR file runs on any JVM for Java 21 or newer. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [10]. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. |
 
 ## Expected output
@@ -134,7 +134,7 @@ application" [2].
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.1.2)
+ :: Spring Boot ::                (v4.2.0)
 
 ... INFO ... : Starting HelloApplication v1.0.0 using Java 21.0.8 ...
 ... INFO ... : Tomcat initialized with port 8080 (http)
@@ -159,7 +159,7 @@ The browser shows: **Hello, World!**
 `chrome --headless=new --window-size=640,240 --screenshot=screenshot.png http://localhost:8080/`.)
 
 ## Sources
-1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (accessed 2026-10-31)
+1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (accessed 2026-12-07)
 2. Developing Your First Spring Boot Application. Spring Boot. <https://docs.spring.io/spring-boot/tutorial/first-application/index.html> (accessed 2026-10-31)
 3. Introduction to the Standard Directory Layout. Apache Maven. <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html> (accessed 2026-10-31)
 4. Build Systems (Starters). Spring Boot. <https://docs.spring.io/spring-boot/reference/using/build-systems.html> (accessed 2026-10-31)
@@ -167,5 +167,6 @@ The browser shows: **Hello, World!**
 6. Common Application Properties (server.port, server.address). Spring Boot. <https://docs.spring.io/spring-boot/appendix/application-properties/index.html> (accessed 2026-10-31)
 7. Mapping Requests (produces). Spring Framework. <https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html> (accessed 2026-10-31)
 8. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (accessed 2026-10-31)
-9. Releases. spring-projects/spring-boot (GitHub). <https://github.com/spring-projects/spring-boot/releases> (accessed 2026-10-31)
-10. Spring Boot (support). Spring. <https://spring.io/projects/spring-boot#support> (accessed 2026-10-31)
+9. Releases. spring-projects/spring-boot (GitHub). <https://github.com/spring-projects/spring-boot/releases> (accessed 2026-12-07)
+10. Package `openjdk-21-jdk` in noble. Ubuntu. <https://packages.ubuntu.com/noble/openjdk-21-jdk> (accessed 2026-11-25)
+11. Spring Boot (support). Spring. <https://spring.io/projects/spring-boot#support>; the same dates as data: <https://api.spring.io/projects/spring-boot/generations> (accessed 2026-12-07)

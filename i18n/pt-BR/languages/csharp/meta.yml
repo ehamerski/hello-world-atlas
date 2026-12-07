@@ -1,5 +1,5 @@
 source: languages/csharp/meta.yml
-source_sha: 19a8913ea640150b992f0beaef6584fde8e1ffc8
+source_sha: 1892cb231f4dad93c2acb2b419c53f15054d33b9
 year_note: "anunciada em 2000-06-26; ECMA-334 em dezembro de 2001; C# 1.0 lançado em janeiro de 2002"
 categories:
   - folder: "cli"

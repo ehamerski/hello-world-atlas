@@ -1,5 +1,5 @@
 source: languages/prolog/meta.yml
-source_sha: a669b5ae21136ba2cfa94b66fa35114a37aac040
+source_sha: c90dcf484a1bf469b7592ea155a0e0c01b1cec75
 year_note: "Colaboração Colmerauer–Kowalski e primeiro sistema (Prolog 0, de Roussel) em 1972; Prolog I no final de 1973; ISO/IEC 13211-1 em 1995"
 categories:
   - folder: "cli"

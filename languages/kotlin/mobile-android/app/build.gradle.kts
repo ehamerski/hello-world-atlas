@@ -15,9 +15,14 @@ android {
     // separate from applicationId, which Android uses to identify the app.
     namespace = "com.example.hello"
 
-    // The Android API level the code is compiled against. Compose 1.12 and
-    // later require compileSdk 37 with AGP 9 (see the README).
-    compileSdk = 37
+    // The Android API level the code is compiled against: 37.1, that is
+    // release 37 with minor API level 1. Compose 1.13 and later require
+    // compileSdk 37.1 (see the README).
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         // The name that identifies the app on the device and in the Play Store.
@@ -45,7 +50,7 @@ android {
 dependencies {
     // The Compose BOM (bill of materials) names one version for every Compose
     // library, so the libraries always match. The versions below come from it.
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
 
     // ui: the Compose runtime and drawing. material3: Material Design widgets.
     implementation("androidx.compose.ui:ui")

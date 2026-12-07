@@ -21,11 +21,19 @@ use today. Every fact on those pages cites a source.
 Each example is a folder with its code and three scripts: `install.sh`
 checks the tools, `build.sh` compiles the program when the language needs
 it, and `run.sh` runs it. Each script says what it does and why while it
-runs, and it asks before it installs anything.
+runs, and it asks before it installs anything. `run.sh --verify` runs the
+program once and ends by itself, so `scripts/verify-all.sh` can check every
+example.
+
+![Four scripts in a row: install.sh checks the tools, build.sh compiles the program when the language needs it, run.sh runs it, and run.sh --verify runs it once and exits so verify-all.sh can check the output.](images/implementation-steps.svg)
 
 Each example can be downloaded as a ZIP file from its language page. The
 pages of this site are built from the same files, so the code you read here
-is the code that runs.
+is the code that runs. `scripts/build-site.sh` reads the `README.md` and
+`meta.yml` files, writes the pages, builds the site and packs
+the ZIP files. To change a page, edit the Markdown source, not the page.
+
+![The README.md and meta.yml files feed generate.mjs, which writes the pages that the site builder turns into the website, and package-downloads.sh, which packs one ZIP file for each example; both end in the website.](images/site-build.svg)
 
 ## License
 The code is released under the MIT License, and the text and images under

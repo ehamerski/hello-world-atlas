@@ -54,7 +54,8 @@ LINKED_PARADIGMS = ['imperative', 'object-oriented', 'functional', 'logic']
 LANGUAGE_KEYS = {'name': True, 'other_names': False,
                  'year': True, 'year_note': False,
                  'designers': True, 'paradigms': True, 'categories': True,
-                 'sources': True, 'influenced_by': False, 'humor': True}
+                 'sources': True, 'influenced_by': False, 'humor': True,
+                 'playground': False, 'expressiveness': False}
 CATEGORY_KEYS = {'folder': True, 'kind': True, 'label': False,
                  'toolchain': True, 'run': True, 'status': True,
                  'note': False}
@@ -70,7 +71,47 @@ HUMOR_KEYS = {'line': True, 'label': False, 'jokes': False,
               'dictionary': False}
 JOKE_KEYS = {'text': True, 'author': False, 'title': True, 'url': True,
              'accessed': True}
+# playground: the language's official online playground, if its own project
+# publishes one. source_url is the official page that links to it; accessed
+# is the date both were read.
+PLAYGROUND_KEYS = {'name': True, 'url': True, 'source_title': True,
+                   'source_url': True, 'accessed': True}
 DICTIONARY_KEYS = {'term': True, 'part': False, 'definition': True}
+# expressiveness: the short, closed-list facts of a language's profile (the
+# prose is in its README). Every cell with a value other than not-stated
+# carries its source. The values and the 25 concept keys are explained in
+# languages/README.md.
+YES_NO = ['yes', 'no', 'not-stated']
+EXPRESSIVENESS_KEYS = {
+    'profiled': True, 'abstraction_words': True, 'abstraction_source': True,
+    'imitates_store': True, 'whole_units': True, 'expr_stmt_split': True,
+    'algebraic_laws': True, 'execution': True, 'checking': True,
+    'strength': True, 'inference': True, 'typing_source': True,
+    'user_operators': True, 'generics': True, 'value_types': True,
+    'macros': True, 'growing_source': True, 'concepts': True}
+EXPRESSIVENESS_VALUES = {
+    'imitates_store': YES_NO, 'whole_units': YES_NO,
+    'expr_stmt_split': YES_NO, 'algebraic_laws': YES_NO,
+    'checking': ['static', 'dynamic', 'both', 'not-stated'],
+    'strength': ['strong', 'weak', 'not-stated'],
+    'inference': ['none', 'local', 'global', 'not-stated'],
+    'user_operators': YES_NO, 'generics': YES_NO, 'value_types': YES_NO,
+    'macros': YES_NO}
+EXECUTION_VALUES = ['compiled', 'interpreted', 'vm', 'jit', 'transpiled',
+                    'not-stated']
+CONCEPT_STATUS = ['native', 'library', 'absent', 'not-stated']
+CONCEPT_KEYS = [
+    'record', 'closure', 'unification', 'search', 'constraint',
+    'continuation', 'laziness', 'dataflow', 'thread', 'port', 'named_state',
+    'transaction', 'exception', 'data_abstraction', 'inheritance', 'clocked',
+    'sum_type', 'parametric', 'inclusion', 'overloading', 'coercion',
+    'user_operators', 'value_type', 'macro', 'array_ops']
+CONCEPT_ENTRY_KEYS = {'key': True, 'status': True, 'title': False,
+                      'url': False, 'section': False, 'quote': False,
+                      'accessed': False, 'searched': False}
+EXPRESSIVENESS_SOURCE_KEYS = {'title': True, 'url': True, 'section': True,
+                              'accessed': True}
+DATE_RE = r'[0-9]{4}-[0-9]{2}-[0-9]{2}'
 
 
 class MetaError(Exception):
@@ -207,6 +248,71 @@ def check_humor(humor, path):
             raise MetaError(f'{where}: accessed must be a date, YYYY-MM-DD')
 
 
+def check_playground(playground, path):
+    where = f'{path} (playground)'
+    check_keys(playground, PLAYGROUND_KEYS, where)
+    for key in ('url', 'source_url'):
+        if not str(playground[key]).startswith('https://'):
+            raise MetaError(f'{where}: {key} must be an https:// URL')
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', str(playground['accessed'])):
+        raise MetaError(f'{where}: accessed must be a date, YYYY-MM-DD')
+
+
+def check_expressiveness(expr, path):
+    """expressiveness: closed-list facts, each with a dated source. A concept
+    cell that says native, library or absent quotes its source; a not-stated
+    cell says where it looked."""
+    where = f'{path} (expressiveness)'
+    check_keys(expr, EXPRESSIVENESS_KEYS, where)
+    if not re.fullmatch(DATE_RE, str(expr['profiled'])):
+        raise MetaError(f'{where}: profiled must be a date, YYYY-MM-DD')
+    for key, allowed in EXPRESSIVENESS_VALUES.items():
+        if expr[key] not in allowed:
+            raise MetaError(f'{where}: {key} must be one of {allowed}')
+    if (not isinstance(expr['execution'], list) or not expr['execution']
+            or any(v not in EXECUTION_VALUES for v in expr['execution'])):
+        raise MetaError(f'{where}: execution must be a list of {EXECUTION_VALUES}')
+    for key in ('abstraction_words',):
+        if not isinstance(expr[key], str) or not expr[key].strip():
+            raise MetaError(f'{where}: {key} must be a non-empty string')
+    for key in ('abstraction_source', 'typing_source', 'growing_source'):
+        sources = expr[key]
+        if not isinstance(sources, list) or not sources:
+            raise MetaError(f'{where}: {key} must be a non-empty list')
+        for source in sources:
+            check_keys(source, EXPRESSIVENESS_SOURCE_KEYS, f'{where} ({key})')
+            if not str(source['url']).startswith('https://'):
+                raise MetaError(f'{where}: {key} url must be https://')
+            if not re.fullmatch(DATE_RE, str(source['accessed'])):
+                raise MetaError(f'{where}: {key} accessed must be YYYY-MM-DD')
+    seen = []
+    for cell in expr['concepts']:
+        check_keys(cell, CONCEPT_ENTRY_KEYS, f'{where} (concepts)')
+        key, status = cell['key'], cell['status']
+        if key not in CONCEPT_KEYS:
+            raise MetaError(f'{where}: unknown concept {key!r}')
+        if key in seen:
+            raise MetaError(f'{where}: concept {key} is listed twice')
+        seen.append(key)
+        if status not in CONCEPT_STATUS:
+            raise MetaError(f'{where}: {key}: status must be one of {CONCEPT_STATUS}')
+        if status == 'not-stated':
+            if not cell.get('searched'):
+                raise MetaError(f'{where}: {key}: not-stated needs "searched"')
+            continue
+        for field in ('title', 'url', 'section', 'quote', 'accessed'):
+            if not cell.get(field):
+                raise MetaError(f'{where}: {key}: {status} needs {field}')
+        if not str(cell['url']).startswith('https://'):
+            raise MetaError(f'{where}: {key}: url must be https://')
+        if not re.fullmatch(DATE_RE, str(cell['accessed'])):
+            raise MetaError(f'{where}: {key}: accessed must be YYYY-MM-DD')
+    if seen != CONCEPT_KEYS:
+        missing = [k for k in CONCEPT_KEYS if k not in seen]
+        raise MetaError(f'{where}: concepts must list all {len(CONCEPT_KEYS)} '
+                        f'keys in order; missing {missing}')
+
+
 def check_other_names(meta, lang, path):
     """other_names: a list of names, none of them another language's name."""
     names = meta.get('other_names', [])
@@ -255,6 +361,10 @@ def load_language(lang):
                             f'folder of {LANG_DIR}/')
     check_other_names(meta, lang, path)
     check_humor(meta['humor'], path)
+    if 'playground' in meta:
+        check_playground(meta['playground'], path)
+    if 'expressiveness' in meta:
+        check_expressiveness(meta['expressiveness'], path)
     folders = []
     for cat in meta['categories']:
         check_keys(cat, CATEGORY_KEYS, f'{path} (categories)')
@@ -406,6 +516,50 @@ def implementations_table(metas, from_dir):
 
 # ------------------------------------------------------- marker handling
 
+EXPRESSIVENESS_DOC = os.path.join('docs', 'expressiveness.md')
+FACT_ROWS = [
+    ('Execution', 'execution'), ('Type checking', 'checking'),
+    ('Type strength', 'strength'), ('Type inference', 'inference'),
+    ('Imitates the computer\'s store', 'imitates_store'),
+    ('Whole-collection operations', 'whole_units'),
+    ('Expressions and statements split', 'expr_stmt_split'),
+    ('Algebraic laws stated', 'algebraic_laws'),
+    ('User-defined operators', 'user_operators'),
+    ('Generics', 'generics'), ('Value types', 'value_types'),
+    ('Macros', 'macros')]
+
+
+def expressiveness_tables(metas):
+    """Two tables for docs/expressiveness.md, one column per profiled
+    language: the short facts, then the 25 concepts. A value that no source
+    states is written "not stated", never left blank."""
+    cols = [m for m in metas if 'expressiveness' in m]
+    if not cols:
+        return '_No language has a profile yet._'
+    def head(first):
+        names = [f'[{m["name"]}](../languages/{m["lang"]}/README.md'
+                 '#expressiveness-and-abilities)' for m in cols]
+        return [f'| {first} | ' + ' | '.join(names) + ' |',
+                '|---|' + '---|' * len(cols)]
+    def show(value):
+        if isinstance(value, list):
+            value = ', '.join(value)
+        return str(value).replace('-', ' ')
+    lines = ['**Short facts**', ''] + head('Fact')
+    for label, key in FACT_ROWS:
+        lines.append(f'| {label} | ' + ' | '.join(
+            show(m['expressiveness'][key]) for m in cols) + ' |')
+    lines += ['', '**Concept fingerprint**', ''] + head('Concept')
+    for key in CONCEPT_KEYS:
+        cells = []
+        for m in cols:
+            cell = next(c for c in m['expressiveness']['concepts']
+                        if c['key'] == key)
+            cells.append(show(cell['status']))
+        lines.append(f'| `{key}` | ' + ' | '.join(cells) + ' |')
+    return '\n'.join(lines)
+
+
 def replace_block(text, name, body, path):
     begin = f'<!-- BEGIN GENERATED: {name} -->'
     end = f'<!-- END GENERATED: {name} -->'
@@ -457,6 +611,9 @@ def main(argv):
             os.path.join(LANG_DIR, 'README.md'):
                 ('implementations-table', implementations_table(metas, LANG_DIR)),
         }
+        if os.path.isfile(EXPRESSIVENESS_DOC):
+            targets[EXPRESSIVENESS_DOC] = ('expressiveness-tables',
+                                           expressiveness_tables(metas))
         stale = []
         for path, (name, body) in targets.items():
             with open(path, encoding='utf-8') as f:

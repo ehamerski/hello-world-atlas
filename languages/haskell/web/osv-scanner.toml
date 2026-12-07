@@ -8,6 +8,8 @@
 # the number a string denotes (for example "1e1000000000"). This program
 # never calls readFloat, and neither do scotty 0.30, warp, wai, http2 or http-types (their sources do not contain the name): app/Main.hs only uses "read" to turn the PORT
 # environment variable into an Int, and serves a fixed text.
+# Rechecked 2026-12-07: the osv.dev record (last modified 2026-05-29) still lists
+# no fixed version of base.
 # Review this entry again on the date below.
 [[IgnoredVulns]]
 id = "HSEC-2023-0007"

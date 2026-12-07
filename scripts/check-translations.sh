@@ -48,8 +48,8 @@ fi
 # each meta.yml and the site's own strings.
 english_files() {
     git ls-files --cached --others --exclude-standard -- \
-        README.md CONTRIBUTING.md 'docs/*.md' 'languages/*' site/site-ui.yml |
-        grep -E '^(README\.md|CONTRIBUTING\.md|docs/[^/]+\.md|languages/README\.md|languages/[^/]+/(README\.md|meta\.yml)|languages/[^/]+/[^/]+/README\.md|site/site-ui\.yml)$' |
+        README.md CONTRIBUTING.md 'docs/*.md' 'docs/agentic/*.md' 'docs/agentic/tools/*.md' 'languages/*' site/site-ui.yml |
+        grep -E '^(README\.md|CONTRIBUTING\.md|docs/(agentic/(tools/)?)?[^/]+\.md|languages/README\.md|languages/[^/]+/(README\.md|meta\.yml)|languages/[^/]+/[^/]+/README\.md|site/site-ui\.yml)$' |
         sort
 }
 

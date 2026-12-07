@@ -1,6 +1,6 @@
 ---
 source: docs/start-here.md
-source_sha: 42a2611ac242be5a69100f073da8e0371875c39f
+source_sha: 7ed526f3f6f57d034bf9c134376ff987e3d4f76c
 ---
 # Comece aqui
 
@@ -18,6 +18,19 @@ que os scripts fazem.
   `languages/<language>/<category>/` dentro da pasta descompactada, ao lado
   do `scripts/common.sh` compartilhado.
 - **Tudo:** clone o repositório com o Git.
+- **Nada instalado:** abra o repositório no
+  [GitHub Codespaces](https://codespaces.new/ehamerski/hello-world-atlas), um
+  ambiente de desenvolvimento que roda no navegador. Toda conta pessoal do
+  GitHub tem uma cota mensal gratuita de tempo de computação e de
+  armazenamento do Codespaces; o que você usa sai da sua própria cota, não
+  deste repositório
+  ([GitHub Docs: About billing for GitHub Codespaces](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces),
+  lido em 2026-11-27). O link segue o
+  [formato de link de criação rápida](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces)
+  do GitHub.
+- **Uma linguagem, no navegador:** para algumas linguagens, o próprio projeto
+  da linguagem mantém um playground no navegador. A página da linguagem o
+  lista em **Run it online** quando existe um.
 
 ## 2. Abra um terminal que execute scripts `sh`
 Os scripts são scripts POSIX `sh` ([CONTRIBUTING.md](../CONTRIBUTING.md#script-contract)).
@@ -113,7 +126,23 @@ em um **dispositivo virtual**; por isso, exigem mais do que um compilador.
 
 Para saber o que de fato foi executado e onde, leia [Platform support](platform-support.md).
 
-## 6. Para onde ir em seguida
+## 6. Escolha um roteiro de estudo
+Escolha o que você quer aprender, leia as três implementações na ordem
+indicada e depois abra a comparação. A ordem vem do
+[caminho guiado pelos passo a passo](comparisons.md#a-guided-path-through-the-walkthroughs);
+é uma sugestão deste repositório, não um currículo padronizado.
+
+| Você quer aprender | Leia estas três, nesta ordem | Depois compare |
+|---|---|---|
+| Scripting, sem etapa de compilação | [`python/cli`](../languages/python/cli/README.md#step-by-step-walkthrough), [`ruby/cli`](../languages/ruby/cli/README.md#step-by-step-walkthrough), [`lua/cli`](../languages/lua/cli/README.md#step-by-step-walkthrough) | [os programas cli](comparisons.md#the-cli-hello-world-in-every-language) |
+| Linguagens compiladas e a máquina | [`c/cli`](../languages/c/cli/README.md#step-by-step-walkthrough), [`cpp/cli`](../languages/cpp/cli/README.md#step-by-step-walkthrough), [`assembly/cli`](../languages/assembly/cli/README.md#step-by-step-walkthrough) | [do código-fonte ao programa em execução](comparisons.md#from-source-to-running-program) |
+| Orientação a objetos | [`simula/cli`](../languages/simula/cli/README.md#step-by-step-walkthrough), [`smalltalk/cli`](../languages/smalltalk/cli/README.md#step-by-step-walkthrough), [`swift/cli`](../languages/swift/cli/README.md#step-by-step-walkthrough) | [de onde veio a orientação a objetos](paradigms.md#where-object-orientation-came-from) |
+| O paradigma funcional | [`haskell/cli`](../languages/haskell/cli/README.md#step-by-step-walkthrough), [`lisp/cli`](../languages/lisp/cli/README.md#step-by-step-walkthrough), [`ocaml/cli`](../languages/ocaml/cli/README.md#step-by-step-walkthrough) | [funcional](paradigms.md#functional) |
+| Linguagens em uma mesma máquina virtual | [`java/cli`](../languages/java/cli/README.md#step-by-step-walkthrough), [`kotlin/cli`](../languages/kotlin/cli/README.md#step-by-step-walkthrough), [`scala/cli`](../languages/scala/cli/README.md#step-by-step-walkthrough) | [o que os programas cli têm em comum](comparisons.md#what-the-cli-programs-have-in-common-and-where-they-differ) |
+| Processos concorrentes | [`erlang/cli`](../languages/erlang/cli/README.md#step-by-step-walkthrough), [`elixir/cli`](../languages/elixir/cli/README.md#step-by-step-walkthrough), [`go/cli`](../languages/go/cli/README.md#step-by-step-walkthrough) | [concorrente](paradigms.md#concurrent-processes-messages-and-the-actor-model) |
+| Um servidor ou uma janela | [`python/web`](../languages/python/web/README.md#step-by-step-walkthrough), [`python/desktop`](../languages/python/desktop/README.md#step-by-step-walkthrough), [`java/web-react`](../languages/java/web-react/README.md#step-by-step-walkthrough) | [web](comparisons.md#web-one-page-twenty-six-servers) e [desktop](comparisons.md#desktop-one-label-twenty-windows) |
+
+## 7. Para onde ir em seguida
 - Está começando a programar? Siga o
   [roteiro guiado pelos passo a passo](comparisons.md#a-guided-path-through-the-walkthroughs).
 - Tem curiosidade sobre as ideias por trás das linguagens? Leia a página

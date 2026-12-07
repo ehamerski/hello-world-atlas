@@ -1,6 +1,6 @@
 ---
 source: languages/go/README.md
-source_sha: 6ba33517b67c9fc7d2d041cfb04c91fb1ea2d28a
+source_sha: cf0c611cde43aaa1b6feab2e991c0ba4a09ea59d
 ---
 # Go
 
@@ -171,7 +171,7 @@ Cada número abaixo tem sua data e sua fonte. Eles mudam todos os anos.
 | | [`cli`](cli/) | [`desktop`](desktop/) | [`web`](web/) | [`web-vue`](web-vue/) |
 |---|---|---|---|---|
 | Linhas de Go (sem comentários, sem linhas em branco) | 5 | 27 (9 são a autoverificação) | 23 | 25 (+ 26 linhas de Vue/JavaScript) |
-| Biblioteca | `fmt` (biblioteca padrão) | Fyne v2.8.2 (baixada) | `net/http`, `html/template` (biblioteca padrão) | `net/http`, `encoding/json` + Vue 3.5, Vite 8 |
+| Biblioteca | `fmt` (biblioteca padrão) | Fyne v2.8.3 (baixada) | `net/http`, `html/template` (biblioteca padrão) | `net/http`, `encoding/json` + Vue 3.5, Vite 8 |
 | Requer um compilador C (cgo) | não | **sim** | não | não |
 | Módulos Go baixados (`go.sum`) | nenhum | Fyne e suas dependências | nenhum | nenhum (o npm instala os pacotes do front-end) |
 | Resultado da compilação (`build.sh`) | `bin/hello-cli` (2,5 MB) | `bin/hello-desktop` (34,2 MB) | `bin/hello-web` (13,6 MB) | `backend/bin/hello-api` (10,0 MB) + `frontend/dist/` |
@@ -194,8 +194,68 @@ toda versão precisa de uma JVM em tempo de execução, e com o
 O Go tem uma implementação em cada uma de suas quatro categorias, de modo
 que esta página não tem seção que explique uma categoria ausente.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos de Go vêm da especificação da linguagem [1], do
+FAQ [2], do Effective Go [17] (que diz que "was written for Go's release in
+2009 and is not actively updated"), do modelo de memória [18] e da documentação
+da biblioteca padrão. Os documentos descrevem o Go 1.27. A
+[página de comparação](../../docs/expressiveness.md) põe esta linguagem ao lado
+das outras.
+
+**Bom para:** serviços de nuvem e de rede, ferramentas de linha de comando, aplicações web e trabalho de DevOps. A página inicial do Go diz: "Use Go for a variety of software development purposes" e "With a strong ecosystem of tools and APIs on major cloud providers, it is easier than ever to build services with Go." [26] Guia: [Engenharia de software, do simples ao complexo](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Back end web](../../docs/which-language.md#web-back-end).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "Robert Griesemer, Rob Pike and Ken Thompson started sketching the goals for a new language on the white board on September 21, 2007." [2] "Go became a public open source project on November 10, 2009." [2] Versão atual: go1.27.4, lançada em 2026-11-10 [7]. Licença: "Go is distributed under a BSD-style license." [27] Padrão: não declarado pelas fontes oficiais; a especificação [1] é o manual de referência. |
+| 2 | Nível de abstração | Nas palavras da especificação: "Go is a general-purpose language designed with systems programming in mind." [1] Variáveis são armazenamento: "A variable is a storage location for holding a value." [1] Instruções e expressões são separadas [1]. O trabalho com coleções inteiras está na biblioteca: pacotes `slices` e `maps` [23] [24]. As páginas lidas não declaram leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "Yes and no" para orientação a objetos: "Although Go has types and methods and allows an object-oriented style of programming, there is no type hierarchy." [2] "The efficiency and safety of a statically typed, compiled language" [2]. "It is strongly typed and garbage-collected and has explicit support for concurrent programming." [1] Valores de interface também têm um tipo dinâmico [1], então a verificação é tanto estática quanto dinâmica (nossa leitura). A inferência é local: `i := 0`, e os argumentos de tipo genéricos "may be partially or completely inferred" [1]. |
+| 5 | Onde é usada e por quê | "Go was born out of frustration with existing languages and environments for the work we were doing at Google." [2] A página inicial diz que organizações de todos os setores a usam [26]; essa é a declaração do projeto, não uma pesquisa. Ver também Importância antes e agora. |
+| 7 | Ecossistema | Módulos: "A module is a collection of packages that are released, versioned, and distributed together." [20] A biblioteca padrão está documentada em [21]. Governança: "Go is an open source project developed by a team at Google and many contributors from the open source community." [27] |
+| 8 | Valor didático | Não declarado pelas fontes oficiais nas páginas lidas. |
+| 9 | Hello World | Implementações [cli](cli/), [desktop](desktop/), [web](web/) e [web-vue](web-vue/) (ver Implementações).  |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade |  Go não tem tipo soma: "We considered adding variant types to Go, but after discussion decided to leave them out because they overlap in confusing ways with interfaces." [2] |
+| E2 Extensão |  O FAQ nomeia o substituto: "an interface value to hold the error and a type switch to discriminate cases" [2]. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E4 Ocultação de informação | As unidades são o pacote e o módulo [1] [20]. A visibilidade é decidida pelo identificador: ele é exportado quando começa com letra maiúscula [1] [2]. Pacotes em um diretório chamado `internal` não podem ser importados de outros módulos [19]. Campos de struct com nomes em minúsculas mantêm uma representação fora da interface (nossa leitura de [1]). |
+| E5 Notação | Sem operadores definidos pelo usuário: "Regarding operator overloading, it seems more a convenience than an absolute requirement. Again, things are simpler without it." [2] O trabalho com coleções inteiras é feito por funções genéricas de biblioteca [23] [24] e `for range` [1].  |
+| E6 Concorrência | Goroutines e canais estão na linguagem: "A "go" statement starts the execution of a function call as an independent concurrent thread of control, or goroutine" [1]. O Effective Go recomenda: "Do not communicate by sharing memory; instead, share memory by communicating." [17] Mutexes e atômicos estão na biblioteca [22]. Estado nomeado e concorrência são combinados; o modelo de memória avisa: "Programs that modify data being simultaneously accessed by multiple goroutines must serialize such access." [18]  |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: não [2]. Genéricos: sim, "The Go 1.18 release added type parameters to the language." [2] Tipos de valor: sim, "Each such value contains a complete copy of all its data" [1]. |
+| E7b Crescimento: regras de significado | Nenhum mecanismo de macro ou de extensão de sintaxe é declarado na especificação, no Effective Go ou no FAQ. |
+| E8 Preço e válvulas de escape | "Your favorite feature may be missing" é a resposta geral do FAQ para omissões: um recurso pode afetar "compilation speed or clarity of design" [2]. Saídas de emergência: o pacote `unsafe` "provides facilities for low-level programming including operations that violate the type system" [1]; chamadas a C por meio do cgo [25], em que "linking C with Go code gives up the memory safety and stack management properties that Go provides." [2] |
+
+**Escala de evidência:** as células de texto de referência vêm de [1], [17],
+[2], [26], [7], [27], [18], [19], [20], [22], [23], [24], [25] (documentos do
+Go 1.27, lidos em 2026-11-30).
+
+**Percepções**
+
+1. Go deixa de fora os tipos variantes de propósito [2]; o FAQ diz que os tipos variantes "overlap in confusing ways with interfaces" [2]. Nossa leitura: o substituto que o FAQ nomeia é uma interface com um type switch [2].
+2. "Do not communicate by sharing memory; instead, share memory by
+   communicating." [17] e "Programs that modify data being simultaneously
+   accessed by multiple goroutines must serialize such access." [18] Nossa
+   leitura: o núcleo oferece canais e também mantém estado mutável
+   compartilhado, então a disciplina fica a cargo do programador; não
+   encontramos nenhuma frase dizendo que o compilador verifica corridas de
+   dados.
+3. O FAQ diz que Go não tem exceções try-catch, porque "coupling exceptions
+   to a control structure ... results in convoluted code" [2], e também que
+   tem "a couple of built-in functions to signal and recover from truly
+   exceptional conditions" [2].
+
+**Use quando / evite quando:** use para trabalho de sistemas: "Go is a
+general-purpose language designed with systems programming in mind." [1]
+Evite quando você precisa de um recurso que o projeto deixou de fora: "Your favorite
+feature may be missing" [2], porque ele pode afetar "compilation speed or
+clarity of design" [2]. O projeto não declara nenhuma lista de usos
+inadequados; a segunda parte é o limite mais próximo com fonte.
 
 ## Fontes
+
 1. The Go Programming Language Specification (Introduction). The Go Authors. <https://go.dev/ref/spec> (acessado em 2026-10-31)
 2. Frequently Asked Questions (FAQ). The Go Authors. <https://go.dev/doc/faq> (acessado em 2026-10-31)
 3. Go at Google: Language Design in the Service of Software Engineering. Rob Pike, SPLASH 2012 keynote (2012-10-25). <https://go.dev/talks/2012/splash.article> (acessado em 2026-10-31)
@@ -213,3 +273,13 @@ que esta página não tem seção que explique uma categoria ausente.
 15. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (acessado em 2026-10-31)
 16. Case Studies. The Go Authors. <https://go.dev/solutions/case-studies> (acessado em 2026-10-31)
 17. Effective Go (Formatting). The Go Authors. <https://go.dev/doc/effective_go#formatting> (acessado em 2026-10-31)
+18. The Go Memory Model. The Go Authors. <https://go.dev/ref/mem> (acessado em 2026-11-30)
+19. Organizing a Go module. The Go Authors. <https://go.dev/doc/modules/layout> (acessado em 2026-11-30)
+20. Go Modules Reference. The Go Authors. <https://go.dev/ref/mod> (acessado em 2026-11-30)
+21. Standard library - Go Packages. The Go Authors. <https://pkg.go.dev/std> (acessado em 2026-11-30)
+22. Package sync. The Go Authors. <https://pkg.go.dev/sync> (acessado em 2026-11-30)
+23. Package slices. The Go Authors. <https://pkg.go.dev/slices> (acessado em 2026-11-30)
+24. Package maps. The Go Authors. <https://pkg.go.dev/maps> (acessado em 2026-11-30)
+25. cgo command. The Go Authors. <https://pkg.go.dev/cmd/cgo> (acessado em 2026-11-30)
+26. The Go Programming Language (home page). The Go Authors. <https://go.dev/> (acessado em 2026-11-30)
+27. The Go Project. The Go Authors. <https://go.dev/project> (acessado em 2026-11-30)

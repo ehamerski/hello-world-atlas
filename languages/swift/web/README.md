@@ -110,8 +110,8 @@ about 26,000 stars.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Swift 6.3.2 via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Swift is native on Apple Silicon; same commands apply |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Install Swift from swift.org; Vapor runs on Ubuntu |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Run through WSL (Linux Swift) |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | Install Swift from swift.org; Vapor runs on Ubuntu. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` only prints the install steps and does not install Swift. On Ubuntu, install Swiftly with `curl -O https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz`, `tar zxf swiftly-$(uname -m).tar.gz` and `./swiftly init` [6]. Then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no `swift` and stopped. Run through WSL (Linux Swift). Native route: `winget install --id Swift.Toolchain -e --source winget` [7], after the Visual Studio components listed there. Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 ```text
@@ -131,3 +131,5 @@ The server sends plain text, so the browser shows the line as it is:
 3. Swift on macOS. Apple Inc. [developer.apple.com/swift](https://developer.apple.com/swift/) (accessed 2026-11-06)
 4. The Swift Programming Language, "Attributes". Swift.org. [docs.swift.org/latest/documentation/the-swift-programming-language/attributes](https://docs.swift.org/latest/documentation/the-swift-programming-language/attributes/) (accessed 2026-11-20)
 5. Server. Vapor documentation. [docs.vapor.codes/advanced/server](https://docs.vapor.codes/advanced/server/) (accessed 2026-11-19)
+6. Swift on Linux. Swift.org. <https://www.swift.org/install/linux/> (accessed 2026-11-25)
+7. Install Swift on Windows. Swift.org. <https://www.swift.org/install/windows/> (accessed 2026-11-25)

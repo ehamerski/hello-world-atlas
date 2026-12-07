@@ -1,0 +1,13 @@
+source: languages/typescript/meta.yml
+source_sha: 47f6d8d1383d5c4a046f378e924a125639c08bbd
+year_note: "anunciado pela Microsoft em 2012-10-01 com uma versão preliminar; versão 1.0 em 2014-04-02"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "web"
+    run: "http://localhost:8080/"
+humor:
+  line: "O TypeScript verifica cada tipo antes de o programa executar e depois entrega JavaScript puro ao runtime, que não verifica nenhum deles."
+  dictionary:
+    - term: "TypeScript"
+      definition: "uma linguagem que encontra o seu erro na sua mesa, para que os seus usuários nunca precisem encontrá-lo."

@@ -1,0 +1,15 @@
+source: languages/smalltalk/meta.yml
+source_sha: 1292419774a442136fbc63f633fefd8b5f037dd3
+year_note: "Smalltalk-72, a primeira versão, criada no Xerox PARC; Smalltalk-80 (a versão de lançamento) 1980–83"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "janela"
+  - folder: "web"
+    run: "http://localhost:8080/"
+humor:
+  line: "O Smalltalk deu ao mundo objetos, mensagens e a IDE. O mundo aproveitou as ideias e esqueceu a linguagem."
+  dictionary:
+    - term: "Smalltalk"
+      definition: "uma linguagem em que tudo é um objeto, até o número 1, que se surpreende ao descobrir que sabe fazer contas."

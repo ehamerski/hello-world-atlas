@@ -1,6 +1,6 @@
 ---
 source: languages/clipper/cli/README.md
-source_sha: 4df085cdce7814966f040f85222fa79e026262ec
+source_sha: 24793c5ed7a7f1d73be3532bcc1136a2e7b07364
 ---
 # Clipper · cli: Hello, World!
 
@@ -154,7 +154,7 @@ Abra [`hello.prg`](hello.prg) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-01) | Harbour 3.2.0 compilado a partir do código-fonte pelo `install.sh` com o Apple clang 21. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmo script. O CI do Harbour inclui o macOS [1], mas este projeto não testou arm64. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` baixa `harbour-3.2.0.src.tar.gz` das versões do Harbour, confere o SHA-256 e o compila com `make install` em `~/.local/harbour-3.2.0`. Ele exige `make` e `cc`. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` baixa `harbour-3.2.0.src.tar.gz` das versões do Harbour, confere o SHA-256 e o compila com `make install` em `~/.local/harbour-3.2.0`. Ele exige `make` e `cc`. O arquivo de código-fonte vem da página de releases do Harbour [2]. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` baixa `harbour-3.2.0-win-mingw64.7z` [2], confere o SHA-256 e o extrai com o 7-Zip em `~/.local/harbour-3.2.0`. Ele exige o 7-Zip e um `gcc` do MinGW-w64 no PATH. O WSL não foi verificado; ele se comporta como o Linux. |
 
 ## Saída esperada

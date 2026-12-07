@@ -104,7 +104,7 @@ and a count of Android developers and apps. They do not compare directly.
 | | [cli](cli/) | [desktop](desktop/) | [web](web/) |
 |---|---|---|---|
 | Lines of Kotlin (no comments, no imports, no blank lines) | 3 | 13 (8 are the self-check) | 10 |
-| Library | none (`println`) | Compose Multiplatform 1.12.2 | Ktor 3.6.1 with the Netty engine |
+| Library | none (`println`) | Compose Multiplatform 1.12.2 | Ktor 3.6.2 with the Netty engine |
 | Entry point | `main` prints and returns | `main` → `application { Window { Text } }` | `main` → `embeddedServer(...).start(wait = true)` |
 | Build tool | `kotlinc` | Gradle | Gradle |
 | Build output (`build.sh`) | `build/hello.jar` | `build/classes/` (Gradle `classes` task) | `build/libs/hello-web-all.jar` |
@@ -122,7 +122,66 @@ compiler directly because one file needs no project. The other two use
 Gradle because they need libraries from the internet, which Gradle
 downloads.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Kotlin facts come from the Kotlin documentation [13]
+(version 2.4.21) and from the Kotlin language
+specification [14]. The specification is version 1.9-rfc+0.1 and says it "is
+still in progress and has experimental stability level", so cells that rest
+only on it say so.  The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** back end, client-side web, Android and Multiplatform libraries. The FAQ says Kotlin "can be used for any kind of development" and names those four areas [13]. Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Web back end](../../docs/which-language.md#web-back-end), [Mobile and desktop apps](../../docs/which-language.md#mobile-and-desktop-apps).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "It's developed by JetBrains." [13] "The project started in 2010 and was open source from very early on. The first official 1.0 release was in February 2016." [13] Original designers: see History [3]. Current version: 2.4.21, "published on October 8, 2026" [13]. License: "It is developed under the Apache 2.0 license" [13]. Standard: none stated; the project's own specification is experimental [14]. |
+| 2 | Level of abstraction | In the specification's words: "Kotlin is a multiplatform, statically typed, general-purpose programming language." [14] Variables are mutable with `var` [13]. An expression may be used as a statement or as an expression [14]. Whole-collection work is in the standard library: "The Kotlin standard library offers a broad variety of functions for performing operations on collections." [13] The pages read state no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Kotlin has both object-oriented and functional constructs. You can use it in both OO and FP styles, or mix elements of the two." [13] "When targeting the JVM, Kotlin produces Java-compatible bytecode." [13] "Kotlin is an open-source statically typed programming language" [13]. The pages read do not use the word "strong". Numbers: "Kotlin requires explicit conversions to avoid silent data loss and unexpected behavior." [13] Inference: "Kotlin can infer the return type for single-expression functions" [13]. |
+| 5 | Where it is used and why | "Kotlin can be used for any kind of development, be it backend, client-side web, Android, or multiplatform library." [13] See also Importance then and now. |
+| 7 | Ecosystem | "On the JVM side, the main build tools include Gradle and Maven." [13] The pages read name no package manager of Kotlin's own. Governance: "All changes to the Kotlin Programming Language are overseen by the Lead Language Designer" [13]. |
+| 8 | Teaching value | Not stated by official sources in the pages read. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/), [mobile-android](mobile-android/) and [web](web/) implementations (see Implementations).  |
+
+| Question | Answer |
+|---|---|
+| E1 Locality |  "All direct subclasses of a sealed class are known at compile time." [13] |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Not stated by official sources in the pages read. |
+| E4 Information hiding | Units are the file, the package and the module [13]. "There are four visibility modifiers in Kotlin: private, protected, internal, and public. The default visibility is public." [13] A private declaration "will only be visible inside the file that contains the declaration", and an internal one is "visible everywhere in the same module" [13]. |
+| E5 Notation | "Kotlin allows you to provide custom implementations for the predefined set of operators on types." [13]  No element-wise array operators were found. |
+| E6 Concurrency | Coroutines over threads: "While the suspend keyword is part of the core Kotlin language, most coroutine features are available through the kotlinx.coroutines library." [13] The specification says: "Kotlin Core does not specify the semantics of the code running in concurrent environments." [14] Named state and concurrency combine; the documentation warns: "It presents all the usual parallelism problems." [13]  |
+| E7a Growing: vocabulary | User-defined operators on user types: yes, but with "predefined symbolic representation" [13], so no new symbols. Generics: yes [13]. Value types: not stated by official sources in general; inline value classes wrap one value [13]. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated in the pages read. Nearby tools: operator conventions [13] and symbol processing, "a framework for Kotlin source code generation" [13]. |
+| E8 Price and escape hatches | Costs stated: type erasure, so "there is no general way to check whether an instance of a generic type was created with certain type arguments at runtime" [13]. Escape hatches: the unsafe cast, "If a cast fails with the as operator, a ClassCastException is thrown at runtime." [13], and calls into Java, where "Any reference in Java may be null" [13]. |
+
+**Scale of evidence:** reference-text cells come from [13] (Kotlin 2.4.21,
+read 2026-11-30) and [14] (specification 1.9-rfc+0.1). Eight of the 25 concept cells are "not stated by
+official sources".
+
+**Insights**
+
+1. Sealed types close the set of cases at compile time [13].
+2. The language reference leaves the concurrency model to the platform and a
+   library [13] [14]. 
+3. "These operators have predefined symbolic representation (like + or *) and
+   precedence." [13] Our reading: user types can use `+` and `*`  but
+   cannot introduce new operator symbols.
+4. Kotlin's null guarantee ends at the Java boundary: "Any reference in Java
+   may be null, which makes Kotlin's requirements of strict null-safety
+   impractical for objects coming from Java." [13]
+
+**Use it when / avoid it when:** use it for everyday development on the JVM
+and beyond: "One of the main ideas behind Kotlin is being pragmatic, i.e.,
+being a programming language useful for day-to-day development" [14]. Avoid
+relying on the formal specification: it "has experimental stability level"
+[14]. The project states no avoid-when sentence; this is the closest sourced
+limit.
+
 ## Sources
+
 1. Kotlin FAQ. JetBrains. <https://kotlinlang.org/docs/faq.html> (accessed 2026-11-04)
 2. Hello World. Dmitry Jemerov, The JetBrains Blog, 2011. <https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/> (accessed 2026-11-04)
 3. Kotlin 1.0 Released: Pragmatic Language for the JVM and Android. Andrey Breslav, The JetBrains Blog, 2016. <https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/> (accessed 2026-11-04)
@@ -135,3 +194,5 @@ downloads.
 10. Compose Multiplatform. JetBrains. <https://kotlinlang.org/compose-multiplatform/> (accessed 2026-11-04)
 11. Ktor. JetBrains. <https://ktor.io/> (accessed 2026-11-04)
 12. Kotlin command-line compiler. JetBrains. <https://kotlinlang.org/docs/command-line.html> (accessed 2026-11-04)
+13. Kotlin documentation (pages: FAQ, Data classes, Sealed classes and interfaces, Lambdas, Coroutines basics, Shared mutable state and concurrency, Operator overloading, Visibility modifiers, Numbers, Arrays, Sequences and others). JetBrains. <https://kotlinlang.org/docs/> (accessed 2026-11-30)
+14. Kotlin language specification, version 1.9-rfc+0.1 (experimental). JetBrains. <https://kotlinlang.org/spec/> (accessed 2026-11-30)

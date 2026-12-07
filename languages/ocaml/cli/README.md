@@ -92,8 +92,8 @@ The difference between the three commands:
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | OCaml 5.5.2 from the Homebrew formula; `install.sh`, `build.sh`, `run.sh`, and `run.sh --verify` run from a clean shell (`env -i`) |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew lists a bottle for Apple Silicon [3]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux; not run there |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; see the OCaml install page [7] |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` needs Homebrew, which Ubuntu does not have. To install OCaml by hand, run `sudo apt-get install opam` and then `opam init` [9]; then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no `ocamlopt` and stopped; it installs OCaml only with Homebrew. To install OCaml, run `winget install Git.Git OCaml.opam` [9] (see also the OCaml install page [7]). Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 Run these commands in this folder:
@@ -118,3 +118,4 @@ Hello, World!
 6. OCaml 5.5.2 release notes. OCaml.org. <https://ocaml.org/releases/5.5.2> (accessed 2026-11-11)
 7. Install OCaml. OCaml.org. <https://ocaml.org/install> (accessed 2026-11-11)
 8. Lexical conventions, chapter 11 of The OCaml Manual, release 5.5. Inria. <https://ocaml.org/manual/5.5/lex.html> (accessed 2026-11-11)
+9. Installing OCaml. OCaml.org. <https://ocaml.org/docs/installing-ocaml> (accessed 2026-11-25)

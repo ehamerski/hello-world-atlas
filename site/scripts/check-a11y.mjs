@@ -35,12 +35,21 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const PAGES = {
   home: '/', languages: '/languages/', python: '/languages/python/',
   comparator: '/compare/side-by-side/', facts: '/facts/', genealogy: '/genealogy/',
-  about: '/about/', 'off-the-record': '/off-the-record/', 'pt-br-home': '/pt-br/',
+  about: '/about/', 'off-the-record': '/off-the-record/', 'agentic-method': '/agentic/method/', 'agentic-agents': '/agentic/agents/', 'agentic-skills-mcp': '/agentic/skills-mcp/', 'agentic-cloud': '/agentic/cloud/', 'agentic-frameworks': '/agentic/frameworks/', 'agentic-multi-agent': '/agentic/multi-agent/', 'agentic-tools': '/agentic/tools/', 'agentic-tool-claude-code': '/agentic/tools/claude-code/', 'pt-br-home': '/pt-br/',
   // The Languages page in other states: table view with applied filters (and
   // the filter panel open), no result, and the translated site's filters.
   'languages-table': '/languages/?q=s&paradigm=functional,logic&view=table&sort=oldest',
   'languages-empty': '/languages/?q=zzzz',
   'pt-br-languages': '/pt-br/languages/?page=english&sort=most',
+  // The implementations matrix: plain, with filters applied (panel open), no result, translated.
+  implementations: '/implementations/',
+  'implementations-filtered': '/implementations/?kind=web-frontend&status=verified&paradigm=object-oriented',
+  'implementations-empty': '/implementations/?q=zzzz',
+  'pt-br-implementations': '/pt-br/implementations/',
+  'folders-reference': '/contributing/meta-yml/',
+  // The expressiveness study: comparison page, job guide, a language profile, translated.
+  expressiveness: '/expressiveness/', 'which-language': '/which-language/', 'c-profile': '/languages/c/',
+  'pt-br-expressiveness': '/pt-br/expressiveness/', 'pt-br-which-language': '/pt-br/which-language/',
 };
 
 const args = process.argv.slice(2);

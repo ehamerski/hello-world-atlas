@@ -1,5 +1,5 @@
 source: languages/fortran/meta.yml
-source_sha: 0474cdd1079a6b8edb5fa1e621465808c3c81c4f
+source_sha: 1f5a89c3e47bf7abcddf9e7c21827a7f23af9b56
 year_note: "equipe de Backus financiada em 1953; relatório preliminar em 1954-11-10; primeiro compilador distribuído em abril de 1957 para o IBM 704"
 categories:
   - folder: "cli"

@@ -162,7 +162,7 @@ Open [`hello.lisp`](hello.lisp) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-01) | SBCL 2.6.10 from Homebrew, built from source (no Intel bottle; builds with `ecl`) [4]. |
 | macOS Apple Silicon | ⚠️ not verified | `brew install sbcl` installs a pre-built bottle [4]. Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `sbcl` with apt when missing. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `sbcl` with apt when missing. To install it by hand, run `sudo apt-get install sbcl` [15]. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 package `sbcl` with `pacman` when `sbcl` is missing. WSL not verified; it behaves like Linux. |
 
 ## Expected output

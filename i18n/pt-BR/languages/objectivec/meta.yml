@@ -1,0 +1,15 @@
+source: languages/objectivec/meta.yml
+source_sha: 50df08abbccbd3f431484b5d5a749293548c5ba3
+year_note: "iniciada na ITT no início da década de 1980; Brad Cox a desenvolveu como Objective-C na PPI (depois Stepstone)"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "janela"
+  - folder: "web"
+    run: "http://localhost:8080/"
+humor:
+  line: "O Objective-C coloca colchetes em volta de cada chamada de método, e até um simples print parece estar negociando um tratado."
+  dictionary:
+    - term: "Objective-C"
+      definition: "uma linguagem que envolve o C em objetos e os objetos em mensagens, e depois pede que tudo seja digitado por extenso."

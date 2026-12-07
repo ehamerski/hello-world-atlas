@@ -1,6 +1,6 @@
 ---
 source: languages/java/desktop-swing/README.md
-source_sha: 298d1b2882fac4dd313bba9361dc58db7d9f1b47
+source_sha: 7fc9ce0517a119ceba11b326886ffdd49e1570da
 ---
 # Java · desktop-swing: Hello, World!
 
@@ -12,7 +12,7 @@ source_sha: 298d1b2882fac4dd313bba9361dc58db7d9f1b47
 Um programa desktop que abre uma janela nativa intitulada "Hello, World!"
 com o texto **Hello, World!** no centro. A janela é desenhada pelo
 **Swing**, o toolkit de GUI que acompanha o JDK. O programa continua em
-execução até que o leitor feche a janela.
+execução até que você feche a janela.
 
 É o mesmo programa de [../desktop](../desktop/), que usa o JavaFX. Colocar
 os dois lado a lado mostra como os dois toolkits desktop do Java diferem.
@@ -43,7 +43,7 @@ que o Maven precisa baixar o JavaFX.
 |---|---|---|
 | `install.sh` | 1. Executa `javac -version` e verifica se a versão é 21 ou superior. 2. Verifica se o `mvn` está no `PATH`. Se um dos dois estiver faltando, mostra o comando de instalação e só o executa se você responder `y`. | A mesma toolchain de [../cli](../cli/README.md#scripts-explained). O Swing não precisa de instalação separada. |
 | `build.sh` | Executa `mvn --batch-mode --quiet package`. Isso compila o `HelloSwing.java` em `target/hello-swing.jar`. | A JVM executa bytecode, de modo que o código precisa ser compilado antes. Não há `target/lib/`, porque não há bibliotecas para copiar. O primeiro build baixa os plugins do Maven do Maven Central para `~/.m2/repository`; os builds seguintes os reutilizam. |
-| `run.sh` | Executa `java -jar target/hello-swing.jar`. Com `--verify`, define `TF_VERIFY=1`: a aplicação imprime `Hello, World!` assim que a janela é exibida e fecha após cerca de 2 s. | O `java -jar` inicia a classe indicada no manifesto do arquivo JAR (`Main-Class`, definida no `pom.xml`). Não é necessário `--module-path`, porque o Swing está no JDK. A autoverificação permite que o `scripts/verify-all.sh` teste a janela sem esperar pelo leitor. |
+| `run.sh` | Executa `java -jar target/hello-swing.jar`. Com `--verify`, define `TF_VERIFY=1`: a aplicação imprime `Hello, World!` assim que a janela é exibida e fecha após cerca de 2 s. | O `java -jar` inicia a classe indicada no manifesto do arquivo JAR (`Main-Class`, definida no `pom.xml`). Não é necessário `--module-path`, porque o Swing está no JDK. A autoverificação permite que o `scripts/verify-all.sh` teste a janela sem esperar por você. |
 
 ## Estrutura de pastas
 ```text
@@ -235,7 +235,7 @@ Esta é uma orientação extraída dos fatos acima, e não uma regra da Oracle:
   Java" [12] (tradução livre: "uma plataforma de aplicações cliente de
   código aberto e de próxima geração para sistemas desktop, móveis e
   embarcados, construída sobre Java"). O custo é uma dependência extra, e a
-  versão do JavaFX precisa corresponder ao JDK do leitor (ver
+  versão do JavaFX precisa corresponder ao seu JDK (ver
   [../desktop](../desktop/README.md#why-this-toolchain)).
 - **Ambos:** o `JFXPanel` do JavaFX "is a component to embed JavaFX content
   into Swing applications" [14] (tradução livre: "é um componente para
@@ -247,7 +247,7 @@ Esta é uma orientação extraída dos fatos acima, e não uma regra da Oracle:
   Java usa o JavaFX ([../desktop](../desktop/)). Esta versão em Swing existe
   para que os dois toolkits possam ser comparados.
 - **Java 21 e Maven**, como toda pasta Java deste repositório. O próprio
-  Swing não exige escolha de versão: é o que está no JDK do leitor.
+  Swing não exige escolha de versão: é o que está no seu JDK.
 - **Sem construtor de GUI e sem biblioteca extra de layout.** Um único
   `JLabel` em um `JFrame` é a menor janela Swing completa.
 
@@ -256,7 +256,7 @@ Esta é uma orientação extraída dos fatos acima, e não uma regra da Oracle:
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-02) | Temurin 21.0.8, Maven 3.9.16. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. Use um JDK arm64 (o cask `temurin@21` instala um no Apple Silicon). |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. Uma janela exige uma sessão gráfica. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. Uma janela exige uma sessão gráfica. Manualmente: `sudo apt-get install -y openjdk-21-jdk maven` [18]. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` coloca no PATH o JDK de `JAVA_HOME_21_X64` quando essa variável está definida. Ele não instala um JDK nem o Maven: se um dos dois não existe, imprime o comando `winget` do Temurin 21 ou os passos do zip do Maven e para. |
 
 ## Saída esperada
@@ -295,3 +295,4 @@ Hello, World!
 15. Introduction to the Standard Directory Layout. Apache Maven. <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html> (acessado em 2026-11-02)
 16. Lesson: Concurrency in Swing (The Java Tutorials). Oracle. <https://docs.oracle.com/javase/tutorial/uiswing/concurrency/index.html> (acessado em 2026-11-02)
 17. JDK 11. OpenJDK. <https://openjdk.org/projects/jdk/11/> (acessado em 2026-11-02)
+18. Package `openjdk-21-jdk` in noble. Ubuntu. <https://packages.ubuntu.com/noble/openjdk-21-jdk> (acessado em 2026-11-25)

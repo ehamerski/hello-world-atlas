@@ -1,5 +1,5 @@
 source: languages/lisp/meta.yml
-source_sha: 55dc9014eaded0b6800c9c8d49d2bfc45cff3f2a
+source_sha: 6c0a5826e23c7c51be0a6d49441c6e3619b0df86
 year_note: "O Lisp em si: implementação iniciada no outono de 1958 (artigo de McCarthy em abril de 1960); Common Lisp: esforço a partir de 1981, CLtL em 1984, ANSI X3.226-1994"
 categories:
   - folder: "cli"

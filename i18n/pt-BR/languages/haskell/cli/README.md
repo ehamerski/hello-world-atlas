@@ -1,6 +1,6 @@
 ---
 source: languages/haskell/cli/README.md
-source_sha: 190eccece109f9c7d282568cf3811fc7976b1d57
+source_sha: 27a2c9750ab67f80bf31866cf611661bb4f3b3bc
 ---
 # Haskell · cli: Hello, World!
 
@@ -196,7 +196,7 @@ Abra o [`hello.hs`](hello.hs) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-01) | GHC 9.10.3, GHCup 0.2.6.2. O GHC tem um build para macOS x86-64 [2]. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos; o GHC tem um build para macOS AArch64 [2]. O GHCup observa: "On Darwin M1 you might also need a working llvm installed (e.g. via brew) and have the toolchain exposed in PATH" [13] (tradução livre: "No Darwin M1, também pode ser necessário ter um llvm funcional instalado (por exemplo, via brew) e a toolchain exposta no PATH"). |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` executa o script de bootstrap do GHCup de `get-ghcup.haskell.org` (não interativo, sem o Stack) quando o `ghc` não existe. Ele instala o GHC e o Cabal em `~/.ghcup`. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` executa o script de bootstrap do GHCup de `get-ghcup.haskell.org` (não interativo, sem o Stack) quando o `ghc` não existe. Ele instala o GHC e o Cabal em `~/.ghcup`. Manualmente: execute o comando da página de instalação do GHCup [4], que baixa de `get-ghcup.haskell.org`. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` não instala o GHC: se o `ghc` não existe, ele imprime o comando do PowerShell do GHCup [4] e para. O WSL não foi verificado; ele se comporta como o Linux. |
 
 **O script de bootstrap do GHCup não tem verificação de checksum.** A página de

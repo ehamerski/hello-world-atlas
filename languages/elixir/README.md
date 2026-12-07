@@ -151,7 +151,65 @@ would show the same window through a different syntax, so it is left out
 here. The Elixir guide discourages merely wrapping Erlang libraries and
 recommends calling Erlang code directly [10].
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Elixir facts come from the official Elixir
+documentation on hexdocs.pm, whose page headers read "Elixir v1.20.5", and from the Elixir project pages [32] [33].
+The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** message-oriented and real-time web systems. The project says Elixir is "excelling at message-oriented and web real-time systems". [32] Guide: [Web back end](../../docs/which-language.md#web-back-end).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "José Valim created Elixir in 2012 as a Research and Development project inside Plataformatec." [33] "Elixir v1.0 was released in September 2014" [33]. Designer: see History [3]. Current version: 1.20.5 (documentation header); "a new minor version is released every 6 months, around June and December of every year" [33]. License: "Elixir's source code is under the Apache 2 License and is maintained by the Elixir Team." [33] Standard: not stated by official sources. |
+| 2 | Level of abstraction | "Elixir runs on top of the Erlang Virtual Machine, which provides a scalable and fault-tolerant foundation." [33] "In Elixir, there are only expressions, no statements. Everything you write in Elixir language returns some value." [18] "However, data structures in Elixir are immutable." [38] Whole-collection work: "The Enum module provides a huge range of functions to transform, sort, group, filter and retrieve items from enumerables." [40] The pages read state no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Elixir runs on top of the Erlang Virtual Machine" [33]; the module documentation mentions "the bytecode of the current module" [39]. Checking: the type system is described as "gradual", with "the dynamic() type, which can be used when the type of a variable or expression is checked at runtime" [25]; typespecs "are used by tools such as Dialyzer" [24]. "The current milestone aims to infer types from existing programs and use them for type checking" [25]. The pages read do not use the words "strongly typed". |
+| 5 | Where it is used and why | "Elixir is used by solopreneurs and Fortune 500 companies alike, supporting teams that value developer happiness as well as large-scale operations, across diverse industries and applications." [32] See also Importance then and now. |
+| 7 | Ecosystem | "Elixir ships with a package manager, code formatter, and best in class documentation." [32] "Mix is a build tool that provides tasks for creating, compiling, and testing Elixir projects, managing its dependencies, and more." [31] Governance: "Elixir's source code is under the Apache 2 License and is maintained by the Elixir Team." [33] |
+| 8 | Teaching value | Our reading: `=` is a match, not an assignment ([17]). |
+| 9 | Hello World | [cli](cli/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | "Protocols are a mechanism to achieve polymorphism in Elixir where you want the behavior to vary depending on the data type." [21] |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Not stated by official sources in the pages read. |
+| E4 Information hiding | The unit is the module. "A function defined with def/2 can be invoked from other modules while a private function can only be invoked locally." [37] For types: "An opaque type, defined with @opaque is a type where the internal structure of the type will not be visible, but the type is still public." [24] Whether struct fields can be hidden from other modules: not stated in the pages read. |
+| E5 Notation | "Elixir is capable of parsing a predefined set of operators. It's not possible to define new operators (as supported by some languages)." [29] The same page says an operator can be defined with the usual `def*` constructs [29]. |
+| E6 Concurrency | "Elixir processes are isolated and don't share anything by default. Therefore, a failure in a process will never crash or corrupt the state of another process." [19] State lives inside a process: "Agents are a simple abstraction around state." [27] |
+| E7a Growing: vocabulary | User-defined operators on user types: yes, but only inside the predefined set [29]. Generics: yes at typespec level, "Types can be parameterized by defining variables as parameters" [24]. Value types: not stated by official sources. |
+| E7b Growing: rules of meaning | Macros: "Macros are compile-time constructs that receive Elixir's AST as input and return Elixir's AST as output." [30] "Macros in Elixir are defined via defmacro/2." [23] The same page warns: "Macros should only be used as a last resort." [23] |
+| E8 Price and escape hatches | Costs stated: "Macros are harder to write than ordinary Elixir functions, and it's considered to be bad style to use them when they're not necessary." [23] Escape hatches: "Elixir provides excellent interoperability with Erlang libraries." [36] and ports, "Ports provide a mechanism to start operating system processes external to the Erlang VM and communicate with them via message passing." [28] Performance: "Elixir was designed to leverage this foundation without performance costs" [33]. |
+
+**Scale of evidence:** reference-text cells come from the Elixir documentation
+v1.20.5 and the project pages, read 2026-11-30. Eleven of the 25 concept cells are "not
+stated by official sources".
+
+**Insights**
+
+1. "In Elixir, there are only expressions, no statements." [18] "In Elixir,
+   the = operator is actually called the match operator." [17] Our reading:
+   Hello World hides that `=` is pattern matching and that `if` and `case`
+   return values.
+2. "It's not possible to define new operators (as supported by some
+   languages)." [29] Our reading: user types can reuse the predefined
+   operators.
+3. "User provided type signatures are planned for future releases." [25]
+   Typespecs are used "by tools such as Dialyzer" [24]. Our reading: in
+   v1.20.5 the compiler's gradual types are inferred from existing programs,
+   and `@type` and `@spec` annotations are checked by separate tooling.
+
+**Use it when / avoid it when:** use it for "excelling at message-oriented and
+web real-time systems" [32]. The project states no avoid-when sentence. The
+closest sourced limit: "Generally speaking, we take errors in Elixir
+literally: they are reserved for unexpected and/or exceptional situations,
+never for controlling the flow of our code." [22]
+
 ## Sources
+
 1. Elixir v1.0 released. José Valim, elixir-lang.org, 2014-09-18. <https://elixir-lang.org/blog/2014/09/18/elixir-v1-0-0-released/> (accessed 2026-11-04)
 2. Processes (Getting started). Elixir team, hexdocs.pm. <https://elixir.hexdocs.pm/processes.html> (accessed 2026-11-04)
 3. Development & team. The Elixir team, elixir-lang.org. <https://elixir-lang.org/development/> (accessed 2026-11-04)
@@ -168,3 +226,27 @@ recommends calling Erlang code directly [10].
 14. Modules and functions (Getting started). Elixir team, hexdocs.pm. <https://elixir.hexdocs.pm/1.18.1/modules-and-functions.html> (accessed 2026-11-04)
 15. `lib/` folder of elixir-lang/elixir. GitHub. <https://github.com/elixir-lang/elixir/tree/main/lib> (accessed 2026-11-04)
 16. wx (Erlang/OTP documentation). Ericsson AB, erlang.org. <https://www.erlang.org/doc/apps/wx/chapter.html> (accessed 2026-11-04)
+17. Getting started: Pattern matching. Elixir team. <https://hexdocs.pm/elixir/pattern-matching.html> (accessed 2026-11-30)
+18. Getting started: case, cond and if. Elixir team. <https://hexdocs.pm/elixir/case-cond-and-if.html> (accessed 2026-11-30)
+19. Getting started: Processes. Elixir team. <https://hexdocs.pm/elixir/processes.html> (accessed 2026-11-30)
+20. Getting started: Structs. Elixir team. <https://hexdocs.pm/elixir/structs.html> (accessed 2026-11-30)
+21. Getting started: Protocols. Elixir team. <https://hexdocs.pm/elixir/protocols.html> (accessed 2026-11-30)
+22. Getting started: try, catch, and rescue. Elixir team. <https://hexdocs.pm/elixir/try-catch-and-rescue.html> (accessed 2026-11-30)
+23. Meta-programming: Macros. Elixir team. <https://hexdocs.pm/elixir/macros.html> (accessed 2026-11-30)
+24. Typespecs and behaviors: Typespecs. Elixir team. <https://hexdocs.pm/elixir/typespecs.html> (accessed 2026-11-30)
+25. Gradual set-theoretic types. Elixir team. <https://hexdocs.pm/elixir/gradual-set-theoretic-types.html> (accessed 2026-11-30)
+26. Stream (module). Elixir team. <https://hexdocs.pm/elixir/Stream.html> (accessed 2026-11-30)
+27. Agent (module). Elixir team. <https://hexdocs.pm/elixir/Agent.html> (accessed 2026-11-30)
+28. Port (module). Elixir team. <https://hexdocs.pm/elixir/Port.html> (accessed 2026-11-30)
+29. Operators (reference). Elixir team. <https://hexdocs.pm/elixir/operators.html> (accessed 2026-11-30)
+30. Macro (module). Elixir team. <https://hexdocs.pm/elixir/Macro.html> (accessed 2026-11-30)
+31. Mix (module). Elixir team. <https://hexdocs.pm/mix/Mix.html> (accessed 2026-11-30)
+32. The Elixir programming language (home page). The Elixir team. <https://elixir-lang.org/> (accessed 2026-11-30)
+33. Development & team. The Elixir team. <https://elixir-lang.org/development/> (accessed 2026-11-30)
+34. Elixir license file. elixir-lang/elixir. <https://raw.githubusercontent.com/elixir-lang/elixir/main/LICENSE> (accessed 2026-11-30)
+35. Elixir v0.5.0 released. José Valim, 2012-05-25. <https://elixir-lang.org/blog/2012/05/25/elixir-v0-5-0-released/> (accessed 2026-11-30)
+36. Getting started: Erlang libraries. Elixir team. <https://hexdocs.pm/elixir/erlang-libraries.html> (accessed 2026-11-30)
+37. Getting started: Modules and functions. Elixir team. <https://hexdocs.pm/elixir/modules-and-functions.html> (accessed 2026-11-30)
+38. Getting started: Recursion. Elixir team. <https://hexdocs.pm/elixir/recursion.html> (accessed 2026-11-30)
+39. Module (module). Elixir team. <https://hexdocs.pm/elixir/Module.html> (accessed 2026-11-30)
+40. Getting started: Enumerable and Streams. Elixir team. <https://hexdocs.pm/elixir/enumerable-and-streams.html> (accessed 2026-11-30)

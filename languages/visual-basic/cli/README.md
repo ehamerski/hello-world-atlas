@@ -65,8 +65,8 @@ Differences from other languages in this repository: blocks end with words
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | `install.sh` (SDK already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the .NET SDK supports it; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` uses the same script; not run |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` points to `winget install Microsoft.DotNet.SDK.10`; not run |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `install.sh` is the same script as on macOS. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. To install the SDK by hand, run `sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0` [4]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed with the .NET 10 SDK of the runner image. `install.sh` does not install the SDK: if it is missing, it points to `winget install Microsoft.DotNet.SDK.10`. WSL not verified. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:
@@ -79,3 +79,4 @@ Hello, World!
 1. Visual Basic documentation (VB.NET). Microsoft Learn. <https://learn.microsoft.com/dotnet/visual-basic/> (accessed 2026-11-10)
 2. .NET SDK installation and the dotnet-install script. Microsoft Learn. <https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script> (accessed 2026-11-10)
 3. "Support Statement for Visual Basic 6.0" (IDE no longer supported as of April 8, 2008; runtime supported for the support lifetime of Windows versions). Microsoft Learn. <https://learn.microsoft.com/previous-versions/visualstudio/visual-basic-6/visual-basic-6-support-policy> (accessed 2026-11-20)
+4. Install .NET on Ubuntu. Microsoft Learn. <https://learn.microsoft.com/dotnet/core/install/linux-ubuntu-install> (accessed 2026-11-25)

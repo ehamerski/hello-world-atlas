@@ -1,0 +1,19 @@
+<!--
+  hello-web.fsproj - F# web: the project file read by MSBuild ("dotnet build").
+  The difference from ../cli/hello.fsproj is the SDK name:
+  Microsoft.NET.Sdk.Web adds ASP.NET Core, a shared framework that comes with
+  the .NET SDK, so nothing is downloaded from NuGet.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The name of the file that dotnet runs: build/hello-web.dll. -->
+    <AssemblyName>hello-web</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+</Project>

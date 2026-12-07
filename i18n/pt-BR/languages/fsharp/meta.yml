@@ -1,0 +1,10 @@
+source: languages/fsharp/meta.yml
+source_sha: 20ef8846d7aba45e5d867fa339bb6d8dd805a9b8
+year_note: "Don Syme começou o F# no Microsoft Research Cambridge em 2002 (primeira versão em 2002-06-04); o F# 2.0, a primeira versão oficialmente suportada, veio com o Visual Studio 2010"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "web"
+    run: "http://localhost:8080/"
+humor:
+  line: "No F#, o Hello World é uma única linha, e a indentação é a única parte que pode ferir seus sentimentos."

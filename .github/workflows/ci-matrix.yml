@@ -18,6 +18,10 @@
 #   language, or only the ones typed in the "languages" box. Minutes cost
 #   money on a private repository, and a full run has two jobs per
 #   language, so no push or tag starts it by itself.
+#   To keep a run small, the "os" box picks one operating system and the
+#   "job_timeout" box caps each job's minutes. In the "languages" box a
+#   word can name single folders joined by commas, for example
+#   "dart/cli,dart/web": one job then checks only those folders.
 #   No macOS runner: they cost more, and the maintainer's Mac already runs
 #   verify-all.sh before each merge.
 #
@@ -38,6 +42,17 @@ on:
         description: 'Language folders to run, separated by spaces (empty: all)'
         required: false
         default: ''
+      os:
+        description: 'Operating systems to run on'
+        required: false
+        type: choice
+        options: [both, linux, windows]
+        default: both
+      job_timeout:
+        description: 'Minutes before each job is stopped'
+        required: false
+        type: number
+        default: 60
 
 # Read-only token: the checks change nothing in the repository.
 # https://docs.github.com/en/actions/reference/security/secure-use#use-the-principle-of-least-privilege
@@ -55,17 +70,21 @@ defaults:
     shell: bash
 
 jobs:
-  # Which languages to run, as a JSON list for the matrix below.
+  # Which languages and runners to use, as JSON lists for the matrix below.
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       languages: ${{ steps.list.outputs.languages }}
+      runners: ${{ steps.list.outputs.runners }}
+      timeout: ${{ steps.list.outputs.timeout }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: list
         env:
           ONLY: ${{ inputs.languages }}
+          OS: ${{ inputs.os }}
+          TIMEOUT: ${{ inputs.job_timeout }}
         run: |
           # Every language folder (each one has a meta.yml).
           all=$(cd languages && printf '%s\n' */ | sed 's|/$||')
@@ -75,6 +94,14 @@ jobs:
           # shellcheck disable=SC2086
           json=$(printf '%s\n' $langs | python3 -c 'import json,sys; print(json.dumps([l for l in sys.stdin.read().split() if l]))')
           echo "languages=$json" >> "$GITHUB_OUTPUT"
+          case ${OS:-both} in
+            linux) runners='["ubuntu-latest"]' ;;
+            windows) runners='["windows-latest"]' ;;
+            *) runners='["ubuntu-latest","windows-latest"]' ;;
+          esac
+          echo "Runners: $runners"
+          echo "runners=$runners" >> "$GITHUB_OUTPUT"
+          echo "timeout=${TIMEOUT:-60}" >> "$GITHUB_OUTPUT"
 
   verify:
     needs: plan
@@ -83,10 +110,12 @@ jobs:
       # One failing language must not cancel the others.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.plan.outputs.runners) }}
         language: ${{ fromJSON(needs.plan.outputs.languages) }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    # fromJSON turns the text output into a number:
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#fromjson
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout) }}
     name: ${{ matrix.language }} (${{ matrix.os }})
     env:
       # Seconds per step; first-time toolchain installs take longer than
@@ -94,6 +123,18 @@ jobs:
       TF_VERIFY_TIMEOUT: '1800'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A matrix word is a language ("dart") or folders joined by commas
+      # ("dart/cli,dart/web"). "lang" is the language folder, for the cache
+      # key; "folders" is what verify-all.sh checks.
+      - id: job
+        env:
+          WORD: ${{ matrix.language }}
+        run: |
+          echo "lang=${WORD%%/*}" >> "$GITHUB_OUTPUT"
+          folders=$(printf '%s' "$WORD" | tr ',' ' ')
+          echo "folders=$folders" >> "$GITHUB_OUTPUT"
+          echo "Folders: $folders"
 
       # Toolchains and packages that install.sh downloads into the home
       # folder are kept between runs. The key changes when an install.sh or
@@ -109,8 +150,8 @@ jobs:
             ~/.nuget/packages
             ~/go/pkg/mod
             ~/.cargo/registry
-          key: tf-${{ runner.os }}-${{ matrix.language }}-${{ hashFiles(format('languages/{0}/**/install.sh', matrix.language), format('languages/{0}/**/package-lock.json', matrix.language), format('languages/{0}/**/go.sum', matrix.language), format('languages/{0}/**/Cargo.lock', matrix.language), format('languages/{0}/**/requirements*.txt', matrix.language)) }}
-          restore-keys: tf-${{ runner.os }}-${{ matrix.language }}-
+          key: tf-${{ runner.os }}-${{ steps.job.outputs.lang }}-${{ hashFiles(format('languages/{0}/**/install.sh', steps.job.outputs.lang), format('languages/{0}/**/package-lock.json', steps.job.outputs.lang), format('languages/{0}/**/go.sum', steps.job.outputs.lang), format('languages/{0}/**/Cargo.lock', steps.job.outputs.lang), format('languages/{0}/**/requirements*.txt', steps.job.outputs.lang)) }}
+          restore-keys: tf-${{ runner.os }}-${{ steps.job.outputs.lang }}-
 
       # install.sh uses apt-get on Linux; refresh the package lists once.
       # Xvfb gives desktop programs a display to draw into.
@@ -130,12 +171,17 @@ jobs:
           sudo apt-get install -y -q xvfb
           echo "SKIKO_RENDER_API=SOFTWARE" >> "$GITHUB_ENV"
 
-      - name: verify-all.sh --install languages/${{ matrix.language }}
+      # verify-all.sh accepts folders with or without the languages/ prefix.
+      - name: verify-all.sh --install ${{ steps.job.outputs.folders }}
+        env:
+          FOLDERS: ${{ steps.job.outputs.folders }}
         run: |
+          # $FOLDERS is split on purpose: one argument per folder.
+          # shellcheck disable=SC2086
           if [ "$RUNNER_OS" = Linux ]; then
-            xvfb-run -a scripts/verify-all.sh --install "languages/${{ matrix.language }}"
+            xvfb-run -a scripts/verify-all.sh --install $FOLDERS
           else
-            scripts/verify-all.sh --install "languages/${{ matrix.language }}"
+            scripts/verify-all.sh --install $FOLDERS
           fi
 
       - name: Show the logs

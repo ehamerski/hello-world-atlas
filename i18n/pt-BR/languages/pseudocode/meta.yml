@@ -1,5 +1,5 @@
 source: languages/pseudocode/meta.yml
-source_sha: f12a9b6c5a05c77b3cff48921b1e054bc781f938
+source_sha: 7217f925d9b18208799bbc29c74eae31103e06dd
 year_note: "sem uma origem única; é uma família de notações: CLRS 1ª edição em 1990, projeto PSeInt registrado em 2004, Portugol Studio usado na UNIVALI desde 2011"
 categories:
   - folder: "portugol"

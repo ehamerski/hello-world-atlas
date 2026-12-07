@@ -130,7 +130,69 @@ on all target platforms.
   A desktop or web Hello World would be mostly glue around them, not
   Clipper, so it was left out.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". There is no standard for Clipper. The language facts come
+from the CA-Clipper 5.3 reference guide [9] and the 1998 Clipper FAQ [1],
+both hosted by the Harbour project. The compiler facts come from Harbour, the
+free compiler used here: its home page [2], README [5], release page [6],
+reference guide [10] and license [11]. Harbour adds features that CA-Clipper
+5.3 did not have (classes, threads, operator overloading); those cells say
+"Harbour". "Not stated" means "not found in the pages read". No lab: answered
+only from official text. The [comparison page](../../docs/expressiveness.md)
+puts this language next to the others.
+
+**Good for:** corporate and commercial applications, in the words of the Clipper FAQ: "It is a general-purpose, high-level programming language well suited to corporate and commercial applications development." [1] Guide: [Legacy and business systems](../../docs/which-language.md#legacy-and-business-systems).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Creators, in a third-party history (not a vendor document): "The consultant was Barry ReBell and the Ashton-Tate employee was Brian Russell." [3] First release: no vendor year is stated; the history lists the versions "Winter 85, Spring 86, Autumn 86, Summer 87" [3]. Version used here: "Harbour 3.2.0 is the first official stable release since 3.0.0 (2011)." [6] The vendor product stopped: "it's definitely stopped evolving; CA has announced that 5.3 will be the last significant release and only maintenance patches will be forthcoming." [1] License of Harbour: "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version." [11] Its libraries carry an exception: "The exception is that, if you link the Harbour libraries with other files to produce an executable, this does not by itself cause the resulting executable to be covered by the GNU General Public License." [11] Standard: not stated by official sources; the product defines the language: "The CA-Clipper compiler is (by definition) a fully conformant implementation of the CA-Clipper programming language for IBM-PC-type personal computers running DOS-like operating systems." [1] |
+| 2 | Level of abstraction | "It is a general-purpose, high-level programming language well suited to corporate and commercial applications development." [1] State lives in variables: "The inline assignment operator (:=) assigns values of any data type to variables of any storage class." [9] Loops and early exits exist: "DO WHILE...ENDDO is a control structure that executes a block of statements repetitively, as long as lCondition evaluates to true (.T.)." [9] "If an EXIT statement is encountered, control branches to the nearest ENDDO or NEXT statement." [9] Whole-collection work is in the library, through code blocks: "AEval() is an array function that evaluates a code block once for each element of an array, passing the element value and the element index as block parameters." [9] "AEval() is similar to dbEval() which applies a block to each record of a database file." [9] Expressions and statements are kept apart: "Unlike the simple assign operator (=), the inline assignment operator (:=) can be used anywhere an expression or constant is allowed, including variable declaration statements." [9] The pages read state no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Clipper is a programming language, and it is also a compiler. The programming language is a superset of dBASE III+, and also shares some features with C/C++ and Smalltalk." [1] Harbour adds objects and threads: "multi-threading, object-oriented, scriptable programming language" [5]. Execution: Harbour writes C source by default and can also write a portable object file for its virtual machine: "-gc[<type>] output type: C source .c (default)" [10] "-gh output type: Harbour Portable Object .hrb" [10] Typing is dynamic: a variable takes any type, "The inline assignment operator (:=) assigns values of any data type to variables of any storage class." [9] and the type is found while running: "The data type of the return value depends on the actual data stored. Use ValType() to determine the data type." [9] Harbour lets a class variable carry an optional type: "type Optional data type specification from the following:" [10] Whether the type system is strong, and type inference: not stated by official sources. |
+| 5 | Where it is used and why | "Clipper is a programming language, and it is also a compiler." [1] The FAQ names business use: "well suited to corporate and commercial applications development" [1], a statement from 1998. Harbour lists "Console, TUI, GUI, service/daemon, web apps" [2]. Adoption figures: not stated by official sources. |
+| 7 | Ecosystem | Package manager: not stated by official sources; the README describes the build tool `hbmk2`, not a package manager [5]. Standard library: the reference guides, the "Clipper Reference Guide" [9] and the "Harbour Reference Guide" [10]. Community: "Harbour is a free and open source project." [2] |
+| 8 | Teaching value | Our reading: a student sees that the English-looking commands are rewrite rules and not compiler keywords [9], that code blocks are values [9], and that a language can gain classes and threads while keeping old programs running [10], none of which a one-line Hello World shows. |
+| 9 | Hello World | [cli](cli/) implementation (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources as a count of places edited. |
+| E2 Extension | Not stated by official sources. |
+| E3 Domain modeling | Not stated by official sources for CA-Clipper 5.3. For Harbour: "In Harbour, you can create your own classes—complete with Methods, Instance Variables, Class Variables and Inheritance." [10] |
+| E4 Information hiding | "The STATIC statement declares variables and arrays that have a lifetime of the entire program but are only visible within the entity that creates them." [9] A source file can be a unit: "Static variables are visible to all procedures and functions in a program (.prg) file (i.e., have filewide scope) if they are declared before the first procedure or user-defined function definition in the file." [9] Functions can be file-private: "[STATIC] FUNCTION <idFunction>[(<idParam list>)]" [9] Locals stay local: "unlike private variables, are not visible within invoked routines" [9]. The other extreme exists: "This class of variable is said to have dynamic scope." [9] Harbour classes: "HIDDEN Specifies that this VAR is only accessible to the class where it was defined, and is not inherited by the subclasses." [10] |
+| E5 Notation | "{ <exp list> } (literal array)" [9] Whole-array work goes through code blocks (`AEval`, `AScan`, `ASort`) [9]. Commands are rewrite rules: "In general, a command definition provides a way to specify an English language statement that is, in fact, a complicated expression or function call, thereby improving the readability of source code." [9] Whole-array arithmetic operators: not stated by official sources. |
+| E6 Concurrency | The CA-Clipper 5.3 reference states no threads. Harbour: "multi-threading" [5]. Shared state and threads are coupled in a warning: "This function is not thread safe (by design), and programmers must be sure not to use it at the same time in two different threads, or not to use it together with a hb_inetConnect()." [10] "you are advised to use a thread MUTEX." [10] The thread API itself was not found in the pages read. |
+| E7a Growing: vocabulary | User-defined operators: yes, in Harbour classes: "METHOD <MethodName>( [<param>] ) OPERATOR <op>" [10] Generics: not stated by official sources. Value types: not stated by official sources. User words like primitives: yes for commands: "All commands in CA-Clipper are defined using the #command directive and supplied in the standard header file, std.ch" [9]. |
+| E7b Growing: rules of meaning | Two mechanisms: the macro operator, "a special operator that allows runtime compilation of expressions and text substitution within strings" [9], and the preprocessor directives `#command` and `#translate`, whose entry is titled "Specify a user-defined command or translation directive" [9]. The reference is organized by entries, not by numbered sections. |
+| E8 Price and escape hatches | Types are checked while running: "The type of passed variable is checked at runtime (field or memvar)." [10] Strict compatibility is a rebuild option: "If you want a 100% compatible runtime libraries then you have to define HB_CLP_STRICT, using HB_USER_CFLAGS=-DHB_CLP_STRICT, then rebuild." [10] One feature carries a warning: "Warning! Modifying the parameter values may produce incorrect or unexpected results and, therefore, is strongly discouraged." [9] The project's performance claim: "Harbour is proven to be stable, robust and efficient." [2] C-level code sits beside the language: "In special cases when the value of a Harbour variable is stored internally in some static area (at C or assembler level), the garbage collector will be not able to scan such values since it doesn't know their location." [10] |
+
+**Scale of evidence:** every cell comes from the CA-Clipper 5.3 reference guide,
+the Clipper FAQ of March 1998, the Harbour pages and the third-party history
+listed above, read 2026-12-03. Fourteen of the 25 concept cells are "not stated
+by official sources". The vendor's Programming and Utilities Guide is not among
+the pages read, so concepts that only that guide explains are marked "not
+stated". Classes, threads and operator overloading are Harbour features, not
+CA-Clipper 5.3.
+
+**Insights**
+
+1. "The advantage of a code block over a macro evaluation is that the result of the compilation of a string containing a code block can be saved and, therefore, need only be compiled once." [9]
+   Our reading: Clipper has two ways to run code built at run time, text macros and code blocks, and the reference ranks them.
+2. "All commands in CA-Clipper are defined using the #command directive and supplied in the standard header file, std.ch" [9]
+   Our reading: the English-looking commands are not built into the compiler, so the same rule is open to the user.
+3. "CA-Cl*pper only allowed creation of objects from a few standard classes." [10]
+   Our reading: classes are a Harbour extension, not part of CA-Clipper 5.3.
+
+**Use it when / avoid it when:** use it for business applications:
+"It is a general-purpose, high-level programming language well suited to
+corporate and commercial applications development." [1] The sources state no
+non-goal; the closest limit is that the vendor product stopped:
+"it's definitely stopped evolving; CA has announced that 5.3 will be the last
+significant release and only maintenance patches will be forthcoming." [1]
+
 ## Sources
+
 1. Clipper FAQ, part 3: "About Clipper and Visual Objects" (as of March 1998). The Oasis archive, hosted by the Harbour project. <https://harbour.github.io/the-oasis/docs/clipper-3.html> (accessed 2026-11-01)
 2. Harbour home page (features, project status, license summary). Harbour project. <https://harbour.github.io/> (accessed 2026-11-01)
 3. The CA-Clipper Story. Greg Holmes, The Holmes Page (a third-party history, not a vendor document). <https://ghservices.com/gregh/clipper/story.htm> (accessed 2026-11-01)
@@ -140,3 +202,5 @@ on all target platforms.
 7. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-01)
 8. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-01)
 9. CA-Clipper 5.3 reference (commands and functions, RDDs). Computer Associates documentation, hosted by the Harbour project. <https://harbour.github.io/doc/clc53.html> (accessed 2026-11-01)
+10. Harbour Reference Guide, Harbour core (starter's guide, compiler options, extensions, classes, network functions). Harbour project. <https://harbour.github.io/doc/harbour.html> (accessed 2026-12-03)
+11. LICENSE.txt. Harbour project, GitHub. <https://github.com/harbour/core/blob/master/LICENSE.txt> (accessed 2026-12-03)

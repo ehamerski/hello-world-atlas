@@ -1,0 +1,11 @@
+source: languages/zig/meta.yml
+source_sha: e0da984ab1cc8225df495dfb85fbd37d195bb498
+year_note: "Andrew Kelley apresentou o Zig em uma postagem de blog datada de 2016-02-08; o primeiro lançamento listado em ziglang.org é o 0.1.1 (2017-10-17)"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O Zig não esconde nenhuma alocação de você; por isso, quando o programa precisa de memória, cabe a você dizer de onde ela vem."
+  dictionary:
+    - term: "allocator"
+      definition: "um argumento de função que responde à pergunta que toda outra linguagem responde em silêncio e mais tarde."

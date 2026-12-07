@@ -6,6 +6,8 @@ import { defineConfig } from 'astro/config';
 import { starlightLocales, translatedLabel } from './i18n.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import academic from './plugins/academic.mjs';
+import fs from 'node:fs';
+import YAML from 'yaml';
 
 // SITE_BASE is the URL path the site is served under. "/" works for a local
 // preview and a custom domain; a GitHub Pages project site needs
@@ -23,6 +25,17 @@ const site = process.env.SITE_URL || 'http://localhost:4321';
 const link = (key, href) => ({ ...translatedLabel(key), link: href });
 const title = translatedLabel('site.title');
 
+// One sidebar link per language, labelled with the language's name from its
+// meta.yml ("C#", "Objective-C"), not its folder name (csharp, objectivec).
+// The implementation pages are reached from the language page. A language
+// name is the same in every locale, so one list serves them all.
+const languagesDir = new URL('../languages/', import.meta.url);
+const languageLinks = fs.readdirSync(languagesDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && fs.existsSync(new URL(`${d.name}/meta.yml`, languagesDir)))
+  .map((d) => ({ slug: d.name, name: YAML.parse(fs.readFileSync(new URL(`${d.name}/meta.yml`, languagesDir), 'utf8')).name }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  .map((l) => ({ label: l.name, link: `/languages/${l.slug}/` }));
+
 export default defineConfig({
   site,
   base,
@@ -34,6 +47,8 @@ export default defineConfig({
   // (scripts/build-site.sh also sets ASTRO_TELEMETRY_DISABLED=1).
   integrations: [
     starlight({
+      // Drops the "On this page" column on pages with fewer than two headings.
+      routeMiddleware: './src/routeData.ts',
       // The title per language tag: https://starlight.astro.build/guides/i18n/#translate-the-site-title
       title: { en: title.label, ...title.translations },
       // The <meta name="description"> of pages that have none of their own.
@@ -82,19 +97,41 @@ export default defineConfig({
             link('nav.implementations', '/implementations/'),
             link('nav.timeline', '/timeline/'),
             link('nav.genealogy', '/genealogy/'),
-            { ...translatedLabel('nav.byLanguage'), collapsed: true, items: [{ autogenerate: { directory: 'languages', collapsed: true } }] },
+            { ...translatedLabel('nav.byLanguage'), collapsed: true, items: languageLinks },
           ],
         },
         {
           ...translatedLabel('nav.compareGroup'),
           items: [
             link('nav.compare', '/compare/'),
+            link('nav.compareCli', '/compare/cli/'),
+            link('nav.compareWeb', '/compare/web/'),
+            link('nav.compareDesktop', '/compare/desktop/'),
+            link('nav.compareMobile', '/compare/mobile/'),
             link('nav.sideBySide', '/compare/side-by-side/'),
             link('nav.facts', '/facts/'),
           ],
         },
         link('nav.paradigms', '/paradigms/'),
+        link('nav.expressiveness', '/expressiveness/'),
+        link('nav.whichLanguage', '/which-language/'),
         link('nav.aiEssay', '/ai-essay/'),
+        {
+          ...translatedLabel('nav.agenticGroup'),
+          items: [
+            link('nav.agenticMethod', '/agentic/method/'),
+            link('nav.agenticAgents', '/agentic/agents/'),
+        link('nav.agenticSkillsMcp', '/agentic/skills-mcp/'),
+            link('nav.agenticCloud', '/agentic/cloud/'),
+            link('nav.agenticFrameworks', '/agentic/frameworks/'),
+            link('nav.agenticTools', '/agentic/tools/'),
+            link('nav.toolClaudeCode', '/agentic/tools/claude-code/'),
+            link('nav.toolCopilot', '/agentic/tools/github-copilot/'),
+            link('nav.toolCodex', '/agentic/tools/openai-codex/'),
+            link('nav.toolGeminiCli', '/agentic/tools/gemini-cli/'),
+            link('nav.agenticMultiAgent', '/agentic/multi-agent/'),
+          ],
+        },
         link('nav.sources', '/sources/'),
         link('nav.platformSupport', '/platform-support/'),
         link('nav.contributing', '/contributing/'),

@@ -1,6 +1,6 @@
 ---
 source: languages/haskell/web/README.md
-source_sha: 445f277253ae57869a7e7aeaad7739931b9174ff
+source_sha: f0a3dbf9793f632c95c427d2e6e517105e8a0e92
 ---
 # Haskell · web: Hello, World!
 
@@ -86,7 +86,13 @@ Hackage "the solver uses to compute install-plans" [7] (tradução livre:
 lista 133 pacotes, contando os que acompanham o GHC, como o `base`. O arquivo de versões fixa o `http2` 5.4.14 e o `network` 3.2.14.0:
 o `http2` 5.4.14 corrige o
 [HSEC-2026-0015](https://osv.dev/vulnerability/HSEC-2026-0015), uma validação
-ausente de requisições CONNECT, e exige o `network` 3.2.12 ou posterior. Um
+ausente de requisições CONNECT, e exige o `network` 3.2.12 ou posterior. Ele também fixa o `crypton-x509` 1.11.1, que corrige o
+[HSEC-2026-0019](https://osv.dev/vulnerability/HSEC-2026-0019) (maleabilidade
+de byte com sinal em `decodeSignedObject`), e o `unordered-containers` 0.2.21.1,
+que corrige o [HSEC-2026-0018](https://osv.dev/vulnerability/HSEC-2026-0018)
+(`fromList` vazando elementos entre chamadas). A linha `index-state` é
+2026-12-07, porque o solver não consegue escolher uma versão publicada depois
+dessa data. Um
 aviso de segurança não pode ser corrigido por nenhuma versão:
 o [HSEC-2023-0007](https://osv.dev/vulnerability/HSEC-2023-0007) cobre o
 `Numeric.readFloat` em todas as versões do `base`. Este programa nunca chama
@@ -237,7 +243,7 @@ Abra o [`app/Main.hs`](app/Main.hs) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-01) | GHC 9.10.3, cabal-install 3.16.1.0, GHCup 0.2.6.2. A etapa de ligação imprime `ld: warning: -U option is redundant when using -undefined dynamic_lookup`; o build ainda é concluído com sucesso e o servidor funciona. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos; o GHC tem um build para macOS AArch64 [18]. Ver a observação do GHCup sobre o LLVM em [../cli](../cli/README.md#platform-notes). |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` executa o script de bootstrap do GHCup de `get-ghcup.haskell.org` (não interativo, sem o Stack) quando o `ghc` ou o `cabal` não existe. Ele instala o GHC e o Cabal em `~/.ghcup`. Se outra versão do GHC é encontrada, ele executa `ghcup install ghc 9.10.3 --set`. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` executa o script de bootstrap do GHCup de `get-ghcup.haskell.org` (não interativo, sem o Stack) quando o `ghc` ou o `cabal` não existe. Ele instala o GHC e o Cabal em `~/.ghcup`. Se outra versão do GHC é encontrada, ele executa `ghcup install ghc 9.10.3 --set`. Manualmente: execute o comando da página de instalação do GHCup [31], que baixa de `get-ghcup.haskell.org`. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` não instala o GHC nem o Cabal: se um dos dois não existe, ele imprime o comando do PowerShell do GHCup [4] e para. Se outra versão do GHC é encontrada, ele executa `ghcup install ghc 9.10.3 --set`. O WSL não foi verificado; ele se comporta como o Linux. |
 
 **O script de bootstrap do GHCup não tem verificação de checksum.** A página de

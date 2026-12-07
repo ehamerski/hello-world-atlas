@@ -143,8 +143,8 @@ Open [`core.clj`](src/hello/core.clj) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Temurin 21.0.8, Clojure CLI 1.12.6.1673 (Clojure 1.12.6). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Use an arm64 Java runtime. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). The window opens on a virtual X display (Xvfb). |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). Swing is part of the JDK, so nothing else is installed. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). The window opens on a virtual X display (Xvfb). To install by hand, run `curl -L -O https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh`, then `chmod +x linux-install.sh` and `sudo ./linux-install.sh` [14]. Java 21 comes from `sudo apt-get install -y openjdk-21-jdk`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does the same as in [../cli](../cli/README.md#platform-notes). Swing is part of the JDK, so nothing else is installed. WSL not verified; it behaves like Linux. The Clojure guide recommends WSL (then follow the Linux steps) or the clj-msi installer [14]. Java 21 comes from `winget install --id EclipseAdoptium.Temurin.21.JDK -e`. |
 
 ## Expected output
 `./run.sh` opens a small window titled "Hello, World!" with the text
@@ -179,3 +179,4 @@ Hello, World!
 11. Timer (Java SE 21 API). Oracle. <https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/Timer.html> (accessed 2026-11-04)
 12. Datatypes: deftype, defrecord, and reify. clojure.org. <https://clojure.org/reference/datatypes> (accessed 2026-11-04)
 13. A History of Clojure, section 3.5 "Clojure and the Host". Rich Hickey, Proc. ACM Program. Lang. 4, HOPL, 2020. <https://web.archive.org/web/2023/https://download.clojure.org/papers/clojure-hopl-iv-final.pdf> (accessed 2026-11-04)
+14. Install Clojure. clojure.org. <https://clojure.org/guides/install_clojure> (accessed 2026-11-25)

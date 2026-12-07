@@ -1,5 +1,5 @@
 source: languages/assembly/meta.yml
-source_sha: 72293398cb174891eb7ef5753659cf172fb4de22
+source_sha: 3b5a4d9dd25880fcac75f5c28a83c0a5e69ef229
 year_note: "assembly em geral: Initial Orders do EDSAC, primeiro montador em uso (1949-05-06); família x86 a partir do Intel 8086 (1978); x86-64 a partir da AMD (2003)"
 categories:
   - folder: "cli"

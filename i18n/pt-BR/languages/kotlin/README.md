@@ -1,6 +1,6 @@
 ---
 source: languages/kotlin/README.md
-source_sha: 84e43a52b3fdc3ca44bfdb4dd7c0f1823870d8cb
+source_sha: b77a86ecf06d6a9d7d6f41e8a65cf6136e79a7a7
 ---
 # Kotlin
 
@@ -142,7 +142,7 @@ são diretamente comparáveis.
 | | [cli](cli/) | [desktop](desktop/) | [web](web/) |
 |---|---|---|---|
 | Linhas de Kotlin (sem comentários, sem imports e sem linhas em branco) | 3 | 13 (8 são a autoverificação) | 10 |
-| Biblioteca | nenhuma (`println`) | Compose Multiplatform 1.12.2 | Ktor 3.6.1 com o motor Netty |
+| Biblioteca | nenhuma (`println`) | Compose Multiplatform 1.12.2 | Ktor 3.6.2 com o motor Netty |
 | Ponto de entrada | `main` imprime e retorna | `main` → `application { Window { Text } }` | `main` → `embeddedServer(...).start(wait = true)` |
 | Ferramenta de build | `kotlinc` | Gradle | Gradle |
 | Saída da compilação (`build.sh`) | `build/hello.jar` | `build/classes/` (tarefa `classes` do Gradle) | `build/libs/hello-web-all.jar` |
@@ -160,7 +160,66 @@ HTTP. O cli usa o compilador diretamente porque um único arquivo não
 precisa de um projeto. As outras duas usam o Gradle porque precisam de
 bibliotecas da internet, que o Gradle baixa.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos de Kotlin vêm da documentação do Kotlin [13]
+(versão 2.4.21) e da especificação da linguagem
+Kotlin [14]. A especificação é a versão 1.9-rfc+0.1 e diz que "is
+still in progress and has experimental stability level", então as células que
+se apoiam só nela dizem isso.  A
+[página de comparação](../../docs/expressiveness.md) põe esta linguagem ao lado
+das outras.
+
+**Bom para:** back end, web no lado do cliente, Android e bibliotecas Multiplatform. O FAQ diz que Kotlin "can be used for any kind of development" e nomeia essas quatro áreas [13]. Guia: [Engenharia de software, do simples ao complexo](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Back end web](../../docs/which-language.md#web-back-end), [Aplicativos mobile e desktop](../../docs/which-language.md#mobile-and-desktop-apps).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "It's developed by JetBrains." [13] "The project started in 2010 and was open source from very early on. The first official 1.0 release was in February 2016." [13] Designers originais: ver Histórico [3]. Versão atual: 2.4.21, "published on October 8, 2026" [13]. Licença: "It is developed under the Apache 2.0 license" [13]. Padrão: nenhum declarado; a especificação do próprio projeto é experimental [14]. |
+| 2 | Nível de abstração | Nas palavras da especificação: "Kotlin is a multiplatform, statically typed, general-purpose programming language." [14] Variáveis são mutáveis com `var` [13]. Uma expressão pode ser usada como instrução ou como expressão [14]. O trabalho com coleções inteiras está na biblioteca padrão: "The Kotlin standard library offers a broad variety of functions for performing operations on collections." [13] As páginas lidas não declaram leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "Kotlin has both object-oriented and functional constructs. You can use it in both OO and FP styles, or mix elements of the two." [13] "When targeting the JVM, Kotlin produces Java-compatible bytecode." [13] "Kotlin is an open-source statically typed programming language" [13]. As páginas lidas não usam a palavra "strong". Números: "Kotlin requires explicit conversions to avoid silent data loss and unexpected behavior." [13] Inferência: "Kotlin can infer the return type for single-expression functions" [13]. |
+| 5 | Onde é usada e por quê | "Kotlin can be used for any kind of development, be it backend, client-side web, Android, or multiplatform library." [13] Ver também Importância antes e agora. |
+| 7 | Ecossistema | "On the JVM side, the main build tools include Gradle and Maven." [13] As páginas lidas não nomeiam nenhum gerenciador de pacotes próprio do Kotlin. Governança: "All changes to the Kotlin Programming Language are overseen by the Lead Language Designer" [13]. |
+| 8 | Valor didático | Não declarado pelas fontes oficiais nas páginas lidas. |
+| 9 | Hello World | Implementações [cli](cli/), [desktop](desktop/), [mobile-android](mobile-android/) e [web](web/) (ver Implementações).  |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade |  "All direct subclasses of a sealed class are known at compile time." [13] |
+| E2 Extensão | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E4 Ocultação de informação | As unidades são o arquivo, o pacote e o módulo [13]. "There are four visibility modifiers in Kotlin: private, protected, internal, and public. The default visibility is public." [13] Uma declaração privada "will only be visible inside the file that contains the declaration", e uma internal é "visible everywhere in the same module" [13]. |
+| E5 Notação | "Kotlin allows you to provide custom implementations for the predefined set of operators on types." [13]  Nenhum operador de array elemento a elemento foi encontrado. |
+| E6 Concorrência | Corrotinas sobre threads: "While the suspend keyword is part of the core Kotlin language, most coroutine features are available through the kotlinx.coroutines library." [13] A especificação diz: "Kotlin Core does not specify the semantics of the code running in concurrent environments." [14] Estado nomeado e concorrência se combinam; a documentação avisa: "It presents all the usual parallelism problems." [13]  |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: sim, mas com "predefined symbolic representation" [13], então sem símbolos novos. Genéricos: sim [13]. Tipos de valor: não declarado pelas fontes oficiais em geral; as value classes inline envolvem um único valor [13]. |
+| E7b Crescimento: regras de significado | Nenhum mecanismo de macro ou de extensão de sintaxe é declarado nas páginas lidas. Ferramentas próximas: convenções de operadores [13] e o symbol processing, "a framework for Kotlin source code generation" [13]. |
+| E8 Preço e válvulas de escape | Custos declarados: apagamento de tipos, então "there is no general way to check whether an instance of a generic type was created with certain type arguments at runtime" [13]. Saídas de emergência: a conversão insegura, "If a cast fails with the as operator, a ClassCastException is thrown at runtime." [13], e chamadas para Java, em que "Any reference in Java may be null" [13]. |
+
+**Escala de evidência:** as células de texto de referência vêm de [13] (Kotlin
+2.4.21, lido em 2026-11-30) e [14] (especificação 1.9-rfc+0.1). Oito das 25
+células de conceitos são "não declarado pelas fontes oficiais".
+
+**Percepções**
+
+1. Tipos selados fecham o conjunto de casos em tempo de compilação [13].
+2. A referência da linguagem deixa o modelo de concorrência para a plataforma
+   e uma biblioteca [13] [14]. 
+3. "These operators have predefined symbolic representation (like + or *) and
+   precedence." [13] Nossa leitura: tipos do usuário podem usar `+` e `*`  mas
+   não podem introduzir novos símbolos de operador.
+4. A garantia de nulidade do Kotlin termina na fronteira com Java: "Any reference in Java
+   may be null, which makes Kotlin's requirements of strict null-safety
+   impractical for objects coming from Java." [13]
+
+**Use quando / evite quando:** use para o desenvolvimento do dia a dia na JVM
+e além: "One of the main ideas behind Kotlin is being pragmatic, i.e.,
+being a programming language useful for day-to-day development" [14]. Evite
+depender da especificação formal: ela "has experimental stability level"
+[14]. O projeto não declara nenhuma frase de quando evitar; este é o limite
+mais próximo com fonte.
+
 ## Fontes
+
 1. Kotlin FAQ. JetBrains. <https://kotlinlang.org/docs/faq.html> (acessado em 2026-11-04)
 2. Hello World. Dmitry Jemerov, The JetBrains Blog, 2011. <https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/> (acessado em 2026-11-04)
 3. Kotlin 1.0 Released: Pragmatic Language for the JVM and Android. Andrey Breslav, The JetBrains Blog, 2016. <https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/> (acessado em 2026-11-04)
@@ -173,3 +232,5 @@ bibliotecas da internet, que o Gradle baixa.
 10. Compose Multiplatform. JetBrains. <https://kotlinlang.org/compose-multiplatform/> (acessado em 2026-11-04)
 11. Ktor. JetBrains. <https://ktor.io/> (acessado em 2026-11-04)
 12. Kotlin command-line compiler. JetBrains. <https://kotlinlang.org/docs/command-line.html> (acessado em 2026-11-04)
+13. Kotlin documentation (páginas: FAQ, Data classes, Sealed classes and interfaces, Lambdas, Coroutines basics, Shared mutable state and concurrency, Operator overloading, Visibility modifiers, Numbers, Arrays, Sequences e outras). JetBrains. <https://kotlinlang.org/docs/> (acessado em 2026-11-30)
+14. Kotlin language specification, version 1.9-rfc+0.1 (experimental). JetBrains. <https://kotlinlang.org/spec/> (acessado em 2026-11-30)

@@ -1,6 +1,6 @@
 ---
 source: languages/java/web-react/README.md
-source_sha: 1d8539871b612626308301981044e3f140f720d4
+source_sha: f87fff1135deebf0297fd6ab0eac020b0fa12504
 ---
 # Java · web-react: Hello, World!
 
@@ -33,14 +33,14 @@ os dados. As duas partes se comunicam por HTTP.
 |---|---|---|
 | JDK (Java Development Kit) 21 ou posterior | Eclipse Temurin 21.0.8 | compila e executa o back-end |
 | Apache Maven | 3.9.16 | compila o back-end e baixa o Spring Boot |
-| Spring Boot | 4.1.2 (fixada em `backend/pom.xml`) | o framework do back-end; baixado pelo Maven |
+| Spring Boot | 4.2.0 (fixada em `backend/pom.xml`) | o framework do back-end; baixado pelo Maven |
 | Node.js (20.19+ ou 22.12+) com npm | Node.js 26.8.2, npm 12.2.1 | executa o Vite; o npm instala os pacotes do front-end |
 | React / Vite | React 19.3.1, Vite 8.3.5 (`frontend/package-lock.json`) | a biblioteca de interface e a ferramenta de build do front-end; instalados por `install.sh` com `npm ci` |
 | curl | curl do sistema | apenas para `./run.sh --verify` e para testes manuais |
 | Google Chrome ou Chromium | opcional | `./run.sh --verify` o utiliza, se estiver presente, para verificar a página que o React desenha |
 
 "Vite requires Node.js version 20.19+, 22.12+" [7] (tradução livre: "O Vite
-exige o Node.js na versão 20.19+ ou 22.12+"). O Spring Boot 4.1.2 "requires
+exige o Node.js na versão 20.19+ ou 22.12+"). O Spring Boot 4.2.0 "requires
 at least Java 17" [1] (tradução livre: "exige no mínimo o Java 17").
 
 ## Início rápido
@@ -192,7 +192,7 @@ web-react/
 ## Notas por plataforma
 | Plataforma | Situação | Observações |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-10-31) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.1.2, Node.js 26.8.2, npm 12.2.1, Vite 8.3.5, React 19.3.1. |
+| macOS Intel | ✅ verificado (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.2.0, Node.js 26.8.2, npm 12.2.1, Vite 8.3.5, React 19.3.1. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. `brew install node` para o Node.js [19]. |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. Ele não instala o Node.js: se uma versão com suporte não existe, imprime os passos do nodejs.org e para. Ele executa `npm ci` em `frontend` quando o Vite não está instalado ali. O `run.sh --verify` procura `google-chrome` ou `chromium` no `PATH` e ignora a verificação no navegador se nenhum dos dois for encontrado. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` coloca no PATH o JDK de `JAVA_HOME_21_X64` quando essa variável está definida. Ele não instala um JDK nem o Maven: se um dos dois não existe, imprime o comando `winget` do Temurin 21 ou os passos do zip do Maven e para. Ele não instala o Node.js: se uma versão com suporte não existe, imprime `winget install --id OpenJS.NodeJS.LTS -e` e para. Ele executa `npm ci` em `frontend` quando o Vite não está instalado ali. |
@@ -202,7 +202,7 @@ web-react/
 ```text
 ==> 1/2 Start the backend (Spring Boot API) on http://localhost:8080
     WHY: the API must be up before the front end can ask it for the message.
- :: Spring Boot ::                (v4.1.2)
+ :: Spring Boot ::                (v4.2.0)
 ... INFO ... : Started HelloApiApplication in 2.688 seconds (process running for 3.685)
 {"message":"Hello, World!"}
 
@@ -241,7 +241,7 @@ navegador executa o React. O navegador mostra: **Hello, World!**
 `chrome --headless=new --window-size=640,240 --virtual-time-budget=10000 --screenshot=screenshot.png http://localhost:4173/`.)
 
 ## Fontes
-1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (acessado em 2026-10-31)
+1. System Requirements. Spring Boot. <https://docs.spring.io/spring-boot/system-requirements.html> (acessado em 2026-12-07)
 2. Introduction to the Standard Directory Layout. Apache Maven. <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html> (acessado em 2026-10-31)
 3. Developing Your First Spring Boot Application. Spring Boot. <https://docs.spring.io/spring-boot/tutorial/first-application/index.html> (acessado em 2026-10-31)
 4. `createRoot`. React. <https://react.dev/reference/react-dom/client/createRoot> (acessado em 2026-10-31)

@@ -203,7 +203,7 @@ This is guidance drawn from the facts above, not a rule from Oracle:
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-02) | Temurin 21.0.8, Maven 3.9.16. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Use an arm64 JDK (the `temurin@21` cask installs one on Apple Silicon). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. A window needs a graphical session. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. A window needs a graphical session. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [18]. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. |
 
 ## Expected output
@@ -242,3 +242,4 @@ Hello, World!
 15. Introduction to the Standard Directory Layout. Apache Maven. <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html> (accessed 2026-11-02)
 16. Lesson: Concurrency in Swing (The Java Tutorials). Oracle. <https://docs.oracle.com/javase/tutorial/uiswing/concurrency/index.html> (accessed 2026-11-02)
 17. JDK 11. OpenJDK. <https://openjdk.org/projects/jdk/11/> (accessed 2026-11-02)
+18. Package `openjdk-21-jdk` in noble. Ubuntu. <https://packages.ubuntu.com/noble/openjdk-21-jdk> (accessed 2026-11-25)

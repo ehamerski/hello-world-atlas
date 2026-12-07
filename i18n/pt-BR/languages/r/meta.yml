@@ -1,0 +1,11 @@
+source: languages/r/meta.yml
+source_sha: 3429516fcc2409a693910f114d6216691465f200
+year_note: "os primeiros binários foram anunciados em agosto de 1993; o código-fonte foi liberado sob a GNU General Public License em junho de 1995; a versão 1.0.0 foi lançada em 2000-02-29"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "No R, o primeiro elemento de um vetor tem índice 1, o que resolve uma antiga discussão ao ignorá-la."
+  dictionary:
+    - term: "R"
+      definition: "uma linguagem batizada com o nome de seus dois autores e, em parte, como resposta à letra que vem antes dela."

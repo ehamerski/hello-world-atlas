@@ -28,11 +28,11 @@ request.
 | Elixir and Mix | 1.20.5 (Homebrew), on Erlang/OTP 29.1.2 | compile and run the project; see [../cli](../cli/README.md#prerequisites) |
 | Hex | 2.6.0 (installed by `mix local.hex --force`) | the package manager that downloads the libraries |
 | Plug | 1.20.4 (pinned in `mix.lock`) | the plug specification and `Plug.Router` |
-| Bandit | 1.14.1 (pinned in `mix.lock`) | the HTTP server |
+| Bandit | 1.15.0 (pinned in `mix.lock`) | the HTTP server |
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 
-Plug 1.20.4 was published on Hex on 2026-11-17 [2], and Bandit 1.14.1 on
-2026-10-28 [4]. Plug is licensed Apache-2.0 [2] and Bandit MIT [4]. Plug
+Plug 1.20.4 was published on Hex on 2026-11-17 [2], and Bandit 1.15.0 on
+2026-11-17 [4]. Plug is licensed Apache-2.0 [2] and Bandit MIT [4]. Plug
 and Bandit need six more packages, which `mix.lock` also pins: `hpax`,
 `mime`, `plug_crypto`, `telemetry`, `thousand_island`, and `websock`.
 
@@ -181,10 +181,10 @@ Open [`lib/hello_web/application.ex`](lib/hello_web/application.ex) and
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-11-04) | Elixir 1.20.5, Erlang/OTP 29.1.2, Hex 2.6.0. |
+| macOS Intel | ✅ verified (2026-12-07) | Elixir 1.20.5, Erlang/OTP 29.1.2, Hex 2.6.0, Bandit 1.15.0. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; Homebrew installs bottles for Elixir and Erlang [../cli](../cli/README.md#platform-notes). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs Elixir with the official install script when it is missing, as in [../cli](../cli/README.md#platform-notes). Then it runs `mix local.hex --force` and `mix deps.get`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` installs Elixir with the official install script when it is missing, as in [../cli](../cli/README.md#platform-notes). Then it runs `mix local.hex --force` and `mix deps.get`. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs Elixir with the official install script when it is missing, as in [../cli](../cli/README.md#platform-notes). Then it runs `mix local.hex --force` and `mix deps.get`. By hand: `curl -fsSO https://elixir-lang.org/install.sh`, then `sh install.sh elixir@1.20.5 otp@29.1` [15]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` installs Elixir with the official install script when it is missing, as in [../cli](../cli/README.md#platform-notes). Then it runs `mix local.hex --force` and `mix deps.get`. WSL not verified; it behaves like Linux. By hand, in PowerShell: `curl.exe -fsSO https://elixir-lang.org/install.bat`, then `.\install.bat elixir@1.20.5 otp@29.1` [15]. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C):
@@ -194,7 +194,7 @@ Open [`lib/hello_web/application.ex`](lib/hello_web/application.ex) and
          (this computer only) and keeps the Erlang VM alive with --no-halt.
     Open http://localhost:8080/ in your browser. Stop with Ctrl+C.
 
-13:10:03.068 [info] Running HelloWeb.Router with Bandit 1.14.1 at 127.0.0.1:8080 (http)
+13:10:03.068 [info] Running HelloWeb.Router with Bandit 1.15.0 at 127.0.0.1:8080 (http)
 ```
 The last line is Bandit's startup log, written through Elixir's `Logger`;
 its time is the local time of the run [11].
@@ -221,7 +221,7 @@ $ ./run.sh --verify
     WHY: mix run starts HelloWeb.Application, which starts Bandit on 127.0.0.1
          (this computer only) and keeps the Erlang VM alive with --no-halt.
 
-13:09:41.620 [info] Running HelloWeb.Router with Bandit 1.14.1 at 127.0.0.1:8080 (http)
+13:09:41.620 [info] Running HelloWeb.Router with Bandit 1.15.0 at 127.0.0.1:8080 (http)
 <p>Hello, World!</p>
 ```
 The last line is the page, fetched by `curl` in `run.sh`. When `run.sh`
@@ -236,7 +236,7 @@ stops the server, Elixir logs `[notice] SIGTERM received - shutting down`.
 1. Introduction to Mix (Mix and OTP). Elixir team, hexdocs.pm. <https://elixir.hexdocs.pm/introduction-to-mix.html> (accessed 2026-11-04)
 2. `plug` package (version 1.20.4). Hex. <https://hex.pm/packages/plug> (accessed 2026-11-19)
 3. Plug: the plug specification (version 1.20.4). Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.html> (accessed 2026-11-19)
-4. `bandit` package (version 1.14.1). Hex. <https://hex.pm/packages/bandit> (accessed 2026-11-04)
+4. `bandit` package (version 1.15.0). Hex. <https://hex.pm/packages/bandit> (accessed 2026-12-07). Release date: <https://hex.pm/api/packages/bandit/releases/1.15.0> (accessed 2026-12-07)
 5. `mix local.hex`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Local.Hex.html> (accessed 2026-11-04)
 6. `mix run`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Run.html> (accessed 2026-11-04)
 7. Mix (module documentation, environment variables). Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.html> (accessed 2026-11-04)
@@ -247,3 +247,4 @@ stops the server, Elixir logs `[notice] SIGTERM received - shutting down`.
 12. `Supervisor` (strategies). Elixir v1.20.5 documentation, hexdocs.pm. <https://elixir.hexdocs.pm/Supervisor.html> (accessed 2026-11-04)
 13. `Kernel` (`|>/2`, `def/2`, `defp/2`). Elixir v1.20.5 documentation, hexdocs.pm. <https://elixir.hexdocs.pm/Kernel.html> (accessed 2026-11-04)
 14. `Plug.Router`. Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.Router.html> (accessed 2026-11-04)
+15. Install. Elixir team, elixir-lang.org. <https://elixir-lang.org/install/> (accessed 2026-11-25)

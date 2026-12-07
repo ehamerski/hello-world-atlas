@@ -14,8 +14,8 @@ The server sends the HTML itself; there is no separate front end.
 |---|---|---|
 | Ruby (`ruby`) | 4.0.7 (Homebrew `ruby`) | runs Sinatra and `app.rb` |
 | Bundler (`bundle`) | 4.0.20 (installed with Ruby) | installs the pinned gems into `vendor/bundle` and runs Ruby with them |
-| Sinatra | 4.2.1 (pinned in `Gemfile`) | the web framework |
-| Puma | 8.1.1 (pinned in `Gemfile`) | the web server that Sinatra starts |
+| Sinatra | 4.2.2 (pinned in `Gemfile`) | the web framework |
+| Puma | 8.1.3 (pinned in `Gemfile`) | the web server that Sinatra starts |
 | Rackup | 2.3.1 (pinned in `Gemfile`) | the library that connects Sinatra to the server |
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 
@@ -115,7 +115,7 @@ Open [`app.rb`](app.rb) next to this list.
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-11-19) | Ruby 4.0.7, Sinatra 4.2.1, Puma 8.1.1. Puma and its dependency nio4r have a C part: `bundle install` compiled both on this machine in a few seconds. |
+| macOS Intel | ✅ verified (2026-12-07) | Ruby 4.0.7, Sinatra 4.2.2, Puma 8.1.3. Puma and its dependency nio4r have a C part: `bundle install` compiled both on this machine in a few seconds. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. |
 | Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `ruby-full` and `build-essential` with apt when `ruby` is missing [7], and `bundler` when `bundle` is missing. Then it installs the gems into `vendor/bundle`. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The Ruby of the runner image has no Bundler, so `install.sh` installs the MSYS2 packages for Ruby 4.0 (with Bundler), GCC and `make` with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and puts `C:\msys64\ucrt64\bin` first on PATH. A small `bundle` wrapper in `languages/ruby/msys2-bin` lets Git Bash start Bundler, and gems with a C part (Puma) are built with MSYS2's `make`. WSL not verified; it behaves like Linux. |
@@ -126,9 +126,9 @@ Open [`app.rb`](app.rb) next to this list.
 ==> Start the web server on http://localhost:8080
     WHY: 'ruby app.rb' loads Sinatra, which serves the app with Puma on 127.0.0.1 (this computer only).
     Open http://localhost:8080/ in your browser. Stop with Ctrl+C.
-== Sinatra (v4.2.1) has taken the stage on 8080 for development with backup from Puma
+== Sinatra (v4.2.2) has taken the stage on 8080 for development with backup from Puma
 Puma starting in single mode...
-* Puma version: 8.1.1 ("Puma Psychosis")
+* Puma version: 8.1.3 ("Puma Psychosis")
 * Ruby version: ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-darwin23]
 *  Min threads: 0
 *  Max threads: 5

@@ -1,0 +1,11 @@
+source: languages/qcl/meta.yml
+source_sha: 346b971e318dd9d8460eb5524e6f366b80502d3a
+year_note: "data da folha de rosto da dissertação de mestrado do autor sobre o QCL (23 de julho de 1998); o arquivo usado aqui é a versão 0.6.7 (o interpretador informa 0.6.4)"
+categories:
+  - folder: "cli"
+    run: "imprime `: Hello, World! ` (o QCL acrescenta o prefixo e o espaço final)"
+humor:
+  line: "O QCL deixa um programa estar em superposição de duas respostas, o que é mais do que a maioria dos seus leitores consegue dizer sobre os planos para o fim de semana."
+  dictionary:
+    - term: "QCL"
+      definition: "uma linguagem em que o programa é ao mesmo tempo um sim e um não até alguém olhar para ele."

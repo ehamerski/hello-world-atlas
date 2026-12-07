@@ -16,6 +16,8 @@
 #   avdmanager: https://developer.android.com/tools/avdmanager
 #   Compose needs compileSdk 37 with AGP 9:
 #       https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler
+#   Compose 1.13 libraries compile against 37.1:
+#       https://developer.android.com/jetpack/androidx/releases/compose-foundation
 
 # The SDK folder. An ANDROID_HOME that you already set is kept, so an SDK you
 # installed with Android Studio can be reused. Otherwise the SDK goes to
@@ -24,8 +26,9 @@
 export ANDROID_HOME
 
 # The Android version that the code is compiled against (compileSdk in
-# app/build.gradle.kts). The SDK names this platform android-37.0.
-ANDROID_PLATFORM='platforms;android-37.0'
+# app/build.gradle.kts): release 37, minor API level 1. The SDK names this
+# platform android-37.1.
+ANDROID_PLATFORM='platforms;android-37.1'
 
 # The build tools that aapt2, dx and the packager use. They version with the
 # platform, so this is the 37.0.0 release.

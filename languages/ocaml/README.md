@@ -105,6 +105,68 @@ library chapters cover `Unix`, `Str`, `runtime_events`, threads, and dynamic lin
 A web program needs an add-on package, which this repository does not add for
 OCaml.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The OCaml facts come from the OCaml manual [13] (release
+5.5, plain-text edition), from the OCaml.org history [14] and from the
+OCaml.org home page [15]. The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** static analysis tools, compilers, financial systems and web development. The project says: "The language has found significant adoption in industry for applications ranging from static analysis tools, compilers, financial systems, and web development." [14] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Web back end](../../docs/which-language.md#web-back-end).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "This led to the release of Objective Caml in 1996." [14] "In 2011, the official name of the language became OCaml." [14] No single creator of OCaml is named in the pages read; designers of the Caml family: see History [1]. Current version: "Latest release: 5.5.2" [15]. License: "The OCaml Core System is distributed under the terms of the GNU Lesser General Public License (LGPL) version 2.1" [16], with a linking exception stated in the same file. Standard: none stated; the manual's Part II "is the reference description of the language" [13]. |
+| 2 | Level of abstraction | In the project's words: "An industrial-strength functional programming language with an emphasis on expressiveness and safety" [15]. "Though all examples so far were written in purely applicative style, OCaml is also equipped with full imperative features." [13] Whole-collection work is in the standard library: "map f a applies function f to all the elements of a, and builds an array with the results returned by f" [13]. The pages read do not say whether the language separates expressions from statements, and state no algebraic laws. |
+| 3 | Paradigms, execution, typing | The manual says "OCaml is a functional language" [13] and also names imperative features [13] and object-oriented features [13]. "The bytecode compiler generates small, highly portable executables blazingly fast; the native code compiler produces highly-efficient machine code." [15] The toplevel "compiles them on the fly, executes them, and prints the outcome of evaluation." [13] Checking: "OCaml's lightweight but highly expressive type system catches more bugs at compile time" [15]; the words "statically typed" and "strongly typed" were not found in the manual. Inference is used throughout [13], but the pages read do not classify it as local or global. |
+| 5 | Where it is used and why | "The language has found significant adoption in industry for applications ranging from static analysis tools, compilers, financial systems, and web development." [14] See also Importance then and now. |
+| 7 | Ecosystem | "Between Opam, a popular package manager; Utop, a powerful interactive REPL; and odoc, an easy-to-use documentation generator, OCaml programmers have access to a complete, modern developer experience." [15] Governance: "The OCaml Compiler team, responsible for the development and maintenance of the language, the standard library, and the compiler tools." [17] |
+| 8 | Teaching value | Our reading: modules and signatures, not classes, hide a representation in the manual's own example [13]. |
+| 9 | Hello World | [cli](cli/) implementation (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | "The declaration of a variant type lists all possible forms for values of that type." [13] |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Not stated by official sources in the pages read. |
+| E4 Information hiding | The unit is the module with a signature. "Similarly, it makes the queue type abstract (by not providing its actual representation as a concrete type). This ensures that users of the Fifo module cannot violate data structure invariants that operations rely on" [13]. Private types also exist [13]. Visibility keywords for modules: not stated by official sources; the signature is the filter. |
+| E5 Notation | "These symbols are parsed as prefix and infix operators inside expressions, but otherwise behave like normal identifiers." [13] Whole-array operations are library functions [13]; no element-wise array operators were found. |
+| E6 Concurrency | "OCaml distinguishes between concurrency and parallelism and provides distinct mechanisms for expressing them." [13] "Domains are the units of parallelism in OCaml." [13] Named state and concurrency combine; the manual says: "For mutable data structures such as reference cells, arrays and mutable record fields, programmers should avoid data races." [13] |
+| E7a Growing: vocabulary | User-defined operators on user types: yes [13]. Generics: yes; "Functors let you create parameterized modules" [13], and polymorphic functions [13]. Value types: not stated by official sources; `unboxed` is an optimization attribute for one-field types, not a general by-value type [13]. |
+| E7b Growing: rules of meaning | No in-language macro system is stated. "Extension nodes are generic placeholders in the syntax tree." [13] They are expanded by external `-ppx` rewriters [13]. Binding operators let a program define `let*`-style syntax [13]. |
+| E8 Price and escape hatches | Safety is the default: "catches more bugs at compile time" [15]. Escape hatches: user-defined primitives written in C [13], and the compiler flag `-unsafe`: "Programs compiled with -unsafe are therefore slightly faster, but unsafe: anything can happen if the program accesses an array or string outside of its bounds." [13] |
+
+**Scale of evidence:** reference-text cells come from the manual [13]
+(release 5.5), the OCaml.org pages [14] [15] [17] and the license file [16],
+read 2026-11-30. Eight of the
+25 concept cells are "not stated by official sources".
+
+**Insights**
+
+1. The manual points to modules, not classes, for everyday structure:
+   "Object-oriented features are used much less frequently in OCaml than in
+   those languages. OCaml has alternatives that are often more appropriate,
+   such as modules and functors." [13]
+2. Effect handlers are a language feature for control flow: "Effect handlers
+   are a generalization of exception handlers and enable non-local
+   control-flow mechanisms such as resumable exceptions, lightweight threads,
+   coroutines, generators and asynchronous I/O to be composably expressed."
+   [13] Our reading: resumable control is reachable here without a separate
+   async keyword.
+3. "Subtyping is never implicit." [13] "Be aware that subtyping and
+   inheritance are not related." [13] Our reading: a reader with an
+   object-oriented background should not assume that subtyping means
+   inheritance here.
+
+**Use it when / avoid it when:** use it for "An industrial-strength
+functional programming language with an emphasis on expressiveness and
+safety" [15]. The project states no avoid-when sentence. The closest sourced
+limit is about shared memory: "While these models are difficult to program
+against directly, the OCaml memory model provides recipes that retain the
+simplicity of sequential reasoning." [13]
+
 ## Sources
 
 1. The history of OCaml. OCaml.org. <https://ocaml.org/history> (accessed 2026-11-11)
@@ -119,3 +181,8 @@ OCaml.
 10. Homebrew formula `ocaml` (version 5.5.2, license LGPL-2.1-only with the OCaml linking exception). Homebrew. <https://formulae.brew.sh/formula/ocaml> (accessed 2026-11-11)
 11. TIOBE Index for November 2026. TIOBE Software BV. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-11)
 12. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-20)
+13. The OCaml system: Documentation and user's manual, release 5.5 (plain-text edition). Xavier Leroy, Damien Doligez, Alain Frisch, Jacques Garrigue, Didier Rémy, Jérôme Vouillon. Inria. <https://ocaml.org/releases/5.5/ocaml-5.5-refman.txt> (accessed 2026-11-30)
+14. A History of OCaml. OCaml.org. <https://ocaml.org/history> (accessed 2026-11-30)
+15. Welcome to a World of OCaml (home page). OCaml.org. <https://ocaml.org/> (accessed 2026-11-30)
+16. LICENSE of the OCaml compiler repository. <https://raw.githubusercontent.com/ocaml/ocaml/trunk/LICENSE> (accessed 2026-11-30)
+17. Governance. OCaml.org. <https://ocaml.org/governance> (accessed 2026-11-30)

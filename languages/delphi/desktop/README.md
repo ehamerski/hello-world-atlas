@@ -84,8 +84,8 @@ which uses the same LCL.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `build.sh`, `run.sh --verify`, and the window screenshot below. `install.sh` ran on the fast path (lazbuild present) |
 | macOS Apple Silicon | ⚠️ not verified | the same steps; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` installs `fpc`, `lazarus` and `libgtk2.0-dev` with `apt-get`. The project file selects Cocoa, so `hello.lpi` must be changed to `gtk2` first (not tested) |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and links to the Free Pascal and Lazarus download pages. Not run |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `install.sh` installs `fpc`, `lazarus` and `libgtk2.0-dev` with `apt-get`. The project file selects Cocoa, so `hello.lpi` must be changed to `gtk2` first (not tested). Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and links to the Free Pascal and Lazarus download pages. Not run. Download Free Pascal and Lazarus from the pages in [2] and [3], then run `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 `./run.sh` opens this window (the title bar and the text are both `Hello, World!`):

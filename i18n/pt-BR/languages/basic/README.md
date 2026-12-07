@@ -1,6 +1,6 @@
 ---
 source: languages/basic/README.md
-source_sha: 83a4283b1ff7a9dd2c1f425bea6e1711c8aff043
+source_sha: ce23956b75f90ec0fbbb2ba6004ee1959f9c5db7
 ---
 # BASIC
 
@@ -161,6 +161,70 @@ simples em todas as plataformas-alvo.
   do BASIC significaria escrever o protocolo manualmente sobre sockets
   brutos, o que deixa de ser um Hello World simples.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". O BASIC é uma família de dialetos. As células nomeiam o
+dialeto de que vêm: o relato de Dartmouth sobre o primeiro BASIC [1], os dois
+padrões ECMA (ECMA-55 [3] e ECMA-116 [4], com uma página do PDF do ECMA-116
+[15]), o projeto QB64 Phoenix Edition, que compila o programa desta pasta [9]
+[11], e a página inicial do FreeBASIC para um outro dialeto [10]. Páginas lidas
+em 2026-12-04. A wiki do QB64 Phoenix Edition, que contém a referência de
+palavras-chave, recusou todas as requisições, portanto nenhuma referência de
+palavras-chave foi lida e a maioria das células de conceito é "não declarado".
+As frases citadas do PDF do ECMA-116 foram lidas de uma imagem digitalizada da
+página. "Não declarado" significa "não encontrado nas páginas lidas". Sem
+laboratório: respondido apenas com texto oficial. A
+[página de comparação](../../docs/expressiveness.md) coloca esta linguagem ao
+lado das outras.
+
+**Bom para:** ensinar iniciantes a programar, nas palavras da página de Dartmouth: "It was ideal for introducing beginners to programming" [1] Guia: [Ensino de programação para iniciantes](../../docs/which-language.md#teaching-first-programming).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "At 4 a.m. on May 1, 1964, in the basement of College Hall, Professor John Kemeny and a student programmer" [1] "simultaneously typed RUN on neighboring terminals." [1] Uma segunda pessoa é nomeada: "Kemeny, Mathematics Professor Thomas Kurtz" [1]. O nome: "At the same time, they developed a new programming language, Beginner's All-purpose Symbolic Instruction Code, or BASIC." [1] Versão: o BASIC não tem versão atual; a toolchain aqui é o QB64 Phoenix Edition, versão v4.7.0-GLFW [11]. Licença: não declarado pelas fontes oficiais para o BASIC; o repositório do QB64 Phoenix Edition lista um arquivo "COPYING.txt" [9], cujo texto não foi lido. Padrões: "This Standard ECMA-55 is designed to promote the interchangeability of BASIC programs" [3] e "The syntax of programs written in ECMA BASIC." [4]; as duas páginas mostram o status Withdrawn. O QB64 Phoenix Edition nomeia um produto, não um padrão: "retains QB4.5/QBasic compatibility" [9]. |
+| 2 | Nível de abstração | "It was ideal for introducing beginners to programming" [1] "could serve as a language for all applications" [1] A unidade de trabalho pode ser um arranjo inteiro: "Fix whole-array assignment (=) for all array types, including nested arrays." [11] "New _ARRAYCOPY statement for copying elements between arrays." [11] Se as variáveis imitam células de armazenamento, se expressões e instruções são separadas e quaisquer leis algébricas: não declarado pelas fontes oficiais. |
+| 3 | Paradigmas, execução, tipagem | Paradigma: não declarado pelas fontes oficiais para o QB64 Phoenix Edition; a página do FreeBASIC diz "FreeBASIC is a high-level programming language supporting procedural, object-orientated and meta-programming paradigms," [10]. Execução: "compiles native binaries for Windows (7 and up), Linux and macOS (Catalina and up)." [9] O compilador gera código-fonte C++: "Add #line to generated C++ source for debugging - enables GDB/Lldb to map back to original QB64 source lines" [11], e precisa de "the GNU C++ Compiler" [9]. A página de versão lista tipos: "Supports byte-aligned numeric types, fixed-length strings (STRING * n), and variable-length STRING arrays." [11] Verificação, força e inferência de tipos: não declarado pelas fontes oficiais. |
+| 5 | Onde é usada e por quê | "It was ideal for introducing beginners to programming" [1] "Those innovations made computing accessible to all Dartmouth students and faculty" [1] QB64 Phoenix Edition: "compiles native binaries for Windows (7 and up), Linux and macOS (Catalina and up)." [9] Números de adoção: não declarado pelas fontes oficiais; veja Uso de mercado hoje acima. |
+| 7 | Ecossistema | Gerenciador de pacotes: não declarado pelas fontes oficiais. Biblioteca padrão: não declarado pelas fontes oficiais; a referência de palavras-chave não pôde ser lida. Comunidade: o projeto se descreve como um derivado, "after four years this seems to be the only offshoot remaining under active development." [9] Governança: não declarado pelas fontes oficiais. |
+| 8 | Valor didático | Nossa leitura: o estudante vê que o próprio padrão define um subconjunto pequeno e um maior, e que o tratamento de exceções é uma das coisas que os separam [15], que outro dialeto mantém um modo para programas antigos de QuickBASIC [10], e que o BASIC começou em uma máquina de tempo compartilhado usada por muitos usuários [1], nada disso um Hello World de uma linha mostra. |
+| 9 | Hello World | implementação [cli](cli/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais. |
+| E2 Extensão | Não declarado pelas fontes oficiais. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais para o sistema de tipos. A página de versão lista os tipos de dados que suporta: "Supports byte-aligned numeric types, fixed-length strings (STRING * n), and variable-length STRING arrays." [11] |
+| E4 Ocultação de informação | Não declarado pelas fontes oficiais. |
+| E5 Notação | "It was ideal for introducing beginners to programming" [1] No subconjunto pequeno do padrão, as palavras-chave não podem ser usadas como nomes: "all the keywords in ECMA BASIC-1 are reserved words" [15]. Operadores aritméticos sobre arranjos inteiros: não declarado pelas fontes oficiais. |
+| E6 Concorrência | Para programas: não declarado pelas fontes oficiais. A página de Dartmouth trata de usuários que compartilham uma máquina: "built a time-sharing system to open computer access to all at Dartmouth" [1]. |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário: não declarado pelas fontes oficiais. Genéricos: não declarado pelas fontes oficiais. Tipos de valor: não declarado pelas fontes oficiais. Palavras do usuário como primitivas: não declarado pelas fontes oficiais. |
+| E7b Crescimento: regras de significado | Nenhum mecanismo de macros ou de extensão da sintaxe é declarado para o QB64 Phoenix Edition nas páginas lidas. O FreeBASIC, um dialeto diferente, declara "It supports a C style preprocessor, capable of multiline macros, conditional compiling and file inclusion." [10] |
+| E8 Preço e válvulas de escape | O código-fonte C++ gerado pode ser mapeado de volta ao código-fonte BASIC para depuração [11]. O tamanho do alvo pode ser definido: "Add 32-bit cross-compilation support - use -f:TargetBits=[32|64] on the command line to change the target bitness." [11] Um limite do subconjunto pequeno do padrão: "ECMA BASIC-1 has no exception handling facilities and a reduced set of file operations." [15] Outro dialeto mantém um modo de compatibilidade: "When used in its "QB" language mode, FreeBASIC provides a high level of support for programs written for QuickBASIC." [10] Ele também alcança código C: "FreeBASIC fully supports the use of C libraries and has partial C++ library support." [10] |
+
+**Escala de evidência:** todas as células vêm da página de Dartmouth, das duas
+páginas dos padrões ECMA, do README e da página de versão do QB64 Phoenix
+Edition, de uma página do PDF do ECMA-116 e da página inicial do FreeBASIC,
+lidas em 2026-12-04. Vinte e duas das 25 células de conceito são "não declarado
+pelas fontes oficiais", porque a referência de palavras-chave do QB64 Phoenix
+Edition não pôde ser lida. Das três preenchidas, uma vem do padrão, não do QB64
+Phoenix Edition, e duas vêm de uma página de versão, não de uma referência.
+
+**Percepções**
+
+1. "ECMA BASIC-1 has no exception handling facilities and a reduced set of file operations." [15]
+   Nossa leitura: o padrão ECMA-116 define um subconjunto pequeno e um maior, e o tratamento de exceções é uma das diferenças.
+2. "retains QB4.5/QBasic compatibility" [9]
+   Nossa leitura: o dialeto que este repositório executa nomeia um produto de fabricante como referência, enquanto os dois padrões ECMA foram escritos para intercâmbio [3]; nenhuma página lida liga o QB64 Phoenix Edition a qualquer um dos padrões.
+3. "built a time-sharing system to open computer access to all at Dartmouth" [1]
+   Nossa leitura: o BASIC começou como uma linguagem de ensino em uma máquina usada por muitos usuários, e seu objetivo de projeto era o iniciante.
+
+**Use quando / evite quando:** use para introduzir iniciantes à programação:
+"It was ideal for introducing beginners to programming" [1]. As fontes não
+declaram nenhum não-objetivo; os limites mais próximos são que as duas páginas
+dos padrões ECMA mostram o status Withdrawn [3] [4], e que o projeto se chama
+"the only offshoot remaining under active development" [9].
+
 ## Fontes
 1. BASIC Begins at Dartmouth. Dartmouth College, BASIC at 50. <https://www.dartmouth.edu/basicfifty/basic.html> (acessado em 2026-11-01)
 2. May 1, 1964: First BASIC program runs. Computer History Museum, This Day in History. <https://www.computerhistory.org/tdih/may/1/> (acessado em 2026-11-01)
@@ -176,3 +240,4 @@ simples em todas as plataformas-alvo.
 12. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (acessado em 2026-11-01)
 13. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (acessado em 2026-11-01)
 14. $CONSOLE. QB64 Phoenix Edition Wiki. <https://qb64phoenix.com/qb64wiki/index.php/$CONSOLE> (acessado em 2026-11-01)
+15. ECMA-116 BASIC, 1st edition (June 1986), PDF scan of the standard (only the cover and the Brief history page were read). Ecma International. <https://ecma-international.org/wp-content/uploads/ECMA-116_1st_edition_june_1986.pdf> (acessado em 2026-12-04)

@@ -1,6 +1,6 @@
 ---
 source: languages/java/desktop/README.md
-source_sha: af25ca3fa9c8e60f92b836f85daee10b48a48374
+source_sha: b51a0f505765943831801c20f011aef173e21e08
 ---
 # Java · desktop: Hello, World!
 
@@ -39,7 +39,7 @@ livre: "não é necessário baixar o SDK do JavaFX").
 | Script | O que faz | Por que é necessário |
 |---|---|---|
 | `install.sh` | 1. Executa `javac -version` e verifica se a versão é 21 ou superior. 2. Verifica se o `mvn` está no `PATH`. Se um dos dois estiver faltando, mostra o comando de instalação e só o executa se você responder `y`. | A mesma toolchain de [../cli](../cli/README.md#scripts-explained). O JavaFX não precisa de instalação separada. |
-| `build.sh` | Executa `mvn --batch-mode --quiet package`. Isso compila o `HelloApp.java` em `target/hello-desktop.jar` e copia os arquivos JAR do JavaFX para `target/lib/`. | A JVM executa bytecode, de modo que o código precisa ser compilado antes. O `copy-dependencies` "copies the files for a project's dependencies from the repository to a directory" [6] (tradução livre: "copia os arquivos das dependências de um projeto do repositório para um diretório"); o `run.sh` precisa deles em uma pasta conhecida. O primeiro build baixa os plugins do Maven e as bibliotecas do `pom.xml` do Maven Central para `~/.m2/repository`; os builds seguintes os reutilizam. |
+| `build.sh` | Apaga `target/lib` e depois executa `mvn --batch-mode --quiet package`. Isso compila o `HelloApp.java` em `target/hello-desktop.jar` e copia os arquivos JAR do JavaFX para `target/lib/`. | A JVM executa bytecode, de modo que o código precisa ser compilado antes. O `copy-dependencies` "copies the files for a project's dependencies from the repository to a directory" [6] (tradução livre: "copia os arquivos das dependências de um projeto do repositório para um diretório"); o `run.sh` precisa deles em uma pasta conhecida. O primeiro build baixa os plugins do Maven e as bibliotecas do `pom.xml` do Maven Central para `~/.m2/repository`; os builds seguintes os reutilizam. O `target/lib` antigo é apagado primeiro, porque duas versões de um JAR do JavaFX nessa pasta impedem a JVM de iniciar. |
 | `run.sh` | Executa `java --module-path target/lib --add-modules javafx.controls -cp target/hello-desktop.jar com.example.hello.HelloApp`. Com `--verify`, define `TF_VERIFY=1`: a aplicação imprime `Hello, World!` assim que a janela é exibida e encerra após cerca de 2 s. | O JavaFX é um conjunto de **módulos** Java. Este é o comando que o openjfx.io fornece para executar um aplicativo JavaFX pela linha de comando: `java --module-path $PATH_TO_FX --add-modules javafx.controls HelloFX` [1]. A autoverificação permite que o `scripts/verify-all.sh` teste a janela sem esperar pelo leitor. |
 
 ## Estrutura de pastas
@@ -68,7 +68,7 @@ desktop/
   o "classifier" a partir do sistema operacional e da CPU do leitor: `mac`,
   `mac-aarch64`, `linux`, `linux-aarch64`, `win` e outros [7]. Na máquina de
   verificação (um Mac Intel), o `target/lib` contém
-  `javafx-base-21.0.13-mac.jar` e assim por diante.
+  `javafx-base-21.0.13.1-mac.jar` e assim por diante.
 - O `target/lib` também contém arquivos JAR sem classifier (por exemplo,
   `javafx-base-21.0.13.jar`). São marcadores vazios: seu manifesto apenas
   diz `Automatic-Module-Name: javafx.baseEmpty` (verificado com `unzip -p`
@@ -141,8 +141,8 @@ lado desta lista.
   [12] (tradução livre: "é compilada com `--release 21` e, portanto, exige o
   JDK 21 ou posterior"). Mas a 23 não é uma linha LTS; sua última versão no
   Maven Central é a 23.0.2 [13]. O JavaFX 21 é uma linha LTS, e a Gluon a
-  lista como uma versão LTS ativa, com a 21.0.13 publicada em outubro de
-  2026 [9]. Ela corresponde ao Java 21 LTS.
+  lista como uma versão LTS ativa, com a 21.0.13.1 listada como a versão mais recente (novembro de
+  2026) [9]. Ela corresponde ao Java 21 LTS.
 - **Por que não `mvn javafx:run`?** O openjfx.io também documenta o
   `javafx-maven-plugin`, que executa a aplicação com `mvn javafx:run` [1].
   Aqui, o `build.sh` e o `run.sh` são mantidos separados, como em toda
@@ -152,7 +152,7 @@ lado desta lista.
 ## Notas por plataforma
 | Plataforma | Situação | Notas |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-10-31) | Temurin 21.0.8, Maven 3.9.16, JavaFX 21.0.13 (arquivos JAR `mac`). |
+| macOS Intel | ✅ verificado (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, JavaFX 21.0.13.1 (arquivos JAR `mac`). |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. O Maven escolhe os arquivos JAR `mac-aarch64` do JavaFX [7]. Use um JDK arm64 (o cask `temurin@21` instala um no Apple Silicon). |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. O Maven escolhe os arquivos JAR do `linux` [7]. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` coloca no PATH o JDK de `JAVA_HOME_21_X64` quando essa variável está definida. Ele não instala um JDK nem o Maven: se um dos dois não existe, imprime o comando `winget` do Temurin 21 ou os passos do zip do Maven e para. O Maven escolhe os arquivos JAR do `win` [7]. |
@@ -182,9 +182,9 @@ Hello, World!
 4. PauseTransition (JavaFX 21 API). OpenJFX. <https://openjfx.io/javadoc/21/javafx.graphics/javafx/animation/PauseTransition.html> (acessado em 2026-10-31)
 5. Platform (JavaFX 21 API). OpenJFX. <https://openjfx.io/javadoc/21/javafx.graphics/javafx/application/Platform.html> (acessado em 2026-10-31)
 6. dependency:copy-dependencies. Apache Maven Dependency Plugin. <https://maven.apache.org/plugins/maven-dependency-plugin/copy-dependencies-mojo.html> (acessado em 2026-10-31)
-7. javafx-21.0.13.pom (OS profiles and `javafx.platform` classifiers). Maven Central. <https://repo.maven.apache.org/maven2/org/openjfx/javafx/21.0.13/javafx-21.0.13.pom> (acessado em 2026-10-31)
+7. javafx-21.0.13.1.pom (OS profiles and `javafx.platform` classifiers). Maven Central. <https://repo.maven.apache.org/maven2/org/openjfx/javafx/21.0.13.1/javafx-21.0.13.1.pom> (acessado em 2026-12-07)
 8. Release Notes for JavaFX 21. OpenJDK (openjdk/jfx). <https://github.com/openjdk/jfx/blob/jfx21/doc-files/release-notes-21.md> (acessado em 2026-10-31)
-9. JavaFX (downloads and release table). Gluon. <https://gluonhq.com/products/javafx/> (acessado em 2026-10-31)
+9. JavaFX (downloads and release table). Gluon. <https://gluonhq.com/products/javafx/> (acessado em 2026-12-07)
 10. Java Client Roadmap Update (May 2020). Oracle. <https://www.oracle.com/technetwork/java/javase/javaclientroadmapupdatev2020may-6548840.pdf> (acessado em 2026-10-31)
 11. Release Notes for JavaFX 24. OpenJDK (openjdk/jfx). <https://github.com/openjdk/jfx/blob/jfx24/doc-files/release-notes-24.md> (acessado em 2026-10-31)
 12. Release Notes for JavaFX 23. OpenJDK (openjdk/jfx). <https://github.com/openjdk/jfx/blob/jfx23/doc-files/release-notes-23.md> (acessado em 2026-10-31)

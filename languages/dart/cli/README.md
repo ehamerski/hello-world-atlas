@@ -55,8 +55,8 @@ The Dart SDK (dart.dev) is the official distribution from Google. It includes th
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-06) | Dart SDK 3.13.7, Homebrew `dart-sdk` |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew `dart-sdk` provides arm64 builds |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | APT repository from Google |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `winget install --id Google.DartSDK` |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | Dart is installed from the APT repository from Google. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. Add Google's repository [7], then run `sudo apt-get install dart` [3]. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no Dart SDK and stopped. Install it with `winget install --id Google.DartSDK`, the command on the Dart page [3], then run `./run.sh` in Git Bash or WSL. |
 
 **Google's signing key is checked by fingerprint, not by digest.** On Linux,
 `install.sh` saves the key for Google's APT repository to

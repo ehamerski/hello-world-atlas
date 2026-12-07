@@ -34,6 +34,7 @@ const shown = DEFAULTS.filter(Boolean).map((id) => byId.get(id)!);
 ---
 
 <StarlightPage frontmatter={{ title: ui['compare.title'], description: ui['compare.description'] }} lang={translated ? tag : 'en'}>
+  <div class="page-wide" hidden></div>
   {!translated && <FallbackContentNotice />}
   <p>{ui['compare.intro']}</p>
   <noscript><p>{ui['compare.noScript']}</p></noscript>

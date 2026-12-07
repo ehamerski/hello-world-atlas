@@ -1,0 +1,17 @@
+source: languages/dart/meta.yml
+source_sha: 5e186d374e3d50ee00232fed73ed991d935ebfe7
+year_note: "versão preliminar apresentada em 2011-10-10; Dart 1.0 lançado em 2013-11-14"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "abre uma janela que mostra `Hello, World!`"
+  - folder: "web"
+    run: "http://localhost:8080/"
+  - folder: "mobile-flutter"
+    run: "imprime `Hello, World!` no emulador Android"
+humor:
+  line: "O Dart foi criado para substituir o JavaScript, mas o JavaScript preferiu substituir a si mesmo. O Dart encontrou um lar melhor no Flutter."
+  dictionary:
+    - term: "Dart"
+      definition: "uma linguagem que nasceu para consertar a web, cresceu para criar apps e da qual ninguém mais lembra por que começou."

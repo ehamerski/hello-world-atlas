@@ -1,5 +1,5 @@
 source: languages/cpp/meta.yml
-source_sha: 6bdde4adae6f64f0fee286defaaafd4a0c971b89
+source_sha: 2473867271528bc3a71b66cfa82ffd3e3627cc37
 year_note: "trabalho iniciado em 1979 como \"C with Classes\"; nome C++ em 1983; primeira versão comercial (Cfront) em outubro de 1985; padrão ISO em 1998"
 categories:
   - folder: "cli"

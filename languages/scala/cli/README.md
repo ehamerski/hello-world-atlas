@@ -86,8 +86,8 @@ See the comparison of languages in [docs/comparisons.md](../../../docs/compariso
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | Scala 3.10.1, Eclipse Temurin 21.0.8; `install.sh`, `build.sh`, `run.sh`, and `run.sh --verify` run from a clean shell |
 | macOS Apple Silicon | ⚠️ not verified | `scala-env.sh` lists the `aarch64-apple-darwin` archive and its digest from the release page [5]; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `scala-env.sh` lists the Linux archives and their digests [5]; `install.sh` shows `sudo apt-get install -y openjdk-21-jdk` and asks first; not run |
-| Windows (Git Bash / WSL) | ⚠️ not verified | the release has a Windows archive, and the Scala documentation offers an installer for Windows [4]; not run |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `scala-env.sh` lists the Linux archives and their digests [5]; `install.sh` shows `sudo apt-get install -y openjdk-21-jdk` and asks first. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` lists Scala archives only for macOS and Linux and stops on Windows. The release has a Windows archive, and the Scala documentation offers an installer for Windows [4]. Run `./run.sh` in Git Bash or WSL after the install. |
 
 ## Expected output
 Run `./run.sh` after `./build.sh`. The program prints one line and exits with

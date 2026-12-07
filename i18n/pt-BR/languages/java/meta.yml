@@ -1,5 +1,5 @@
 source: languages/java/meta.yml
-source_sha: 4cd5ee146a723ecc0f59d9c13711fbf684f1b89a
+source_sha: f4156aa49654d2d132bc56172cf49f4f28a97bbd
 year_note: "o Green Project começou na Sun em 1991 (a linguagem se chamava Oak); anunciada em 1995-05-23; Java 1.0 lançada em 1996-01-23"
 categories:
   - folder: "cli"

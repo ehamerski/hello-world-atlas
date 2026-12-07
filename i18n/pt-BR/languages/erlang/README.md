@@ -1,6 +1,6 @@
 ---
 source: languages/erlang/README.md
-source_sha: e4483f5258480a7200b48794255aa1f01758f68a
+source_sha: 9407a7aca54cdbc715de4c9e095abe645b61f256
 ---
 # Erlang
 
@@ -213,6 +213,66 @@ O que permanece igual: as três rodam na BEAM, e as três usam apenas o que o
 Erlang/OTP inclui. A versão desktop acrescenta um laço de mensagens, e a
 versão web acrescenta um callback que um servidor chama.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos sobre o Erlang vêm da Erlang System Documentation
+(os cabeçalhos dizem "OTP 29.1.3"), cujo Reference Manual descreve "the language
+itself, not the implementation of it" [13], e da história da linguagem escrita
+por Joe Armstrong [33]. A página do FAQ [32] não tem data e é marcada a cada vez
+que é usada. A [página de comparação](../../docs/expressiveness.md) coloca esta
+linguagem ao lado das outras.
+
+**Bom para:** sistemas concorrentes distribuídos, confiáveis e de tempo real brando, e sistemas de telecomunicações. O FAQ (sem data) diz: "Distributed, reliable, soft real-time concurrent systems." e "Erlang is used in several large telecommunication systems from Ericsson." [32] Guia: [Engenharia de software, do simples ao complexo](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Sistemas e embarcados](../../docs/which-language.md#systems-and-embedded).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | "The initial development of Erlang took place in 1986 at the Ericsson Computer Science Laboratory (the Lab)." [33] Projetistas originais: veja História [2]. Ano de lançamento: não declarado como um único ano; "In December, Open Source Erlang was released." [33] Versão atual: "The latest version of Erlang/OTP is 29.1.3." [31] Licença: "Since OTP 18.0, Erlang/OTP is released under Apache License 2.0." [30] Padrão: nenhum declarado; "The language constructs are described in text and with examples rather than formally specified." [13] |
+| 2 | Nível de abstração | "Erlang is a general-purpose programming language and runtime environment. Erlang has built-in support for concurrency, distribution and fault tolerance." [32] "Erlang uses single assignment, that is, a variable can only be bound once." [15] Trabalho sobre coleções inteiras: compreensões de lista [25]. As páginas lidas não dizem se a linguagem separa expressões de instruções, e não declaram leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "Concurrency and message passing are a fundamental to the language." [32] "The Erlang runtime environment (a virtual machine, much like the Java virtual machine) means that code compiled on one architecture runs anywhere." [32] "Erlang has its own shell where you can write and evaluate bits of Erlang code directly" [29]. "Erlang is a dynamically typed language." [20] As especificações de tipos são opcionais e são lidas por ferramentas como o Dialyzer [20]. As páginas lidas não usam as palavras "strongly typed" e não declaram inferência. |
+| 5 | Onde é usada e por quê | "Erlang is used in several large telecommunication systems from Ericsson." [32] Veja também Importância antes e agora. |
+| 7 | Ecossistema | "Hex.pm is a package manager for the Erlang ecosystem where you can discover or upload new Erlang/Elixir packages." e "Rebar3 is a build tool in Erlang, which provides deterministic builds, conflict resolution, packages and more." [35] Governança: "Main developer and maintainer is the Erlang/OTP unit at Ericsson." [30] |
+| 8 | Valor didático | Nossa leitura: a linguagem não tem tipos definidos pelo usuário próprios: "Erlang has no user-defined types, only composite types (data structures) made of Erlang terms." [14] |
+| 9 | Hello World | implementações [cli](cli/), [desktop](desktop/) e [web](web/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E2 Extensão | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E3 Modelagem de domínio | "Record expressions are translated to tuple expressions during compilation." [18] |
+| E4 Ocultação de informação | A unidade é o módulo: "-export(Functions). - Exported functions. Specifies which of the functions, defined within the module, are visible from outside the module." [17] "Types declared as opaque represent sets of terms whose structure is not supposed to be visible from outside of their defining module." [20] Nossa leitura: a expressão "not supposed to be" marca uma convenção verificada por ferramentas, não uma regra imposta pelo compilador. |
+| E5 Notação | O trabalho sobre coleções inteiras usa compreensões de lista [25]; as variáveis são ligadas por casamento de padrões [16]. Operadores definidos pelo usuário: não declarado pelas fontes oficiais. |
+| E6 Concorrência | "Threads of execution in Erlang share no data, that is why they are called processes" [23]. "Sends the value of Expr2 as a message to the process specified by Expr1." [15] O estado nomeado é assunto de biblioteca: tabelas ETS [28]; na própria linguagem uma variável só pode ser ligada uma vez [15]. |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário em tipos do usuário: não declarado pelas fontes oficiais. Genéricos: sim no nível da especificação, "the following specification defines the type of a polymorphic identity function" [20]. Tipos de valor: não declarado pelas fontes oficiais. |
+| E7b Crescimento: regras de significado | Um pré-processador com macros: "A macro is defined as follows:" `-define(Const, Replacement).` e "Macros are expanded during compilation." [19] É substituição de texto, não macros sobre árvores de sintaxe. Nenhum outro mecanismo é declarado nas páginas lidas. |
+| E8 Preço e válvulas de escape | Válvulas de escape: funções implementadas nativamente, "A NIF library contains native implementation of some functions of an Erlang module." [26], com o aviso "A native function that crashes will crash the whole VM." [26]; e ports, "They provide a byte-oriented interface to an external program." [27] Desempenho (FAQ, sem data): "The most common class of 'less suitable' problems is characterised by performance being a prime requirement and constant-factors having a large effect on performance." [32] |
+
+**Escala de evidência:** as células de texto de referência vêm da Erlang System
+Documentation (OTP 29.1.3), do artigo de história [33] e do FAQ sem data [32],
+lidos em 2026-11-30. Onze das 25 células de conceito são "não declarado pelas
+fontes oficiais".
+
+**Percepções**
+
+1. "Erlang uses single assignment, that is, a variable can only be bound
+   once." [15] "Threads of execution in Erlang share no data, that is why
+   they are called processes" [23]. Nossa leitura: sem atribuição a nomes
+   compartilhados, a corrida de dados usual com variáveis compartilhadas não
+   tem lugar na própria linguagem; o estado vive em processos e tabelas [28].
+2. "Note that Erlang has no user-defined types, only composite types (data
+   structures) made of Erlang terms." [14] Nossa leitura: a abstração é feita
+   por convenção e verificação por ferramentas.
+3. "A native function that crashes will crash the whole VM." [26] Nossa
+   leitura: a VM que isola um processo de outro [21] perde esse isolamento
+   dentro do código nativo.
+
+**Use quando / evite quando:** use para "Distributed, reliable, soft
+real-time concurrent systems." [32] Evite, nas palavras do projeto, onde o problema tem "performance being a
+prime requirement and constant-factors having a large effect on performance.
+Typical examples are image processing, signal processing, sorting large
+volumes of data and low-level protocol termination." [32] O FAQ cita outro
+limite: "a wide interface to existing C code." [32]
+
 ## Fontes
 1. Erlang/OTP home page. Ericsson AB, erlang.org. <https://www.erlang.org/> (acessado em 2026-11-04)
 2. A History of Erlang. Joe Armstrong, HOPL III, ACM SIGPLAN, 2007 (DOI 10.1145/1238844.1238850). Author's copy. <https://lfe.io/papers/%5B2007%5D%20Armstrong%20-%20HOPL%20III%20A%20History%20of%20Erlang.pdf> (acessado em 2026-11-04)
@@ -226,3 +286,26 @@ versão web acrescenta um callback que um servidor chama.
 10. escript. Erlang/OTP documentation, erts. Ericsson AB, erlang.org. <https://www.erlang.org/doc/apps/erts/escript_cmd.html> (acessado em 2026-11-04)
 11. wx (chapter). Erlang/OTP documentation. Ericsson AB, erlang.org. <https://www.erlang.org/doc/apps/wx/chapter.html> (acessado em 2026-11-04)
 12. httpd. Erlang/OTP documentation, inets. Ericsson AB, erlang.org. <https://www.erlang.org/doc/apps/inets/httpd.html> (acessado em 2026-11-04)
+13. Erlang Reference Manual: Introduction. Ericsson AB. <https://www.erlang.org/doc/system/reference_manual.html> (acessado em 2026-11-30)
+14. Erlang Reference Manual: Data Types. Ericsson AB. <https://www.erlang.org/doc/system/data_types.html> (acessado em 2026-11-30)
+15. Erlang Reference Manual: Expressions. Ericsson AB. <https://www.erlang.org/doc/system/expressions.html> (acessado em 2026-11-30)
+16. Erlang Reference Manual: Pattern Matching. Ericsson AB. <https://www.erlang.org/doc/system/patterns.html> (acessado em 2026-11-30)
+17. Erlang Reference Manual: Modules. Ericsson AB. <https://www.erlang.org/doc/system/modules.html> (acessado em 2026-11-30)
+18. Erlang Reference Manual: Records. Ericsson AB. <https://www.erlang.org/doc/system/ref_man_records.html> (acessado em 2026-11-30)
+19. Erlang Reference Manual: Preprocessor. Ericsson AB. <https://www.erlang.org/doc/system/macros.html> (acessado em 2026-11-30)
+20. Erlang Reference Manual: Types and Function Specifications. Ericsson AB. <https://www.erlang.org/doc/system/typespec.html> (acessado em 2026-11-30)
+21. Erlang Reference Manual: Errors and Error Handling. Ericsson AB. <https://www.erlang.org/doc/system/errors.html> (acessado em 2026-11-30)
+22. Erlang Reference Manual: Processes. Ericsson AB. <https://www.erlang.org/doc/system/ref_man_processes.html> (acessado em 2026-11-30)
+23. Erlang Getting Started: Concurrent Programming. Ericsson AB. <https://www.erlang.org/doc/system/conc_prog.html> (acessado em 2026-11-30)
+24. Erlang Reference Manual: Functions. Ericsson AB. <https://www.erlang.org/doc/system/ref_man_functions.html> (acessado em 2026-11-30)
+25. Erlang Programming Examples: List Comprehensions. Ericsson AB. <https://www.erlang.org/doc/system/list_comprehensions.html> (acessado em 2026-11-30)
+26. `erl_nif` (ERTS). Ericsson AB. <https://www.erlang.org/doc/apps/erts/erl_nif.html> (acessado em 2026-11-30)
+27. Ports and Port Drivers. Ericsson AB. <https://www.erlang.org/doc/system/ports.html> (acessado em 2026-11-30)
+28. ets (STDLIB). Ericsson AB. <https://www.erlang.org/doc/apps/stdlib/ets.html> (acessado em 2026-11-30)
+29. Erlang Getting Started: Sequential Programming. Ericsson AB. <https://www.erlang.org/doc/system/seq_prog.html> (acessado em 2026-11-30)
+30. About - Erlang/OTP. Ericsson AB. <https://www.erlang.org/about> (acessado em 2026-11-30)
+31. Downloads - Erlang/OTP. Ericsson AB. <https://www.erlang.org/downloads> (acessado em 2026-11-30)
+32. Erlang FAQ: What is Erlang (undated page). Ericsson AB. <https://www.erlang.org/faq/introduction> (acessado em 2026-11-30)
+33. A History of Erlang. Joe Armstrong, HOPL III, 2007. Author's copy. <https://lfe.io/papers/%5B2007%5D%20Armstrong%20-%20HOPL%20III%20A%20History%20of%20Erlang.pdf> (acessado em 2026-11-30)
+34. Erlang/OTP license file. erlang/otp. <https://raw.githubusercontent.com/erlang/otp/master/LICENSE.txt> (acessado em 2026-11-30)
+35. Community - Erlang/OTP. Ericsson AB. <https://www.erlang.org/community> (acessado em 2026-11-30)

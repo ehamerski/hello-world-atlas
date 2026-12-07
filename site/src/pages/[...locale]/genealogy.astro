@@ -79,6 +79,7 @@ const urlOf = (slug: string | null) => (slug && bySlug.get(slug)?.url) || null;
 
 <StarlightPage frontmatter={{ title: ui['genealogy.title'], description: ui['genealogy.description'] }}
   headings={[{ depth: 2, slug: 'influences', text: ui['genealogy.tableHeading'] }]} lang={translated ? tag : 'en'}>
+  <div class="page-wide" hidden></div>
   {!translated && <FallbackContentNotice />}
   <p>{ui['genealogy.intro']}</p>
 
@@ -101,8 +102,8 @@ const urlOf = (slug: string | null) => (slug && bySlug.get(slug)?.url) || null;
           </g>
         ))}
         {edges.map((e) => <path class="edge" d={path(e)} marker-end="url(#arrow)"><title>{e.label}</title></path>)}
-        {[...nodes.values()].map((n) => (
-          <a href={n.url}>
+        {[...nodes.entries()].map(([slug, n]) => (
+          <a href={n.url} id={`genealogy-${slug}`}>
             <title>{`${n.name} (${n.year})`}</title>
             <rect class="node" x={n.x - n.w / 2} y={n.y} width={n.w} height={NODE_H} rx="4" />
             <text class="node-label" x={n.x} y={n.y + 15} text-anchor="middle">{n.name}</text>
@@ -114,23 +115,23 @@ const urlOf = (slug: string | null) => (slug && bySlug.get(slug)?.url) || null;
 
   <h2 id="influences">{ui['genealogy.tableHeading']}</h2>
   <div class="table-scroll not-content">
-    <table class="data-table">
+    <table class="data-table stack-table" role="table">
       <caption class="academic-caption">{ui['caption.table']} 1. {ui['genealogy.tableHeading']}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{ui['genealogy.to']}</th>
-          <th scope="col">{ui['genealogy.from']}</th>
-          <th scope="col">{ui['genealogy.quote']}</th>
-          <th scope="col">{ui['genealogy.source']}</th>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">{ui['genealogy.to']}</th>
+          <th scope="col" role="columnheader">{ui['genealogy.from']}</th>
+          <th scope="col" role="columnheader">{ui['genealogy.quote']}</th>
+          <th scope="col" role="columnheader">{ui['genealogy.source']}</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {rows.map(({ lang, i }) => (
-          <tr>
-            <th scope="row"><a href={lang.url}>{lang.name}</a></th>
-            <td>{urlOf(i.slug) ? <a href={urlOf(i.slug)}>{i.language}</a> : <>{i.language} <small>({ui['genealogy.outside']})</small></>}</td>
-            <td><q>{i.quote}</q></td>
-            <td><a href={i.url}>{i.title}</a></td>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href={lang.url}>{lang.name}</a></th>
+            <td role="cell" data-label={ui['genealogy.from']}>{urlOf(i.slug) ? <a href={urlOf(i.slug)}>{i.language}</a> : <>{i.language} <small>({ui['genealogy.outside']})</small></>}</td>
+            <td role="cell" data-label={ui['genealogy.quote']}><q>{i.quote}</q></td>
+            <td role="cell" data-label={ui['genealogy.source']}><a href={i.url}>{i.title}</a></td>
           </tr>
         ))}
       </tbody>
@@ -138,3 +139,5 @@ const urlOf = (slug: string | null) => (slug && bySlug.get(slug)?.url) || null;
   </div>
   {none.length > 0 && <p>{ui['genealogy.none']} {none.map((l, n) => <>{n > 0 && ', '}<a href={l.url}>{l.name}</a></>)}.</p>}
 </StarlightPage>
+
+

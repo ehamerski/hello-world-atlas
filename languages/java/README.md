@@ -133,7 +133,66 @@ All four categories are implemented for Java, plus a second desktop
 version with Swing. For this reason the page has no "why no <category>"
 section.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Java facts come from the Java Language Specification
+[25], the Java SE API documentation [26], the OpenJDK enhancement proposals
+[27] [28], the OpenJDK pages [29] [30] and Oracle's Java pages [24] [31]. The
+online documents are for Java SE 27. The [comparison page](../../docs/expressiveness.md) puts this
+language next to the others.
+
+**Good for:** services and applications. Oracle's Java page says Java provides "the reliable platform upon which many services and applications are built." [31] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex), [Web back end](../../docs/which-language.md#web-back-end).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Started at Sun by Patrick Naughton, Mike Sheridan and James Gosling (see History) [2][3]. "Java is a programming language and computing platform first released by Sun Microsystems in 1995." [31] Current version: "Java SE 27 Released September 2026 as JSR 402" [24]. License: OpenJDK's JDK binaries are "GPL-licensed" [29]. Standard: a Language Specification for each Java SE release [24]. |
+| 2 | Level of abstraction | In the specification's words: "The Java programming language is a relatively high-level language, in that details of the machine representation are not available through the language." [25] Variables are storage: "A variable is a storage location" [25]. Statements and expressions are separate: "Certain kinds of expressions may be used as statements by following them with semicolons." [25] Whole-collection work is in the library: streams and `Arrays` [26]. The specification states no algebraic laws. |
+| 3 | Paradigms, execution, typing | The Java language is "a general-purpose, concurrent, class-based, object-oriented language" [25]. Normally compiled to bytecode and run by a virtual machine, with "optional machine code generation and dynamic optimization" [25]. "The Java programming language is a statically typed language" and "also a strongly typed language" [25]; run-time checks such as checked casts and exceptions also exist, so checking is both (our reading). Inference is local: `var` for local variables and target typing for lambdas [25]. |
+| 5 | Where it is used and why | Oracle's page says Java powers "a large share of today's digital world" [31]. That is the vendor's statement, not a survey. See also Importance then and now. |
+| 7 | Ecosystem | The sources read name no package manager. The base library is "the foundational APIs of the Java SE Platform" [26]. Governance: the OpenJDK Community works on implementations "as defined by the Java Community Process" [30]. |
+| 8 | Teaching value | Not stated by official sources in the pages read. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/), [desktop-swing](desktop-swing/), [web](web/) and [web-react](web-react/) implementations (see Implementations).  |
+
+| Question | Answer |
+|---|---|
+| E1 Locality |  Sealed types "restrict which other classes or interfaces may extend or implement them" [27]. |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Not stated by official sources in the pages read. |
+| E4 Information hiding | Units are the class, the package and the module [25]. "If a package is not exported by a module, then only code inside the module may access its classes and interfaces." [25] Visibility levels: public, protected, package access and private [25]. An interface can keep a representation out: "Interfaces have no instance variables" [25]. |
+| E5 Notation | The pages read state no user-defined operators; not stated by official sources. Arrays are objects [25] and whole-collection work is a library [26].  |
+| E6 Concurrency | Shared-memory threads, with monitors as the basic mechanism: "The most basic of these methods is synchronization, which is implemented using monitors." [25] The library has concurrent utilities and atomics [26]; virtual threads are "scheduled by the Java runtime rather than the operating system" [26]. Named state and concurrency are combined; the specification says: "When code contains a data race, counterintuitive results are often possible." [25] It names no undefined behavior in the pages read.  |
+| E7a Growing: vocabulary | User-defined operators: not stated by official sources. Generics: yes, "A class is generic if the class declaration declares one or more type variables" [25]. Value types: not stated in the specification pages read; JEP 401 proposes value objects as a preview for release 28 [28]. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated in the pages read. |
+| E8 Price and escape hatches | "The language does not include any unsafe constructs, such as array accesses without index checking" [25], and it has "automatic storage management, typically using a garbage collector" [25]. Escape hatches: native methods, "implemented in platform-dependent code, typically written in another programming language such as C" [25], and the foreign function API, "low-level access to memory and functions outside the Java runtime" [26]. |
+
+**Scale of evidence:** reference-text cells come from [24], [25], [26], [27],
+[28], [29], [30] and [31] (Java SE 27 documents, read 2026-11-30).
+
+**Insights**
+
+1. Tagged variants are built from sealed types, records and an exhaustive
+   `switch` [25] [27].  Our reading: the sealed-type rule is part of the language, since sealed types "restrict which other classes or interfaces may extend or implement them" [27].
+2. The memory model is part of the language specification: the data-race
+   definition is in the Language Specification, chapter 17 [25]. The pages
+   read promise only that "counterintuitive results are often possible"; they
+   name no undefined behavior. Our reading: the guarantees for a race are
+   weaker than for a synchronized program, not absent.
+3. User-defined value types are not in the specification pages read, and a
+   `record` is a class [26]. Our reading: a student comparing a record with a
+   C++ struct should know the record is not a by-value type in Java SE 27;
+   JEP 401 proposes value objects, "immutable and lack object identity", as a
+   preview for release 28 [28].
+
+**Use it when / avoid it when:** use it when you want a general-purpose
+language that many people can learn: "It is designed to be simple enough that
+many programmers can achieve fluency in the language." [25] Avoid it for
+research-style experiments: "It is intended to be a production language, not
+a research language" [25]. The project states no non-goal of its own; the
+second part is the closest sourced limit.
+
 ## Sources
+
 1. The Java Language Specification, Java SE 21 Edition, Chapter 1. Introduction. Oracle. <https://docs.oracle.com/javase/specs/jls/se21/html/jls-1.html> (accessed 2026-10-31)
 2. Java Technology: The Early Years. Jon Byous, Sun Microsystems, 1998 (Internet Archive copy). <https://web.archive.org/web/20051230031802/http://java.sun.com/features/1998/05/birthday.html> (accessed 2026-10-31)
 3. James Gosling. Computer History Museum. <https://computerhistory.org/profile/james-gosling/> (accessed 2026-10-31)
@@ -157,3 +216,11 @@ section.
 21. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (accessed 2026-10-31)
 22. Eclipse Temurin. Eclipse Adoptium. <https://adoptium.net/temurin/> (accessed 2026-10-31)
 23. Java Software. Oracle. <https://www.oracle.com/java/> (accessed 2026-10-31)
+24. Java SE Specifications. Oracle. <https://docs.oracle.com/javase/specs/> (accessed 2026-11-30)
+25. The Java Language Specification, Java SE 27 Edition. Oracle. <https://docs.oracle.com/javase/specs/jls/se27/html/> (accessed 2026-11-30)
+26. Java SE 27 and JDK 27 API documentation. Oracle. <https://docs.oracle.com/en/java/javase/27/docs/api/java.base/> (accessed 2026-11-30)
+27. JEP 409: Sealed Classes. OpenJDK. <https://openjdk.org/jeps/409> (accessed 2026-11-30)
+28. JEP 401: Value Objects (Preview). OpenJDK. <https://openjdk.org/jeps/401> (accessed 2026-11-30)
+29. OpenJDK (home page). OpenJDK. <https://openjdk.org/> (accessed 2026-11-30)
+30. OpenJDK Bylaws. OpenJDK. <https://openjdk.org/bylaws> (accessed 2026-11-30)
+31. What is Java and why do I need it?. Oracle (java.com). <https://www.java.com/en/download/help/whatis_java.html> (accessed 2026-11-30)

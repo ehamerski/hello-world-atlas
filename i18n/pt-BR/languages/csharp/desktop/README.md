@@ -1,6 +1,6 @@
 ---
 source: languages/csharp/desktop/README.md
-source_sha: cecebf8bd5ac7f6e46d49c4eec8e7a9ecd5c9367
+source_sha: 44123dc9caee735767b99ae1fcecac77e6e58077
 ---
 # C# · desktop: Hello, World!
 
@@ -27,7 +27,7 @@ macOS e no Linux [1]; assim, o mesmo código compila nos três.
 | Ferramenta | Versão usada (macOS Intel) | Por que é necessária |
 |---|---|---|
 | .NET SDK 10 | 10.0.404 (runtime 10.0.15), em `~/.dotnet` | o compilador C#, o MSBuild, o runtime do .NET e o `dotnet restore` para os pacotes |
-| Avalonia | 12.1.6 (`Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`) | o toolkit de UI; baixado pelo `install.sh` do nuget.org |
+| Avalonia | 12.2.1 (`Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`) | o toolkit de UI; baixado pelo `install.sh` do nuget.org |
 | Acesso à internet | apenas na primeira vez | o `dotnet restore` baixa 25 pacotes (cerca de 295 MB de arquivos `.nupkg` na máquina de desenvolvimento) para `~/.nuget/packages` |
 
 ## Início rápido
@@ -94,7 +94,7 @@ desktop/
 ## Passo a passo
 Abra [`Program.cs`](Program.cs) e [`hello-desktop.csproj`](hello-desktop.csproj).
 
-1. **`<PackageReference Include="Avalonia" Version="12.1.6" />`** no arquivo
+1. **`<PackageReference Include="Avalonia" Version="12.2.1" />`** no arquivo
    de projeto lista um pacote NuGet com uma versão exata, do mesmo modo que
    uma `<dependency>` no `pom.xml` do Maven. `Avalonia.Desktop` acrescenta os
    back-ends desktop, e `Avalonia.Themes.Fluent` acrescenta a aparência dos
@@ -136,8 +136,8 @@ Abra [`Program.cs`](Program.cs) e [`hello-desktop.csproj`](hello-desktop.csproj)
   mobile, and web apps with shared XAML and C#" (tradução livre: "Criar
   aplicações desktop, móveis e web multiplataforma com XAML e C#
   compartilhados"), e é "MIT licensed" (tradução livre: "licenciado sob a
-  MIT") [1]. A versão estável mais recente no NuGet em 2026-11-19 era a
-  12.1.6 [10]. Este repositório usa o Avalonia porque os toolkits da própria
+  MIT") [1]. A versão estável mais recente no NuGet em 2026-12-07 era a
+  12.2.1, atualizada em 2026-12-01 [10]. Este repositório usa o Avalonia porque os toolkits da própria
   Microsoft não cobrem as três plataformas desktop: o WPF e o Windows Forms
   são exclusivos do Windows [2][3], e o MAUI não tem destino Linux [4].
 - **Somente código, sem XAML.** O XAML é a forma habitual de escrever UIs do
@@ -147,7 +147,7 @@ Abra [`Program.cs`](Program.cs) e [`hello-desktop.csproj`](hello-desktop.csproj)
 ## Notas por plataforma
 | Plataforma | Situação | Observações |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-11-20) | .NET SDK 10.0.404, Avalonia 12.1.6. A janela segue a aparência do sistema: "By default, Avalonia inherits the theme variant set by the system-wide user preference" [11] (tradução livre: "Por padrão, o Avalonia herda a variante de tema definida pela preferência do usuário em todo o sistema"); por isso, ela é escura na máquina de desenvolvimento. |
+| macOS Intel | ✅ verificado (2026-12-07) | .NET SDK 10.0.404, Avalonia 12.2.1. A janela segue a aparência do sistema: "By default, Avalonia inherits the theme variant set by the system-wide user preference" [11] (tradução livre: "Por padrão, o Avalonia herda a variante de tema definida pela preferência do usuário em todo o sistema"); por isso, ela é escura na máquina de desenvolvimento. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. As bibliotecas nativas em `runtimes/osx/native` são binários universais (`file` informa `x86_64` e `arm64`). |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` executa o `dotnet-install.sh` da Microsoft (canal 10.0) em `~/.dotnet` quando nenhum SDK do .NET 10 é encontrado [2]. Em seguida, executa `dotnet restore`. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` não instala o SDK: se nenhum SDK do .NET 10 é encontrado, ele imprime `winget install --id Microsoft.DotNet.SDK.10 -e` e para. Em seguida, executa `dotnet restore`. |
@@ -177,7 +177,7 @@ que captura apenas esta janela.)
 7. Avalonia.Templates: templates/csharp/app (the `avalonia.app` template files). AvaloniaUI, GitHub. <https://github.com/AvaloniaUI/Avalonia.Templates/tree/main/templates/csharp/app> (acessado em 2026-11-01)
 8. Code-only UI. Avalonia Docs. <https://docs.avaloniaui.net/docs/fundamentals/coded-ui> (acessado em 2026-11-01)
 9. Application lifetimes. Avalonia Docs. <https://docs.avaloniaui.net/docs/concepts/application-lifetimes> (acessado em 2026-11-01)
-10. Avalonia 12.1.6. NuGet Gallery. <https://www.nuget.org/packages/Avalonia> (acessado em 2026-11-19)
+10. Avalonia 12.2.1. NuGet Gallery. <https://www.nuget.org/packages/Avalonia> (acessado em 2026-12-07)
 11. Theme variants. Avalonia Docs. <https://docs.avaloniaui.net/docs/styling/theme-variants> (acessado em 2026-11-01)
 12. Create your first project. Avalonia Docs. <https://docs.avaloniaui.net/docs/get-started/create-your-first-project> (acessado em 2026-11-01)
 13. Avalonia.Templates: templates/csharp/app/Program.cs. AvaloniaUI, GitHub. <https://github.com/AvaloniaUI/Avalonia.Templates/blob/main/templates/csharp/app/Program.cs> (acessado em 2026-11-01)

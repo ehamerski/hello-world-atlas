@@ -1,0 +1,11 @@
+source: languages/racket/meta.yml
+source_sha: c86436a3ad6dc89474891bb512c1d60ae71a2ce7
+year_note: "o projeto PLT começou em 1995 como PLT Scheme; renomeado para Racket em 2010-06-07"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O Racket permite inventar uma nova linguagem de programação em uma tarde, e o primeiro programa que ela executa é, claro, Hello, World!."
+  dictionary:
+    - term: "Racket"
+      definition: "uma linguagem para criar linguagens, de modo que o seu próximo bug pode estar em uma linguagem que mais ninguém jamais usou."

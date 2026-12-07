@@ -147,11 +147,66 @@ executable that runs without Rust installed. Compare
 Rust has an implementation in each of its three categories, so this page
 has no section that explains a missing category.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Rust facts come from the Rust Reference [29], the
+standard library documentation [30] and the project home page [4]. The
+online documentation is for Rust 1.100.1. The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** command-line tools, WebAssembly, networking and embedded devices. The Rust home page lists "Command Line", "WebAssembly", "Networking" and "Embedded", and says Rust can "power performance-critical services, run on embedded devices" [4]. Guide: [Systems and embedded](../../docs/which-language.md#systems-and-embedded).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Graydon Hoare started Rust; the first stable release, 1.0, came on 2015-05-15 (see History) [5][6]. Current version: 1.100.1 [4], with "a new language release every six weeks" [29]. License: "dual-licensed: Apache License, Version 2.0, MIT license" [31]. Standard: not stated by official sources; the Reference is the primary description [29]. |
+| 2 | Level of abstraction | In the project's words: "with no runtime or garbage collector" [4]. Variables are mutable with `mut` [29]. Statements and expressions are separate: "Rust has two kinds of statement: declaration statements and expression statements." [29] Whole-collection work is through iterator methods in the standard library [30]. The Reference states no algebraic laws. |
+| 3 | Paradigms, execution, typing | The project states no paradigm list. Compiled with `rustc` [29]. The home page says the type system and ownership model "guarantee memory-safety and thread-safety" and eliminate bugs "at compile-time" [4]. The Reference does not use the word "strong". Closure parameter types "will be inferred from context" [29]. |
+| 5 | Where it is used and why | "Hundreds of companies around the world are using Rust in production today for fast, low-resource, cross-platform solutions." [4] See also Importance then and now. |
+| 7 | Ecosystem | "Cargo is the Rust package manager." [32] The standard library is "the foundation of portable Rust software" [30]. Governance is by teams [33]. |
+| 8 | Teaching value | A student sees the escape hatch named in the source: `unsafe` [29]. |
+| 9 | Hello World | [cli](cli/), [desktop](desktop/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | The enum is a sum type [29]. |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Enums are "a nominal, heterogeneous disjoint union type" [29]. |
+| E4 Information hiding | Units are the module and the crate [29]. "By default, everything is private" [29]. Visibility levels include `pub`, `pub(crate)`, `pub(super)` and `pub(in path)` [29]. |
+| E5 Notation | Operators on user types are overloaded through traits: "Many of the following operators can also be overloaded using traits in std::ops or std::cmp." [29] No element-wise array operators are stated. |
+| E6 Concurrency | Native operating-system threads [30], channels [30], locks and atomics [30]. The Reference marks values "safe to send from one thread to another" with `Send` and "safe to share between multiple threads" with `Sync` [29]. Data races are undefined behavior; deadlocks are not considered unsafe [29]. |
+| E7a Growing: vocabulary | User-defined operators on user types: yes, through traits [29]; new operator symbols: not stated by official sources. Generics: yes [29]. Value types: yes, `Copy` types "are copied rather than moved upon assignment" [29]. |
+| E7b Growing: rules of meaning | "The functionality and syntax of Rust can be extended with custom definitions called macros." [29] Macros by example and procedural macros [29]. |
+| E8 Price and escape hatches | "The memory model of Rust is incomplete and not fully decided." [29] Escape hatches: `unsafe` ("avoiding undefined behavior is on the programmer") and foreign function declarations in `extern` blocks [29]. The Reference "does not specify what optimizations are allowed or disallowed" [29]. |
+
+**Scale of evidence:** reference-text cells come from [29], [30] and [4]
+(Rust 1.100.1 documentation).
+
+**Insights**
+
+1. The pages read describe no implementation inheritance, and the
+   Reference restricts subtyping: "Subtyping is restricted to two cases:
+   variance with respect to lifetimes and between types with higher ranked
+   lifetimes." [29] Reuse across types goes through traits and generics.
+2. The `unsafe` escape hatch is part of the same language and is marked in
+   the source: "unsafe only means that avoiding undefined behavior is on the
+   programmer" [29].
+
+**Use it when / avoid it when:** use it when you want the compiler to check
+memory and thread safety: "Rust's rich type system and ownership model
+guarantee memory-safety and thread-safety — enabling you to eliminate many
+classes of bugs at compile-time." [4] Avoid it when you need a fully
+specified memory model: "The memory model of Rust is incomplete and not
+fully decided." [29] The project states no other limit; the second part is
+the closest sourced limit.
+
 ## Sources
+
 1. The Rust Programming Language, ch. 18.1 "Characteristics of Object-Oriented Languages". The Rust Project. <https://doc.rust-lang.org/book/ch18-01-what-is-oo.html> (accessed 2026-10-31)
 2. The Rust Programming Language, ch. 13 "Functional Language Features: Iterators and Closures". The Rust Project. <https://doc.rust-lang.org/book/ch13-00-functional-features.html> (accessed 2026-10-31)
 3. The Rust Programming Language, ch. 18 "Object-Oriented Programming Features". The Rust Project. <https://doc.rust-lang.org/book/ch18-00-oop.html> (accessed 2026-10-31)
-4. Rust Programming Language (home page). The Rust Project. <https://www.rust-lang.org/> (accessed 2026-10-31)
+4. Rust Programming Language (home page). The Rust Project. <https://www.rust-lang.org/> (accessed 2026-10-31 and 2026-12-01)
 5. 10 Years of Stable Rust: An Infrastructure Story. Graydon Hoare, Rust Foundation, 2025-05-15. <https://rustfoundation.org/media/10-years-of-stable-rust-an-infrastructure-story/> (accessed 2026-10-31)
 6. Announcing Rust 1.0. The Rust Core Team, 2015-05-15. <https://blog.rust-lang.org/2015/05/15/Rust-1.0/> (accessed 2026-10-31)
 7. The Rust Programming Language, appendix G "How Rust is Made and Nightly Rust". The Rust Project. <https://doc.rust-lang.org/book/appendix-07-nightly-rust.html> (accessed 2026-10-31)
@@ -176,3 +231,8 @@ has no section that explains a missing category.
 26. A proactive approach to more secure code. Microsoft Security Response Center, 2019-07-16. <https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code> (accessed 2026-10-31)
 27. The Case for Memory Safe Roadmaps. CISA, NSA, FBI and international partners, December 2023. <https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps> (accessed 2026-10-31)
 28. The Rust Programming Language, ch. 4 "Understanding Ownership". The Rust Project. <https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html> (accessed 2026-10-31)
+29. The Rust Reference. The Rust Project. <https://doc.rust-lang.org/reference/> (accessed 2026-11-30)
+30. The Rust Standard Library, version 1.100.1. The Rust Project. <https://doc.rust-lang.org/std/> (accessed 2026-11-30)
+31. Licenses. The Rust Project. <https://www.rust-lang.org/policies/licenses> (accessed 2026-11-30)
+32. The Cargo Book. The Rust Project. <https://doc.rust-lang.org/cargo/> (accessed 2026-11-30)
+33. Governance. The Rust Project. <https://www.rust-lang.org/governance> (accessed 2026-11-30)

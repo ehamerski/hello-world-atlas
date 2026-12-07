@@ -1,5 +1,5 @@
 source: languages/elixir/meta.yml
-source_sha: 3e25181de6c70fc1658983470ff6e3e5ceb71728
+source_sha: 9051fcf08713bc34fb8bb60bc79634c317605390
 year_note: "commit inicial em 2011-01-09; José Valim criou o Elixir em 2012 como um projeto de pesquisa e desenvolvimento dentro da Plataformatec; versão 0.5.0, a primeira versão após a reescrita, em 2012-05-25; versão 1.0 em 2014-09-18"
 categories:
   - folder: "cli"

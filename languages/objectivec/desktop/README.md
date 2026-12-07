@@ -101,8 +101,8 @@ Source: [AppKit — developer.apple.com](https://developer.apple.com/documentati
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Clang 21.0.0, AppKit via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; AppKit is native on Apple Silicon |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep; `sudo apt install gnustep-devel` |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep; `sudo apt install gnustep-devel`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Then run `./build.sh` and `./run.sh`; see [5] for the package. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
 
 ## Expected output
 A macOS window (600×400) titled "Hello, World!" showing "Hello, World!" in
@@ -120,3 +120,5 @@ Recording permission in System Settings → Privacy & Security.)
 2. What Is Cocoa? Apple Inc. [developer.apple.com/library/archive](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaFundamentals/WhatIsCocoa/WhatIsCocoa.html) (accessed 2026-11-17)
 3. Objective-C Programming Language. Apple Inc. [developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) (accessed 2026-11-06)
 4. GNUstep — Open-source Cocoa. [GNUstep](https://www.gnustep.org/) (accessed 2026-11-06)
+5. Package `gnustep-devel` (trixie). Debian. <https://packages.debian.org/stable/gnustep-devel> (accessed 2026-11-25)
+6. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

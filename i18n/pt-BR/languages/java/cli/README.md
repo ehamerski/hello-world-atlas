@@ -1,6 +1,6 @@
 ---
 source: languages/java/cli/README.md
-source_sha: 94c282ca7abac8c200847f7f331609d993fb3ec5
+source_sha: bd0a25065470df917e8573254f28ee9206ece18a
 ---
 # Java · cli: Hello, World!
 
@@ -141,7 +141,7 @@ forma clássica.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-10-31) | Temurin 21.0.8, Maven 3.9.16. A fórmula `maven` do Homebrew depende do `openjdk` do Homebrew [7]; na máquina de verificação, seu script wrapper `mvn` usa o `JAVA_HOME` quando ele está definido e, caso contrário, esse `openjdk` (verifique com `mvn -v`). |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. O `brew install --cask temurin@21` instala o JDK arm64 [16]. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `openjdk-21-jdk` e `maven` com o apt quando faltam. Manualmente: `sudo apt-get install -y openjdk-21-jdk maven` [18]. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` coloca no PATH o JDK de `JAVA_HOME_21_X64` quando essa variável está definida. Ele não instala um JDK nem o Maven: se um dos dois não existe, imprime o comando `winget` do Temurin 21 ou os passos do zip do Maven e para. O WSL não foi verificado; ele se comporta como o Linux. |
 
 ## Saída esperada

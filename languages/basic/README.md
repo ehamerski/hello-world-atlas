@@ -130,7 +130,71 @@ on all target platforms.
   BASIC would mean writing the protocol by hand on raw sockets, which is
   no longer a simple Hello World.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". BASIC is a family of dialects. The cells name the dialect
+they come from: Dartmouth's account of the first BASIC [1], the two ECMA
+standards (ECMA-55 [3] and ECMA-116 [4], with one page of the ECMA-116 PDF
+[15]), the QB64 Phoenix Edition project that builds this folder's program
+[9] [11], and the FreeBASIC home page for one other dialect [10]. Pages read
+2026-12-04. The QB64 Phoenix Edition wiki, which holds the keyword reference,
+refused every request, so no keyword reference was read and most concept cells
+are "not stated". The sentences quoted from the ECMA-116 PDF were read from a
+scanned page image. "Not stated" means "not found in the pages read". No lab:
+answered only from official text. The
+[comparison page](../../docs/expressiveness.md) puts this language next to the
+others.
+
+**Good for:** teaching beginners to program, in the words of the Dartmouth page: "It was ideal for introducing beginners to programming" [1] Guide: [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | "At 4 a.m. on May 1, 1964, in the basement of College Hall, Professor John Kemeny and a student programmer" [1] "simultaneously typed RUN on neighboring terminals." [1] A second person is named: "Kemeny, Mathematics Professor Thomas Kurtz" [1]. The name: "At the same time, they developed a new programming language, Beginner's All-purpose Symbolic Instruction Code, or BASIC." [1] Version: BASIC has no current version; the toolchain here is QB64 Phoenix Edition, release v4.7.0-GLFW [11]. License: not stated by official sources for BASIC; the QB64 Phoenix Edition repository lists a file "COPYING.txt" [9] whose text was not read. Standards: "This Standard ECMA-55 is designed to promote the interchangeability of BASIC programs" [3] and "The syntax of programs written in ECMA BASIC." [4]; both pages show the status Withdrawn. QB64 Phoenix Edition names a product, not a standard: "retains QB4.5/QBasic compatibility" [9]. |
+| 2 | Level of abstraction | "It was ideal for introducing beginners to programming" [1] "could serve as a language for all applications" [1] The unit of work can be a whole array: "Fix whole-array assignment (=) for all array types, including nested arrays." [11] "New _ARRAYCOPY statement for copying elements between arrays." [11] Whether variables imitate storage cells, whether expressions and statements are separate, and any algebraic laws: not stated by official sources. |
+| 3 | Paradigms, execution, typing | Paradigm: not stated by official sources for QB64 Phoenix Edition; the FreeBASIC page says "FreeBASIC is a high-level programming language supporting procedural, object-orientated and meta-programming paradigms," [10]. Execution: "compiles native binaries for Windows (7 and up), Linux and macOS (Catalina and up)." [9] The compiler writes C++ source: "Add #line to generated C++ source for debugging - enables GDB/Lldb to map back to original QB64 source lines" [11], and it needs "the GNU C++ Compiler" [9]. The release page lists types: "Supports byte-aligned numeric types, fixed-length strings (STRING * n), and variable-length STRING arrays." [11] Type checking, strength and inference: not stated by official sources. |
+| 5 | Where it is used and why | "It was ideal for introducing beginners to programming" [1] "Those innovations made computing accessible to all Dartmouth students and faculty" [1] QB64 Phoenix Edition: "compiles native binaries for Windows (7 and up), Linux and macOS (Catalina and up)." [9] Adoption figures: not stated by official sources; see Market usage today above. |
+| 7 | Ecosystem | Package manager: not stated by official sources. Standard library: not stated by official sources; the keyword reference was not readable. Community: the project describes itself as an offshoot, "after four years this seems to be the only offshoot remaining under active development." [9] Governance: not stated by official sources. |
+| 8 | Teaching value | Our reading: a student sees that the standard itself defines a small subset and a larger one, and that exception handling is one of the things that separates them [15], that another dialect keeps a mode for old QuickBASIC programs [10], and that BASIC began on a time-sharing machine shared by many users [1], none of which a one-line Hello World shows. |
+| 9 | Hello World | [cli](cli/) implementation (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Not stated by official sources. |
+| E2 Extension | Not stated by official sources. |
+| E3 Domain modeling | Not stated by official sources for the type system. The release page lists the data types it supports: "Supports byte-aligned numeric types, fixed-length strings (STRING * n), and variable-length STRING arrays." [11] |
+| E4 Information hiding | Not stated by official sources. |
+| E5 Notation | "It was ideal for introducing beginners to programming" [1] In the small standard subset, keywords cannot be used as names: "all the keywords in ECMA BASIC-1 are reserved words" [15]. Whole-array arithmetic operators: not stated by official sources. |
+| E6 Concurrency | For programs: not stated by official sources. The Dartmouth page covers users sharing one machine: "built a time-sharing system to open computer access to all at Dartmouth" [1]. |
+| E7a Growing: vocabulary | User-defined operators: not stated by official sources. Generics: not stated by official sources. Value types: not stated by official sources. User words like primitives: not stated by official sources. |
+| E7b Growing: rules of meaning | No macro or syntax-extension mechanism is stated for QB64 Phoenix Edition in the pages read. FreeBASIC, a different dialect, states "It supports a C style preprocessor, capable of multiline macros, conditional compiling and file inclusion." [10] |
+| E8 Price and escape hatches | The generated C++ source can be mapped back to the BASIC source for debugging [11]. The target size can be set: "Add 32-bit cross-compilation support - use -f:TargetBits=[32|64] on the command line to change the target bitness." [11] A limit of the small standard subset: "ECMA BASIC-1 has no exception handling facilities and a reduced set of file operations." [15] Another dialect keeps a compatibility mode: "When used in its "QB" language mode, FreeBASIC provides a high level of support for programs written for QuickBASIC." [10] It also reaches C code: "FreeBASIC fully supports the use of C libraries and has partial C++ library support." [10] |
+
+**Scale of evidence:** every cell comes from the Dartmouth page, the two ECMA
+standards pages, the QB64 Phoenix Edition README and release page, one page of
+the ECMA-116 PDF and the FreeBASIC home page, read 2026-12-04. Twenty-two of
+the 25 concept cells are "not stated by official sources", because the QB64
+Phoenix Edition keyword reference was not readable. Of the three that are
+filled, one comes from the standard, not from QB64 Phoenix Edition, and two
+come from a release page, not from a reference.
+
+**Insights**
+
+1. "ECMA BASIC-1 has no exception handling facilities and a reduced set of file operations." [15]
+   Our reading: the ECMA-116 standard defines a small subset and a larger one, and exception handling is one of the differences.
+2. "retains QB4.5/QBasic compatibility" [9]
+   Our reading: the dialect this repository runs names a vendor product as its reference, while the two ECMA standards were written for interchange [3]; no page read ties QB64 Phoenix Edition to either standard.
+3. "built a time-sharing system to open computer access to all at Dartmouth" [1]
+   Our reading: BASIC began as a teaching language on a machine shared by many users, and its design aim was the beginner.
+
+**Use it when / avoid it when:** use it to introduce beginners to programming:
+"It was ideal for introducing beginners to programming" [1]. The sources state
+no non-goal; the closest limits are that both ECMA standards pages show the
+status Withdrawn [3] [4], and that the project calls itself "the only offshoot
+remaining under active development" [9].
+
 ## Sources
+
 1. BASIC Begins at Dartmouth. Dartmouth College, BASIC at 50. <https://www.dartmouth.edu/basicfifty/basic.html> (accessed 2026-11-01)
 2. May 1, 1964: First BASIC program runs. Computer History Museum, This Day in History. <https://www.computerhistory.org/tdih/may/1/> (accessed 2026-11-01)
 3. ECMA-55 Minimal BASIC, 1st edition (January 1978). Ecma International. <https://ecma-international.org/publications-and-standards/standards/ecma-55/> (accessed 2026-11-01)
@@ -145,3 +209,4 @@ on all target platforms.
 12. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-01)
 13. 2026 Stack Overflow Developer Survey: Technology, languages (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data/languages> (accessed 2026-11-01)
 14. $CONSOLE. QB64 Phoenix Edition Wiki. <https://qb64phoenix.com/qb64wiki/index.php/$CONSOLE> (accessed 2026-11-01)
+15. ECMA-116 BASIC, 1st edition (June 1986), PDF scan of the standard (only the cover and the Brief history page were read). Ecma International. <https://ecma-international.org/wp-content/uploads/ECMA-116_1st_edition_june_1986.pdf> (accessed 2026-12-04)

@@ -10,6 +10,10 @@
 #   - meta.yml changed, but the generated README tables were not rebuilt;
 #   - meta.yml changed a status, but the README implementations table
 #     still shows the old one;
+#   - the Linux row of a README says only "not run";
+#   - the Linux row of a README starts with ". Run in ...";
+#   - a README keeps an unfilled <<PLACEHOLDER>>;
+#   - a README text line directly follows a table;
 #   - another language (zig) was deleted, although languages/APPROVED.txt
 #     lists it.
 #   The unchanged copy must pass, so a failure comes from the break alone.
@@ -91,6 +95,40 @@ step "A README implementations table that differs from meta.yml fails"
 fixture
 sed 's/| ✅ |$/| ⚠️ |/' languages/python/README.md >"$TMP/repo/languages/python/README.md"
 expect_fail "stale implementations table" "cli: status '⚠️', meta.yml gives '✅'"
+
+step "A Linux row that only says 'not run' fails"
+fixture
+sed '/^| Linux/s/| [^|]* |$/| not run |/' languages/python/cli/README.md >"$TMP/repo/languages/python/cli/README.md"
+expect_fail "bare not-run row" "python/cli/README.md: Linux (Debian/Ubuntu): no install command, link or citation"
+
+step "A Linux row that starts with punctuation fails"
+fixture
+sed '/^| Linux/s/| \([^|]*\) |$/| . \1 |/' languages/python/cli/README.md >"$TMP/repo/languages/python/cli/README.md"
+expect_fail "row starting with punctuation" "python/cli/README.md: Linux (Debian/Ubuntu): note starts with punctuation or whitespace"
+
+step "An unfilled <<PLACEHOLDER>> fails"
+fixture
+printf '\nThe folder needs <<TOTAL_GB>> GB.\n' >>"$TMP/repo/languages/python/cli/README.md"
+expect_fail "unfilled placeholder" "python/cli/README.md:"
+expect_fail "unfilled placeholder (name)" "unfilled placeholder <<TOTAL_GB>>"
+
+step "A text line right after a table fails"
+fixture
+printf '\n| a | b |\n|---|---|\n| 1 | 2 |\nThis line becomes a table row.\n' >>"$TMP/repo/languages/python/cli/README.md"
+expect_fail "text after a table" "table line directly followed by text"
+
+step "A bad table in an ignored file does not fail"
+fixture
+mkdir -p "$TMP/repo/languages/python/cli/vendor"
+printf '| a | b |\n|---|---|\n| 1 | 2 |\nText after the table.\n' >"$TMP/repo/languages/python/cli/vendor/RI.md"
+(cd "$TMP/repo" && git add -A)
+if NO_COLOR=1 "$TMP/repo/scripts/check-language.sh" python >"$TMP/out" 2>&1; then
+    ok "git-ignored Markdown under the language folder is not scanned"
+else
+    cat "$TMP/out"
+    warn "an ignored vendor/ Markdown file made check-language.sh fail"
+    FAILED=$((FAILED + 1))
+fi
 
 step "A deleted language fails, even when another language is checked"
 fixture

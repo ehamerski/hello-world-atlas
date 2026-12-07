@@ -75,8 +75,8 @@ examples but not here). The output format (`: ` prefix) is the interpreter's own
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `build.sh` and `run.sh`; QCL built from the archive with Homebrew readline. The plot command is not built |
 | macOS Apple Silicon | ⚠️ not verified | `install.sh` takes the readline folder from `brew --prefix readline`; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` builds the same archive against the system readline (`libreadline-dev`, with `flex`, `bison` and a C++ compiler) and prints `apt-get` hints; not run |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and points to WSL |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` builds the same archive against the system readline (`libreadline-dev`, with `flex`, `bison` and a C++ compiler) and prints `apt-get` hints. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the check stopped because `flex` was missing, although `install.sh` lists it. Run `./build.sh` and `./run.sh` after the install. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and points to WSL. Install WSL with `wsl --install` in an administrator PowerShell [5], open the Ubuntu shell, run `sudo apt-get install build-essential flex bison libreadline-dev`, then `./install.sh`, `./build.sh` and `./run.sh` there. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:
@@ -91,3 +91,4 @@ is printed verbatim. `cli` has no screenshot: the output is the text above.
 2. Qiskit documentation (IBM) and the Qiskit repository (Apache-2.0). <https://quantum.cloud.ibm.com/docs/en/guides/tools-intro> and <https://github.com/Qiskit/qiskit> (accessed 2026-11-10)
 3. Q# overview. Microsoft Learn. <https://learn.microsoft.com/azure/quantum/qsharp-overview> (accessed 2026-11-10)
 4. GNU readline, Homebrew formula. <https://formulae.brew.sh/formula/readline> (accessed 2026-11-10)
+5. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

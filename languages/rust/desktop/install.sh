@@ -94,6 +94,8 @@ case "$TF_OS" in
         # saved to a file first (HTTPS, TLS 1.2 or newer) so you can read it
         # before it runs. It downloads rustup-init and runs it.
         rustup_script=${XDG_CACHE_HOME:-$HOME/.cache}/hello-world-rust/rustup-init.sh
+        # No digest is checked here: the installer is the vendor's own script, fetched over
+        # HTTPS and saved first, so you can read it before it runs; install_pkg asks before each step.
         install_pkg "rustup's installer script (download only)" \
             curl --proto '=https' --tlsv1.2 -fsSL --create-dirs https://sh.rustup.rs -o "$rustup_script" || exit 1
         explain "The script is saved in $rustup_script; you can read it before the next step."

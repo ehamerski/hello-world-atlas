@@ -37,7 +37,7 @@ versão em Java.
 ## Scripts explicados
 | Script | O que faz | Por que é necessário |
 |---|---|---|
-| `install.sh` | Verifica `dotnet --list-sdks` em busca de um SDK de versão 10 ou posterior. Se nenhum for encontrado, no macOS/Linux oferece o `dotnet-install.sh --channel 10.0` da Microsoft (em `~/.dotnet`, sem `sudo`) e confere o resumo SHA-256 do script antes de executá-lo; no Windows, imprime o comando `winget`. Nada é executado sem o `y` do usuário. | Um único pacote, o SDK, contém tudo de que um programa C# precisa. |
+| `install.sh` | Verifica `dotnet --list-sdks` em busca de um SDK de versão 10 ou posterior. Se nenhum for encontrado, no macOS/Linux oferece o `dotnet-install.sh --channel 10.0` da Microsoft (em `~/.dotnet`, sem `sudo`) e confere o digest SHA-256 do script antes de executá-lo; no Windows, imprime o comando `winget`. Nada é executado sem o `y` do usuário. | Um único pacote, o SDK, contém tudo de que um programa C# precisa. |
 | `build.sh` | Executa `dotnet build -c Release --disable-build-servers` e imprime o comando. | Restaura o projeto e depois compila `Program.cs` para IL em `bin/Release/net10.0/hello-cli.dll`. |
 | `run.sh` | Executa `dotnet bin/Release/net10.0/hello-cli.dll`. `--verify` faz o mesmo (um programa CLI termina sozinho). | O `.dll` contém IL; assim, o runtime do .NET precisa carregá-lo, compilá-lo para código de máquina enquanto o programa executa (compilação JIT) e executá-lo. |
 
@@ -52,7 +52,7 @@ mesma versão em 2026-11-01 [2]. Os scripts não alteram o `PATH` nem definem
 `PATH` quando o `dotnet` ainda não está nele.
 
 **Como o script é verificado.** O `install.sh` compara o `dotnet-install.sh`
-baixado com o resumo em `DOTNET_INSTALL_SHA256`: a saída de `shasum -a 256`
+baixado com o digest em `DOTNET_INSTALL_SHA256`: a saída de `shasum -a 256`
 sobre o script baixado de <https://dot.net/v1/dotnet-install.sh> em 2026-11-10
 e novamente em 2026-11-19. Se a Microsoft alterar o script, o `install.sh` para
 com uma divergência de checksum; verifique o novo script e, em seguida,

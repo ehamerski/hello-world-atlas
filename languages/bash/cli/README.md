@@ -78,8 +78,8 @@ A shell script is a text file of shell commands [1].
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-12) | Bash 5.3.20 from Homebrew; `install.sh`, `run.sh`, and `run.sh --verify` exit 0; `/bin/bash hello.sh` (3.2.57) prints the same line |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew lists a bottle there [2]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | not run there |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run there |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. Bash ships with Debian and Ubuntu, so nothing needs installing; the GNU Bash page [7] lists downloads for other systems. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed. Git Bash, which comes with Git for Windows [8], provides the Bash. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` prints one line after its step messages and exits with status 0:
@@ -98,3 +98,4 @@ Hello, World!
 5. Bash Reference Manual: 3.1.2.2 Single Quotes. GNU Project. <https://www.gnu.org/software/bash/manual/bash.html> (accessed 2026-11-12; archived copy: <https://web.archive.org/web/20261117122406/https://www.gnu.org/software/bash/manual/bash.html>, accessed 2026-11-22)
 6. echo, application usage. The Open Group Base Specifications Issue 8, IEEE Std 1003.1-2024. <https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html> (accessed 2026-11-12)
 7. Bash home page. GNU Project. <https://www.gnu.org/software/bash/> (accessed 2026-11-12; archived copy: <https://web.archive.org/web/20261104064618/http://www.gnu.org/software/bash/>, accessed 2026-11-22)
+8. Git for Windows. Git for Windows project. <https://gitforwindows.org/> (accessed 2026-11-25)

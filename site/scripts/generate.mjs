@@ -46,6 +46,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { LOCALES, ROOT_LOCALE, UI_SOURCE, format, uiStrings } from '../i18n.mjs';
+import { terminalImage } from './svg-art.mjs';
 import { GREETING, anatomy, classify, entryPoint, hasCommentSyntax, isScript, linesWith, lookup, mainFile as findMainFile } from './source-code.mjs';
 
 const SITE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -69,11 +70,24 @@ const DOC_ROUTES = {
   'docs/start-here.md': 'start-here',
   'docs/comparisons.md': 'compare',
   'docs/paradigms.md': 'paradigms',
+  'docs/expressiveness.md': 'expressiveness',
+  'docs/which-language.md': 'which-language',
   'docs/ai-new-paradigm.md': 'ai-essay',
   'docs/sources.md': 'sources',
   'docs/platform-support.md': 'platform-support',
   'docs/about.md': 'about',
   'docs/off-the-record.md': 'off-the-record',
+  'docs/agentic/method.md': 'agentic/method',
+  'docs/agentic/agents.md': 'agentic/agents',
+  'docs/agentic/skills-mcp.md': 'agentic/skills-mcp',
+  'docs/agentic/cloud.md': 'agentic/cloud',
+  'docs/agentic/frameworks.md': 'agentic/frameworks',
+  'docs/agentic/tools.md': 'agentic/tools',
+  'docs/agentic/tools/claude-code.md': 'agentic/tools/claude-code',
+  'docs/agentic/tools/github-copilot.md': 'agentic/tools/github-copilot',
+  'docs/agentic/tools/openai-codex.md': 'agentic/tools/openai-codex',
+  'docs/agentic/tools/gemini-cli.md': 'agentic/tools/gemini-cli',
+  'docs/agentic/multi-agent.md': 'agentic/multi-agent',
 };
 
 function withSlashes(p) {
@@ -98,6 +112,29 @@ const languages = files
     return meta;
   })
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+// Measured facts (site/data/facts.json), keyed "<language>/<folder>". The
+// fact card of a language page shows the numbers of its cli implementation.
+const measured = JSON.parse(read('site/data/facts.json')).impls || {};
+
+// What ./run.sh printed for every cli implementation (site/data/cli-output.json,
+// written by capture-cli-output.mjs). Each one becomes a terminal-style SVG.
+const captured = JSON.parse(read('site/data/cli-output.json')).impls || {};
+
+// Write the terminal image of "<language>/cli" to public/assets and return
+// its Markdown (the image, with alt text from ui) or '' when there is no
+// capture. The text in the image is the captured output, so it cannot
+// differ from what the program prints.
+function cliImage(slug, folder, name, ui) {
+  const out = folder === 'cli' ? captured[`${slug}/${folder}`]?.output : null;
+  if (!out) return null;
+  const alt = format(ui['cli.imageAlt'], { name });
+  const rel = `languages/${slug}/${folder}/output.svg`;
+  const dest = path.join(OUT_ASSETS, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, terminalImage({ title: `${name}: ./run.sh`, command: './run.sh', output: out, desc: alt }));
+  return { alt, src: `${BASE}assets/${rel}` };
+}
 
 // ---------------------------------------------------------- translations
 
@@ -152,9 +189,14 @@ const routes = new Map();
 // (docs/home.md), whose route is also ''.
 routes.set('README.md', '');
 routes.set('CONTRIBUTING.md', 'contributing');
-routes.set('languages/README.md', 'implementations');
+// languages/README.md holds the generated implementations table and the
+// meta.yml schema. On the site the table is the filterable matrix
+// (src/pages/[...locale]/implementations/index.astro), so this file becomes
+// the contributor reference page and its table is left out (see below).
+const FOLDER_REFERENCE = 'contributing/meta-yml';
+routes.set('languages/README.md', FOLDER_REFERENCE);
 for (const f of files) {
-  if (/^docs\/[^/]+\.md$/.test(f)) {
+  if (/^docs\/([^/]+\/|agentic\/tools\/)?[^/]+\.md$/.test(f) && !f.startsWith('docs/contributing/') && !f.startsWith('docs/templates/')) {
     if (!(f in DOC_ROUTES)) {
       throw new Error(`${f} has no route: add it to DOC_ROUTES in site/scripts/generate.mjs`);
     }
@@ -257,7 +299,9 @@ function rewriteTarget(target, from, page, loc) {
   if (doc === 'README.md' && anchor) return `${REPO_URL}/README.md${hash}`;
   if (doc) {
     const local = anchor ? localAnchor(doc, anchor, loc) : null;
-    return url(routes.get(doc), loc) + (anchor && local ? '#' + local : anchor ? '' : hash);
+    // A heading of the comparisons is on one of the split pages.
+    const route = doc === COMPARE_FILE && local ? comparePlan(loc)?.anchors.get(local) ?? routes.get(doc) : routes.get(doc);
+    return url(route, loc) + (anchor && local ? '#' + local : anchor ? '' : hash);
   }
   if (IMAGE_EXT.has(path.extname(resolved).toLowerCase()) && fileSet.has(resolved)) {
     const dest = path.join(OUT_ASSETS, resolved);
@@ -271,13 +315,39 @@ function rewriteTarget(target, from, page, loc) {
 
 // `loc` is the locale of the page the text is shown on: links to other
 // pages stay in that locale.
+// A link whose text is a file name ("CONTRIBUTING.md", "cli/README.md")
+// tells the reader where the file is in the repository, not what the link
+// leads to (WCAG 2.2, 2.4.4 Link Purpose). On the site the text becomes the
+// name of what the file is, from site-ui.yml, so it is translated with the
+// rest of the page. Unknown files keep their text.
+const FILE_NAME_TEXT = /^`?[\w./-]+\.md`?$/;
+function linkLabel(target, from, loc) {
+  if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return null;
+  const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(from), decodeURI(target.split('#')[0])));
+  const { strings: ui } = uiStrings(loc.tag);
+  const fixed = {
+    'CONTRIBUTING.md': 'linktext.contributing', 'CHANGELOG.md': 'linktext.changelog',
+    'docs/comparisons.md': 'linktext.comparisons', 'docs/paradigms.md': 'linktext.paradigms',
+    'docs/ai-new-paradigm.md': 'linktext.aiEssay', 'languages/README.md': 'linktext.folders',
+    'docs/templates/impl/README.md': 'linktext.template', 'i18n/README.md': 'linktext.i18n',
+  }[resolved];
+  if (fixed) return ui[fixed];
+  const m = resolved.match(/^languages\/([^/]+)(?:\/([^/]+))?\/README\.md$/);
+  const lang = m && languages.find((l) => l.slug === m[1]);
+  if (!lang) return null;
+  if (!m[2]) return format(ui['linktext.language'], { name: lang.name });
+  const cat = lang.categories.find((c) => c.folder === m[2]);
+  return cat ? format(ui['linktext.implementation'], { name: lang.name, label: cat.label || cat.folder }) : null;
+}
+
 function rewriteLinks(md, from, page, loc = ROOT_LOCALE) {
   return mapOutsideFences(md, (text) => text
     // [text](target) and ![alt](target), with an optional "title"
-    .replace(/(!?\[[^\]]*\]\()(<[^>]*>|[^)\s]+)((?:\s+"[^"]*")?\))/g,
-      (all, open, target, close) => {
+    .replace(/(!?\[)([^\]]*)(\]\()(<[^>]*>|[^)\s]+)((?:\s+"[^"]*")?\))/g,
+      (all, bang, label, mid, target, close) => {
         const bare = target.replace(/^<|>$/g, '');
-        return open + rewriteTarget(bare, from, page, loc) + close;
+        const named = !bang.startsWith('!') && FILE_NAME_TEXT.test(label) ? linkLabel(bare, from, loc) : null;
+        return bang + (named ?? label) + mid + rewriteTarget(bare, from, page, loc) + close;
       })
     // reference definitions: [label]: target
     .replace(/^(\s{0,3}\[[^\]]+\]:\s+)(\S+)/gm,
@@ -289,6 +359,11 @@ function rewriteLinks(md, from, page, loc = ROOT_LOCALE) {
 // breadcrumb instead (src/components/PageTitle.astro), so the quote is left
 // out: the first block quote, when nothing but blank lines comes before it.
 const dropPartOf = (md) => md.replace(/^\s*(>.*\n)+/, '');
+// The same quote opens some docs pages ("Part of Hello World in many
+// languages", a link to the repository README). It repeats the site title
+// on the site, so it goes too, but only when it links to a README: a
+// quote with its own content stays.
+const dropRepoQuote = (md) => md.replace(/^(\s*)((?:>.*\n)+)/, (all, lead, quote) => (/\]\([./]*README\.md\)/.test(quote) ? '' : all));
 
 // The opening sentence of a language page: what the page covers, the year
 // and the designers, from meta.yml (where they are cited).
@@ -302,11 +377,49 @@ function topicSentence(lang, ui) {
   return designers ? `${undated} ${format(ui['language.topicDesigners'], { designers })}` : undated;
 }
 
+// The fact card at the top of a language page: year, designers, paradigms,
+// code lines and run time of the cli implementation (site/data/facts.json),
+// the categories as badges and a link to the language's place in the
+// genealogy. A <dl> holds the name-value pairs (MDN, <dl> element). Every
+// value comes from meta.yml or facts.json, so the card cannot drift.
+// Class names are styled in src/styles/site.css.
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function factCard(lang, ui, loc) {
+  const m = measured[`${lang.slug}/cli`];
+  const item = (k, v) => `<div><dt>${esc(ui[`factcard.${k}`])}</dt><dd>${v}</dd></div>`;
+  const items = [
+    item('year', lang.year != null ? esc(lang.year) : esc(ui['factcard.noYear'])),
+    lang.designers.length ? item('designers', esc(lang.designers.join(', '))) : '',
+    item('paradigms', esc(lang.paradigms.join(', '))),
+    m && typeof m.codeLines === 'number' ? item('lines', esc(m.codeLines)) : '',
+    m && typeof m.runMs === 'number' ? item('runTime', esc(format(ui['facts.ms'], { v: m.runMs }))) : '',
+    lang.playground ? item('playground', `<a href="${esc(lang.playground.url)}" rel="noopener">${esc(lang.playground.name)}</a>`) : '',
+    item('categories', lang.categories.map((c) => `<span class="badge">${esc(c.label || c.folder)}</span>`).join(' ')),
+  ].filter(Boolean);
+  const anchor = lang.year != null ? `#genealogy-${lang.slug}` : '';
+  return `<div class="fact-card" role="group" aria-label="${esc(format(ui['factcard.label'], { name: lang.name }))}">\n<dl>\n${items.join('\n')}\n</dl>\n`
+    + `<p><a href="${url('genealogy', loc)}${anchor}">${esc(ui['factcard.genealogy'])}</a> · <a href="${url('facts', loc)}#method">${esc(ui['factcard.facts'])}</a></p>\n</div>`;
+}
+
 // Remove the first "# Title" line and return [title, rest].
 function splitTitle(md, fallback) {
   const m = md.match(/^# (.+)\n/m);
   if (!m) return [fallback, md];
   return [m[1].trim(), md.replace(m[0], '')];
+}
+
+// Remove the section that holds the generated implementations table (from
+// its heading to the next "## " heading), whatever language the heading is
+// in. The marker comment is the one scripts/gen-readme.py writes.
+function dropImplementationsTable(md) {
+  const lines = md.split('\n');
+  const mark = lines.findIndex((l) => l.includes('BEGIN GENERATED: implementations-table'));
+  if (mark < 0) return md;
+  let start = mark;
+  while (start > 0 && !/^## /.test(lines[start])) start--;
+  let end = lines.findIndex((l, i) => i > mark && /^## /.test(l));
+  if (end < 0) end = lines.length;
+  return [...lines.slice(0, start), ...lines.slice(end)].join('\n');
 }
 
 // One "## Heading" section of a README (without the heading), or null.
@@ -330,6 +443,95 @@ function localSection(file, heading, loc) {
   const local = tr ? h2(tr) : [];
   if (i >= 0 && local.length === h2(en).length) return section(tr, local[i]);
   return section(en, heading);
+}
+
+// Insert `block` after the README section in the position of the English
+// section `heading` (a translation keeps the headings of its English file in
+// the same order), or at the end when there is no such section. Lines inside
+// code fences are not headings.
+function insertAfterSection(md, enMd, heading, block) {
+  const h2Lines = (text) => {
+    let fenced = false;
+    return text.split('\n').map((l, i) => {
+      if (/^\s*(```|~~~)/.test(l)) fenced = !fenced;
+      return !fenced && /^## /.test(l) ? [i, l.slice(3).trim()] : null;
+    }).filter(Boolean);
+  };
+  const en = h2Lines(enMd).map(([, t]) => t);
+  const local = h2Lines(md);
+  const at = en.indexOf(heading);
+  if (at < 0 || local.length !== en.length) return `${md.trimEnd()}\n\n${block}`;
+  const lines = md.split('\n');
+  const cut = at + 1 < local.length ? local[at + 1][0] : lines.length;
+  return [...lines.slice(0, cut), block, '', ...lines.slice(cut)].join('\n');
+}
+
+// --------------------------------------------- comparisons, one page per kind
+
+// docs/comparisons.md is one long file on GitHub. On the site it is split by
+// its "## " sections (by position: a translation keeps the headings of its
+// English file in the same order) into an overview and one page per kind of
+// implementation. The numbers are the positions of the English sections:
+// 0 guided path, 1-3 cli, 4-5 web, 6 desktop, 7 mobile, 8 inside each language.
+const COMPARE_SECTIONS = 9;
+const COMPARE_PAGES = [
+  { route: 'compare', sections: [0, 8] },
+  { route: 'compare/cli', sections: [1, 2, 3], title: 'compare.cliTitle' },
+  { route: 'compare/web', sections: [4, 5], title: 'compare.webTitle' },
+  { route: 'compare/desktop', sections: [6], title: 'compare.desktopTitle' },
+  { route: 'compare/mobile', sections: [7], title: 'compare.mobileTitle' },
+];
+const COMPARE_FILE = 'docs/comparisons.md';
+
+// Split the text (after its "# Title" line) into the part before the first
+// "## " heading and the "## " sections, ignoring lines inside code fences.
+function splitSections(md) {
+  const chunks = [[]];
+  let fenced = false;
+  for (const l of md.split('\n')) {
+    if (/^\s*(```|~~~)/.test(l)) fenced = !fenced;
+    if (!fenced && /^## /.test(l)) chunks.push([]);
+    chunks[chunks.length - 1].push(l);
+  }
+  return chunks.map((c) => c.join('\n'));
+}
+
+// For a locale: the pages of the comparisons and which page holds each
+// heading id. null when the file is not split (a translation that no longer
+// has the English sections: scripts/check-translations.sh reports it).
+const comparePlans = new Map();
+function comparePlan(loc) {
+  if (!comparePlans.has(loc.tag)) {
+    const md = translated(loc, COMPARE_FILE);
+    const [, body] = md ? splitTitle(md, '') : ['', ''];
+    const chunks = splitSections(dropRepoQuote(body));
+    let plan = null;
+    if (md && chunks.length === COMPARE_SECTIONS + 1) {
+      const owner = (i) => COMPARE_PAGES.find((pg) => pg.sections.includes(i - 1))?.route ?? 'compare';
+      const ids = headingIds(dropRepoQuote(body));
+      const anchors = new Map();
+      let at = 0;
+      chunks.forEach((c, i) => {
+        const n = headingIds(c).length;
+        for (const id of ids.slice(at, at + n)) anchors.set(id, i === 0 ? 'compare' : owner(i));
+        at += n;
+      });
+      plan = { chunks, anchors };
+    }
+    comparePlans.set(loc.tag, plan);
+  }
+  return comparePlans.get(loc.tag);
+}
+
+// A summary of the paradigms for the top of the Paradigms page: for each
+// paradigm tag in the meta.yml files, how many languages carry it and which.
+// It is generated, so it cannot drift from meta.yml.
+function paradigmSummary(langs, ui, loc) {
+  const by = new Map();
+  for (const l of langs) for (const p of l.paradigms) by.set(p, [...(by.get(p) || []), l]);
+  const rows = [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([p, ls]) => `| ${p} | ${ls.length} | ${ls.map((l) => `[${l.name}](${url(`languages/${l.slug}`, loc)})`).join(', ')} |`);
+  return `**${ui['paradigms.summary']}**\n\n| ${ui['paradigms.col.paradigm']} | ${ui['paradigms.col.count']} | ${ui['paradigms.col.languages']} |\n|---|---|---|\n${rows.join('\n')}\n`;
 }
 
 function frontmatter(fields) {
@@ -582,11 +784,19 @@ const uiByLocale = {};
 function generateLocale(loc) {
   const { strings: ui, translated: uiTranslated } = uiStrings(loc.tag);
   const langs = localizedLanguages(loc);
-  const page = (route, fields, body) => { writePage(loc, route, fields, body); pageCount++; };
+  // Links to the "All implementations" heading of languages/README.md lead
+  // to the matrix: that heading is not on the reference page any more.
+  const tableAnchor = localAnchor('languages/README.md', 'all-implementations', loc);
+  const tableLink = `${url(FOLDER_REFERENCE, loc)}#${tableAnchor}`;
+  const page = (route, fields, body) => {
+    writePage(loc, route, fields, tableAnchor ? body.replaceAll(tableLink, url('implementations', loc)) : body);
+    pageCount++;
+  };
 
   // Home: docs/home.md on a splash page. The repository README stays the
   // front page on GitHub; links to it from other files lead here.
   const home = translated(loc, 'docs/home.md');
+  const heroImage = cliImage('python', 'cli', 'Python', ui);
   if (home) {
     const [title, body] = splitTitle(home, 'Hello World');
     page('', {
@@ -595,6 +805,9 @@ function generateLocale(loc) {
       template: 'splash',
       hero: {
         tagline: ui['home.tagline'],
+        // One generated terminal image (the Python program) fills the right
+        // half of the banner; its alt text says what it shows.
+        ...(heroImage ? { image: { html: `<img src="${heroImage.src}" alt="${heroImage.alt.replace(/"/g, '&quot;')}" width="560" />` } } : {}),
         actions: [
           { text: ui['home.startHere'], link: url('start-here', loc), icon: 'right-arrow' },
           { text: ui['home.browseLanguages'], link: url('languages', loc), variant: 'minimal' },
@@ -605,7 +818,7 @@ function generateLocale(loc) {
     // every implementation (languages/README.md); on the site it opens the
     // Languages page, with its search and filters.
     }, rewriteLinks(body, 'docs/home.md', undefined, loc)
-      .replaceAll(`](${url('implementations', loc)})`, `](${url('languages', loc)})`));
+      .replaceAll(`](${url(FOLDER_REFERENCE, loc)})`, `](${url('languages', loc)})`));
   }
 
   // Docs, CONTRIBUTING and the implementations table.
@@ -613,11 +826,35 @@ function generateLocale(loc) {
     if (route === '' || file.startsWith('languages/') && file !== 'languages/README.md') continue;
     const md = translated(loc, file);
     if (!md) continue;
-    const [title, body] = splitTitle(md, path.basename(file, '.md'));
+    const [title, rawBody] = splitTitle(md, path.basename(file, '.md'));
+    const body = dropRepoQuote(rawBody);
     let extra = '';
     if (route === 'sources') extra = '\n\n' + sourcesByLanguage(langs, ui);
-    const text = route === 'off-the-record' ? offTheRecord(body, langs, ui, loc) : body;
-    page(route, { title, description: describe(body, title) }, rewriteLinks(text, file, undefined, loc) + extra);
+    let text = route === 'off-the-record' ? offTheRecord(body, langs, ui, loc) : body;
+    // Paradigms: the summary table goes before the page's list of contents.
+    if (route === 'paradigms') text = text.replace(/^- \[/m, (m) => `${paradigmSummary(langs, ui, loc)}\n${m}`);
+    if (route === FOLDER_REFERENCE) text = dropImplementationsTable(text);
+    // The reference page needs its own title: "Languages" is the title of the
+    // Languages page, and two pages with the same H1 confuse readers.
+    const pageTitle = route === FOLDER_REFERENCE ? ui['folders.title'] : title;
+    const plan = file === COMPARE_FILE ? comparePlan(loc) : null;
+    if (plan) {
+      for (const pg of COMPARE_PAGES) {
+        const parts = pg.sections.map((i) => plan.chunks[i + 1]);
+        // Links to a heading on another of these pages need that page's address.
+        const mine = [pg.route === 'compare' ? plan.chunks[0] : '', ...parts].join('\n\n')
+          .replace(/\]\(#([^)\s]+)\)/g, (all, id) => {
+            const to = plan.anchors.get(id);
+            return !to || to === pg.route ? all : `](${url(to, loc)}#${id})`;
+          });
+        const heading = pg.title ? ui[pg.title] : pageTitle;
+        const nav = pg.route === 'compare'
+          ? `\n\n${ui['compare.pages']}\n\n` + COMPARE_PAGES.slice(1).map((c) => `- [${ui[c.title]}](${url(c.route, loc)})`).join('\n') : '';
+        page(pg.route, { title: heading, description: describe(mine, heading) }, rewriteLinks(mine, file, undefined, loc) + nav);
+      }
+      continue;
+    }
+    page(route, { title: pageTitle, description: describe(body, pageTitle) }, rewriteLinks(text, file, undefined, loc) + extra);
   }
 
   // One page per language and per implementation.
@@ -626,18 +863,20 @@ function generateLocale(loc) {
     const langMd = translated(loc, readme);
     if (langMd) {
       const [title, readmeBody] = splitTitle(langMd, lang.name);
-      const body = `${topicSentence(lang, ui)}\n\n${dropPartOf(readmeBody)}`;
+      const body = `${topicSentence(lang, ui)}\n\n${factCard(lang, ui, loc)}\n\n${dropPartOf(readmeBody)}`;
       const impls = lang.categories.map((cat) => {
         const dir = `languages/${lang.slug}/${cat.folder}`;
         const guide = url(`languages/${lang.slug}/${cat.folder}`, loc);
         // The implementation's own translation if there is one, else English.
         const quick = localSection(`${dir}/README.md`, 'Quick start', loc);
+        const shot = cliImage(lang.slug, cat.folder, lang.name, ui);
         return [
           `### ${cat.label || cat.folder}`,
           `${ui[`status.${cat.status}`] || cat.status} · ${cat.toolchain} · ${format(ui['impl.result'], { run: cat.run })}`,
           '',
           `${downloadButton(lang.slug, cat.folder, ui)} [${ui['impl.fullGuide']}](${guide})`,
           '',
+          shot ? `![${shot.alt}](${shot.src})\n` : '',
           sourceSection(dir, { scripts: false }),
           quick ? `${format(ui['impl.howToRun'], { dir })}\n\n${rewriteLinks(quick, `${dir}/README.md`, guide, loc)}` : '',
         ].join('\n');
@@ -661,10 +900,19 @@ function generateLocale(loc) {
       const [implTitle, readmeBody] = splitTitle(implMd, `${lang.name} · ${cat.folder}`);
       const implBody = dropPartOf(readmeBody);
       const anatomyMd = anatomySection(dir, ui, '##');
+      const shot = cliImage(lang.slug, cat.folder, lang.name, ui);
+      // Reader order: What this is, Quick start, Source files, Anatomy, then
+      // the rest of the README (scripts, folders, walkthrough ... Sources).
+      // Shiki has no grammar for some languages (see LANG_BY_EXT): the page
+      // says why the code has no colors instead of leaving readers to wonder.
+      const main = mainFile(dir);
+      const plain = main && shikiLang(main, lang.slug) === 'txt'
+        ? `${format(ui[lang.slug === 'pseudocode' ? 'impl.plainPseudocode' : 'impl.plainNoGrammar'], { name: lang.name })}\n\n` : '';
+      const walkthrough = `## ${ui['impl.sourceFiles']}\n\n${plain}${sourceSection(dir, { scripts: true })}\n\n${anatomyMd}`;
+      const top = `${downloadButton(lang.slug, cat.folder, ui)}\n\n${shot ? `![${shot.alt}](${shot.src})\n\n` : ''}`;
+      const enBody = dropPartOf(splitTitle(read(`${dir}/README.md`), '')[1]);
       page(`languages/${lang.slug}/${cat.folder}`, { title: implTitle, description: describe(implBody, implTitle) },
-        `${downloadButton(lang.slug, cat.folder, ui)}\n\n${rewriteLinks(implBody, `${dir}/README.md`, undefined, loc)}\n\n`
-        + (anatomyMd ? `${anatomyMd}\n\n` : '')
-        + `## ${ui['impl.sourceFiles']}\n\n${sourceSection(dir, { scripts: true })}`);
+        top + insertAfterSection(rewriteLinks(implBody, `${dir}/README.md`, undefined, loc), enBody, 'Quick start', walkthrough));
     }
   }
 
@@ -689,6 +937,11 @@ function generateLocale(loc) {
     designers: l.designers, paradigms: l.paradigms,
     kinds: [...new Set(l.categories.map((c) => c.kind))],
     implementations: l.categories.length, url: url(`languages/${l.slug}`, loc),
+    // One entry per implementation, for the matrix (implementations page).
+    cells: l.categories.map((c) => ({
+      kind: c.kind, label: c.label || c.folder, status: c.status, toolchain: c.toolchain,
+      url: url(`languages/${l.slug}/${c.folder}`, loc),
+    })),
     // false when the language page has no translation in this locale yet:
     // the cards page then says how many languages are only in English.
     translated: loc === ROOT_LOCALE || fileSet.has(`i18n/${loc.tag}/languages/${l.slug}/README.md`),
@@ -740,7 +993,7 @@ for (const lang of languages) {
 // The sources each meta.yml cites, appended to the Sources page.
 function sourcesByLanguage(langs, ui) {
   return `## ${ui['sources.heading']}\n${ui['sources.intro']}\n\n` +
-    langs.map((l) => `### ${l.name}\n` + l.sources.map((s) => `- [${s.title}](${s.url})`).join('\n')).join('\n\n');
+    langs.map((l) => `### ${l.name}\n` + [...l.sources, ...(l.playground ? [{ title: format(ui['sources.playground'], { name: l.playground.name, title: l.playground.source_title, date: l.playground.accessed }), url: l.playground.source_url }] : [])].map((s) => `- [${s.title}](${s.url})`).join('\n')).join('\n\n');
 }
 
 // ------------------------------------------------------------- humor

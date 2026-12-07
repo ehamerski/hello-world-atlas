@@ -1,6 +1,6 @@
 ---
 source: languages/node/README.md
-source_sha: 013522391a6d1e5771b79194a9e4a0b1f53b7240
+source_sha: 4b63f213607cbb4e44e3813ef3704388a7c16141
 ---
 # Node.js (JavaScript)
 
@@ -177,6 +177,66 @@ versão desktop usa o Electron; ver
 [desktop/README.md](desktop/README.md#why-this-toolchain)); por isso, esta
 página não tem uma seção que explique uma categoria ausente.
 
+## Expressividade e capacidades
+
+Como ler esta seção: cada célula cita uma fonte ou diz "não declarado pelas
+fontes oficiais". Os fatos da linguagem vêm da especificação ECMAScript [24],
+lida como o rascunho vivo de 2026-11-24 (não uma edição numerada; portanto, os
+números das cláusulas podem mudar). Os fatos do runtime vêm da documentação do
+Node.js v26.13.1 e das páginas do projeto Node.js [2] [32]. A [página de comparação](../../docs/expressiveness.md) coloca esta
+linguagem ao lado das outras. Catorze das 25 células de conceito são "não
+declarado pelas fontes oficiais", porque o rascunho do ECMAScript não tem
+nenhuma frase sobre elas.
+
+**Bom para:** aplicações de rede escaláveis. A página Sobre (About) diz: "As an asynchronous event-driven JavaScript runtime, Node.js is designed to build scalable network applications." [2] Guia: [Back end web](../../docs/which-language.md#web-back-end).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | A linguagem: "The language was invented by Brendan Eich at Netscape and first appeared in that company's Navigator 2.0 browser." [24] O rascunho não dá um ano para ela; veja História para as datas [3]. Node.js: o criador e o ano da primeira versão não são declarados pelas páginas do projeto lidas; veja História. Versão atual: Node.js v26.13.1, uma versão LTS [32] [25]. Licença: o arquivo `LICENSE` concede permissão "free of charge, to any person obtaining a copy of this software" [34]. Padrão: ECMAScript, Ecma-262 [24]. |
+| 2 | Nível de abstração | Nas palavras do projeto: "As an asynchronous event-driven JavaScript runtime, Node.js is designed to build scalable network applications." [2] A linguagem é "an object-oriented programming language for performing computations and manipulating computational objects within a host environment" [24]. As variáveis são atribuídas e existem laços (cláusulas 13 e 14) [24]. Expressões e instruções são capítulos separados [24]. O trabalho sobre coleções inteiras está nos métodos embutidos de `Array`, como `reduce` [24]. O rascunho não declara leis algébricas. |
+| 3 | Paradigmas, execução, tipagem | "ECMAScript is object-based: basic language and host facilities are provided by objects, and an ECMAScript program is a cluster of communicating objects." [24] O Node.js executa código em "V8 Virtual Machine contexts" [33]. O rascunho não diz "dynamically typed" nem "compiled"; declara verificações em tempo de execução, como "throw a TypeError exception", e a conversão automática: "The ECMAScript language implicitly performs automatic type conversion as needed." [24] A verificação é dinâmica (nossa leitura). Inferência de tipos: não declarado pelas fontes oficiais. |
+| 5 | Onde é usada e por quê | "Node.js is designed to build scalable network applications." [2] Veja também Importância antes e agora. |
+| 7 | Ecossistema | "npm is the world's largest software registry." [35] O Node.js distribui o npm com cada versão [25]. Cada linha de versões se torna uma versão de suporte de longo prazo [32]. |
+| 8 | Valor didático | Não declarado pelas fontes oficiais nas páginas lidas. |
+| 9 | Hello World | implementações [cli](cli/), [desktop](desktop/) e [web](web/) (veja Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | O rascunho não tem uma construção de variantes; não declarado pelas fontes oficiais. |
+| E2 Extensão | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E3 Modelagem de domínio | Não declarado pelas fontes oficiais nas páginas lidas. |
+| E4 Ocultação de informação | As unidades são o módulo, a classe e os nomes privados [24]. CommonJS: "In Node.js, each file is treated as a separate module." [29] "Variables local to the module will be private" [29]. Os módulos ES são "the official standard format to package JavaScript code for reuse" [28]. Níveis de visibilidade além de exportado ou não, e nomes privados com `#`: não declarado pelas fontes oficiais. |
+| E5 Notação | Arrays e literais de objeto fazem parte da linguagem [24]; o trabalho sobre arrays inteiros são os métodos de `Array` [24]. Nenhum operador definido pelo usuário é declarado; não declarado pelas fontes oficiais. |
+| E6 Concorrência | Uma thread mais um laço de eventos por padrão: "a single JavaScript thread is used by default" [27]. O projeto diz "users of Node.js are free from worries of dead-locking the process, since there are no locks." [2] Os workers podem compartilhar memória: "Unlike child_process or cluster, worker_threads can share memory." [26] O modelo de memória do rascunho avisa: "When the program has data races, shared memory operations may appear sequentially inconsistent." [24] |
+| E7a Crescimento: vocabulário | Operadores definidos pelo usuário sobre tipos do usuário: não declarado pelas fontes oficiais. Genéricos: não declarado. Tipos de valor: não declarado. Nossa leitura: as funções são objetos como os embutidos, pois "a function is a callable object" [24]. |
+| E7b Crescimento: regras de significado | Nenhum mecanismo de macros ou de extensão da sintaxe é declarado no rascunho. Os templates marcados (tagged templates) chamam uma função em tempo de execução [24]; o rascunho não os chama de macros. |
+| E8 Preço e válvulas de escape | Válvula de escape: código nativo: "Addons are dynamically-linked shared objects that can be loaded via the require() function as ordinary Node.js modules." [31] O Node.js também pode executar arquivos TypeScript, mas "no type checking is performed." [30] |
+
+**Escala de evidência:** as células de texto de referência vêm de [24] (um
+rascunho vivo), [2], [32], [25], [26], [27], [28], [29], [30], [31], [33], [34]
+e [35] (lidas em 2026-11-30).
+
+**Percepções**
+
+1. Registros, classes e módulos assentam todos sobre um único modelo de
+   objetos: "In ECMAScript, the state and methods are carried by objects, while
+   structure, behaviour, and state are all inherited." [24] Nossa leitura: não
+   há uma construção separada de struct ou de variante.
+2. "A single JavaScript thread is used by default" [27]; assim, as tarefas se
+   revezam em `await`. Nossa leitura: a memória mutável compartilhada só
+   aparece se o programa optar por workers com `SharedArrayBuffer` [26].
+3. "Node.js will replace TypeScript syntax with whitespace, and no type
+   checking is performed." [30] Nossa leitura: as verificações do compilador
+   TypeScript não fazem parte da execução de um programa no Node.js.
+
+**Use quando / evite quando:** use para programas de rede: "As an
+asynchronous event-driven JavaScript runtime, Node.js is designed to build
+scalable network applications." [2] Evite para trabalho em que threads
+ajudariam: "Workers (threads) are useful for performing CPU-intensive JavaScript
+operations. They do not help much with I/O-intensive work." [26] O projeto não
+declara nenhuma frase de "evite quando"; este é o limite com fonte mais
+próximo.
+
 ## Fontes
 1. ECMAScript Language Specification (Introduction; Overview). Ecma TC39. <https://tc39.es/ecma262/> (acessado em 2026-10-31)
 2. About Node.js. OpenJS Foundation. <https://nodejs.org/en/about> (acessado em 2026-10-31)
@@ -201,3 +261,15 @@ página não tem uma seção que explique uma categoria ausente.
 21. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (acessado em 2026-10-31)
 22. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (acessado em 2026-10-31)
 23. Electron home page ("Apps users love, built with Electron"). Electron. <https://www.electronjs.org/> (acessado em 2026-10-31)
+24. ECMAScript 2027 Language Specification (living draft of 2026-11-24). Ecma TC39. <https://tc39.es/ecma262/> (acessado em 2026-11-30)
+25. Node.js dist index (release list). OpenJS Foundation. <https://nodejs.org/dist/index.json> (acessado em 2026-11-30)
+26. Node.js v26.13.1 documentation: Worker threads. OpenJS Foundation. <https://nodejs.org/api/worker_threads.html> (acessado em 2026-11-30)
+27. The Node.js Event Loop. OpenJS Foundation. <https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick> (acessado em 2026-11-30)
+28. Node.js v26.13.1 documentation: Modules: ECMAScript modules. OpenJS Foundation. <https://nodejs.org/api/esm.html> (acessado em 2026-11-30)
+29. Node.js v26.13.1 documentation: Modules: CommonJS modules. OpenJS Foundation. <https://nodejs.org/api/modules.html> (acessado em 2026-11-30)
+30. Node.js v26.13.1 documentation: Modules: TypeScript. OpenJS Foundation. <https://nodejs.org/api/typescript.html> (acessado em 2026-11-30)
+31. Node.js v26.13.1 documentation: C++ addons. OpenJS Foundation. <https://nodejs.org/api/addons.html> (acessado em 2026-11-30)
+32. Node.js Releases (previous releases). OpenJS Foundation. <https://nodejs.org/en/about/previous-releases> (acessado em 2026-11-30)
+33. Node.js v26.13.1 documentation: Errors and VM. OpenJS Foundation. <https://nodejs.org/api/errors.html> (acessado em 2026-11-30)
+34. nodejs/node LICENSE. Node.js contributors (GitHub). <https://raw.githubusercontent.com/nodejs/node/main/LICENSE> (acessado em 2026-11-30)
+35. About npm. npm Docs. <https://docs.npmjs.com/about-npm> (acessado em 2026-11-30)

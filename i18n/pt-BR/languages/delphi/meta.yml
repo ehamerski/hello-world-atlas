@@ -1,0 +1,13 @@
+source: languages/delphi/meta.yml
+source_sha: ae26492fd7304fbf717847beb39a4dde33264f4a
+year_note: "Delphi 1.0 lançado pela Borland em 14 de fevereiro de 1995 (Windows de 16 bits); o Delphi 13.2, da Embarcadero, é a versão atual"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+  - folder: "desktop"
+    run: "janela"
+humor:
+  line: "O Delphi é a linguagem que faz você se sentir produtivo antes de terminar de ler o designer de formulários."
+  dictionary:
+    - term: "Delphi"
+      definition: "um oráculo que responde a toda pergunta com um formulário, um rótulo e um botão que você não pediu."

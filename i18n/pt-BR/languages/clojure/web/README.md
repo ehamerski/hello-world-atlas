@@ -1,6 +1,6 @@
 ---
 source: languages/clojure/web/README.md
-source_sha: ee2f13b26d6f78d23383d86f65d03fbc421586d7
+source_sha: 3ac499c4b350c1d0c7a7bc8e7bec0686d406f7f6
 ---
 # Clojure · web: Hello, World!
 
@@ -13,7 +13,7 @@ Um servidor web que responde a `GET /` com o HTML `<p>Hello, World!</p>`. Ele
 e executa no **Jetty**, um servidor web Java que o adaptador Jetty do Ring
 embute. O servidor escuta em `127.0.0.1` (somente este computador), na porta
 indicada pela variável de ambiente `PORT` (padrão 8080). Ele executa até que o
-leitor pressione Ctrl+C.
+você pressione Ctrl+C.
 
 ## Pré-requisitos
 | Ferramenta | Versão usada (macOS Intel) | Por que é necessária |
@@ -38,7 +38,7 @@ está em [../cli](../cli/README.md#why-there-is-no-buildsh).
 | Script | O que faz | Por que é necessário |
 |---|---|---|
 | `install.sh` | Os mesmos três passos de [../cli](../cli/README.md#scripts-explained). O passo 3, `clojure -P`, também baixa o Ring, o Jetty e suas dependências para `~/.m2`. | Assim, a primeira inicialização não precisa baixar nada. |
-| `run.sh` | Exporta `PORT` (padrão 8080) e executa `clojure -M -m hello.core`, que permanece ativo. Com `--verify`, inicia o servidor em segundo plano, busca a página uma vez com o `curl` e encerra o servidor. | O `hello.core` também lê `PORT`, de modo que o script e o servidor concordam. A autoverificação permite que o `scripts/verify-all.sh` teste o servidor sem esperar pelo leitor. |
+| `run.sh` | Exporta `PORT` (padrão 8080) e executa `clojure -M -m hello.core`, que permanece ativo. Com `--verify`, inicia o servidor em segundo plano, busca a página uma vez com o `curl` e encerra o servidor. | O `hello.core` também lê `PORT`, de modo que o script e o servidor concordam. A autoverificação permite que o `scripts/verify-all.sh` teste o servidor sem esperar por você. |
 | `clojure-env.sh` | Define a versão do CLI, o checksum do instalador e `CLOJURE_DIR`. | O mesmo arquivo de [../cli](../cli/). |
 
 ## Estrutura de pastas
@@ -132,8 +132,8 @@ desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-04) | Temurin 21.0.8, Clojure CLI 1.12.6.1673 (Clojure 1.12.6), Ring 1.15.6, Jetty 12.1.14. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O `clojure -P` baixa o Ring e o Jetty. |
-| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O `clojure -P` baixa o Ring e o Jetty. O WSL não foi verificado; ele se comporta como o Linux. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O `clojure -P` baixa o Ring e o Jetty. Para instalar manualmente, execute `curl -L -O https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh`, depois `chmod +x linux-install.sh` e `sudo ./linux-install.sh` [7]. O Java 21 vem de `sudo apt-get install -y openjdk-21-jdk`. |
+| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O `clojure -P` baixa o Ring e o Jetty. O WSL não foi verificado; ele se comporta como o Linux. O guia do Clojure recomenda o WSL (nesse caso, siga os passos do Linux) ou o instalador clj-msi [7]. O Java 21 vem de `winget install --id EclipseAdoptium.Temurin.21.JDK -e`. |
 
 ## Saída esperada
 O `./run.sh --verify` imprimiu, em 2026-11-04 (as três linhas `SLF4J` vêm da
@@ -172,3 +172,4 @@ enquanto o servidor executava.)
 4. The Ring Specification (SPEC.md). ring-clojure, GitHub. <https://github.com/ring-clojure/ring/blob/master/SPEC.md> (acessado em 2026-11-04)
 5. `ring.adapter.jetty/run-jetty` source and docstring (options `:host`, `:port`, `:join?`). ring-clojure, GitHub. <https://github.com/ring-clojure/ring/blob/master/ring-jetty-adapter/src/ring/adapter/jetty.clj> (acessado em 2026-11-04)
 6. ring/ring-core (latest version 1.15.6). Clojars. <https://clojars.org/ring/ring-core> (acessado em 2026-11-04)
+7. Install Clojure. clojure.org. <https://clojure.org/guides/install_clojure> (acessado em 2026-11-25)

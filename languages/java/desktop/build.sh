@@ -34,6 +34,9 @@ step "2/2 Compile and package with Maven"
 explain "WHY: 'mvn package' compiles the code, packs target/hello-desktop.jar and,"
 explain "     in the same phase, copies the JavaFX jars for your OS into target/lib."
 explain "     The first build downloads JavaFX and Maven's plugins into ~/.m2."
+explain "     It first deletes target/lib: after an update that changes the JavaFX version,"
+explain "     an old jar left there next to the new one makes the JVM refuse to start."
+rm -rf target/lib
 mvn --batch-mode --quiet package
 
 ok "Built target/hello-desktop.jar and target/lib/. Next: ./run.sh"

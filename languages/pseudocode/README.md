@@ -264,6 +264,71 @@ release date; the number of universities that adopt CLRS; download or
 adoption numbers for Flowgorithm and Cambridge pseudocode; a peer-reviewed
 count of Latin American universities that use PSeInt.
 
+## Expressiveness and abilities
+
+How to read this section: pseudocode is a notation, not an executable
+language. It has no standard, no defined meaning for its constructs and no
+runtime, so the 25 concept cells and most template questions do not apply, and
+each cell says "not stated by official sources" with that reason. What can be
+quoted are the conventions that two exam boards fix for their own papers: AQA
+[24] and Cambridge International [15]. For textbook pseudocode, only a news
+interview with the authors of the CLRS book was read [13]; the authors' own
+conventions pages could not be fetched. Pages read 2026-12-04. No lab. The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**What pseudocode can express:** steps written for people to read. The exam
+boards show assignment, loops, selection, procedures and functions, arrays and
+file handling in a fixed style [24] [15]. The AQA guide gives one rule: "The only direction to students when answering questions or describing algorithms written in pseudo-code is that their code is clear, consistent and unambiguous." [24]
+
+**Where it is used:** exams and textbooks. "The following information sets out how pseudocode will appear within the examined components and is provided to allow you to give learners familiarity before the exam." [15] The CLRS book "has now officially sold over 1 million copies worldwide." [13]
+
+**Limits:** a notation cannot be run or checked by a tool, so a mistake in it shows only when a reader finds it. Each board fixes its style for its own papers: "Students do not have to use this style of pseudo-code in their own work or written assessments, although they are free to do so." [24] The two boards differ: AQA writes comments with "#" [24], and Cambridge says "Comments are preceded by two forward slashes //." [15]
+
+**Good for:** describing an algorithm in the style an exam board or a book fixes, in the board's words "clear, consistent and unambiguous" [24]. Our reading: it is for reading and marking by people, not for running. Guide: [Teaching first programming](../../docs/which-language.md#teaching-first-programming).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Creator, first release year, version, license and standard: not stated by official sources; there is no single pseudocode. The guides are by exam boards. License of the guides: "It is not confidential and can be freely shared with students." [24] Cambridge: "Registered centres are permitted to copy material from this booklet for their own internal use." [15] |
+| 2 | Level of abstraction | Does not apply: a notation has no defined meaning, so the four tests (store, whole units, expression and statement split, algebraic laws) are not stated by official sources. A written form for assignment is given: "Variable assignment" with the form "Identifier <- Exp" (a left arrow in the guide) [24]. |
+| 3 | Paradigms, execution, typing | Does not apply: a notation is not run, so execution, checking, strength and inference are not stated by official sources. The AQA guide says what an expression stands for: "IntExp, RealExp, BoolExp, CharExp and StringExp mean any expression which can be evaluated to an integer, real, Boolean (False or True), character or string respectively." [24] |
+| 5 | Where it is used and why | "The pseudo-code is described in this resource to help students prepare for their AQA GCSE Computer Science exam (8525/1)." [24] See "Where it is used" above. |
+| 7 | Ecosystem | Does not apply: no package manager and no standard library. Each board maintains its guide: "This resource may be updated as required and the latest version will always be available on our website." [24] |
+| 8 | Teaching value | Our reading: a student sees that the same steps can be written in more than one fixed style [24] [15], and that a style is a convention of a board or a book, not the meaning of the steps. |
+| 9 | Hello World | Implementations: [portugol/](portugol/), [pseint/](pseint/) and [clrs/](clrs/) (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Does not apply: a notation cannot be changed and run, so no change can be tested. |
+| E2 Extension | Does not apply: no code is checked or compiled. |
+| E3 Domain modeling | Does not apply: no checker. The Cambridge contents list a chapter "4 User-defined data types" [15]; its text was not read. |
+| E4 Information hiding | Does not apply: no modules with defined meaning. The Cambridge contents list procedures, functions and object-oriented programming [15]; the chapters were not read. |
+| E5 Notation | The guides fix a written style: "Keywords are in upper-case, e.g. IF, REPEAT, PROCEDURE." [15] "Lines are indented (usually by three spaces) to indicate that they are contained within a statement in a previous line." [15] Array indexing: "Exam paper questions will assume that indexing for arrays and strings starts at 0 unless specifically stated otherwise." [24] |
+| E6 Concurrency | Does not apply: a notation has no runtime. |
+| E7a Growing: vocabulary | Does not apply: no operators, generics or value types are defined for pseudocode as a whole. |
+| E7b Growing: rules of meaning | Does not apply: no macros. The Cambridge guide defines a typographic convention for its own text: "Meta-variables – symbols in the pseudocode that should be substituted by other symbols are enclosed in angled brackets < > (as in Backus-Naur Form)." [15] |
+| E8 Price and escape hatches | Does not apply: nothing runs, so there is no run-time cost or escape hatch. |
+
+**Scale of evidence:** two exam-board guides and one news interview, read
+2026-12-04. Only pages 1-3 of the 15-page AQA guide and pages 1-6 of the
+Cambridge guide (cover, contents, chapter 1) were read. All 25 concept cells
+are "not stated by official sources" because a notation has no defined
+meaning.
+
+**Insights**
+
+1. "Students do not have to use this style of pseudo-code in their own work or written assessments, although they are free to do so." [24]
+   Our reading: a board fixes a style for its own papers only.
+2. "Comments are preceded by two forward slashes //." [15]
+   Our reading: AQA writes comments with "#" [24], so two boards give two spellings of the same idea.
+3. "Meta-variables – symbols in the pseudocode that should be substituted by other symbols are enclosed in angled brackets < > (as in Backus-Naur Form)." [15]
+   Our reading: what the Cambridge guide defines is typography for its readers, not a meaning for the steps.
+
+**Use it when / avoid it when:** use it to describe an algorithm to a reader
+in a style that a board or book fixes: "clear, consistent and unambiguous"
+[24]. The sources state no non-goal. Our reading: avoid it when the result
+must be run or checked by a tool, because the guides read define no runtime.
+
 ## Sources
 1. da Silva, E. P.; Caceffo, R. E.; de Azevedo, R. J. "Análise dos Tópicos Mais Abordados em Disciplinas de Introdução à Programação em Universidades Federais Brasileiras" (Analysis of the topics most covered in introductory programming courses at Brazilian federal universities). EDUCOMP 2022. SBC OpenLib. <https://sol.sbc.org.br/index.php/educomp/article/download/19196/19025> (accessed 2026-11-02)
 2. Noschang, L. F.; Pelz, F.; de Jesus, E. A.; Raabe, A. L. A. "Portugol Studio: Uma IDE para Iniciantes em Programação" (Portugol Studio: an IDE for programming beginners). WEI/CSBC 2014. SBC OpenLib. <https://sol.sbc.org.br/index.php/wei/article/download/10954/10824> (accessed 2026-11-02)

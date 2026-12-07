@@ -1,6 +1,6 @@
 ---
 source: languages/rust/desktop/README.md
-source_sha: cd642105e45d8c9a9850f2de72f801b18755c565
+source_sha: 76633ad439b4590a532304c5ef41916ddc7c1d43
 ---
 # Rust · desktop: Hello, World!
 
@@ -28,7 +28,7 @@ até que ela seja fechada.
 |---|---|---|
 | Rust 1.95 ou posterior (`rustc` + `cargo`) | Rust 1.98.1 (Homebrew) | compila o programa; baixa o eframe |
 | eframe (com egui) | 0.37.0 (publicada em 2026-10-15) [6] | o framework de GUI; baixado por `cargo build`, e não por `install.sh` |
-| Somente Linux: bibliotecas do sistema de janelas | não verificado | pacotes de desenvolvimento do X11/Wayland (ver Notas por plataforma) |
+| Somente Linux: bibliotecas do sistema de janelas | não verificado | pacotes de desenvolvimento do X11/Wayland (ver Notas por plataforma). |
 
 O mínimo é maior que em [../cli](../cli/) (1.85): o eframe 0.37.0 declara
 `rust_version` 1.95 [6], e `Cargo.toml` o repete. O Rust 1.95.0 foi lançado em
@@ -162,7 +162,7 @@ Abra [`src/main.rs`](src/main.rs) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-10-31) | Rust 1.98.1, eframe 0.37.0, renderizado com Metal por meio do wgpu. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` com o apt quando algum deles não existe e, em seguida, executa o instalador do rustup quando o Rust 1.95 ou posterior não existe. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` com o apt quando algum deles não existe e, em seguida, executa o instalador do rustup quando o Rust 1.95 ou posterior não existe. Para instalar o Rust manualmente, execute `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` [20]; instale as bibliotecas acima com `sudo apt-get install`; em seguida, execute `./run.sh`. Executado em um contêiner Ubuntu 24.04 (x86_64) em 2026-11-25 com `verify-all.sh --install`: falhou, a etapa do `rustup` falhou porque ele precisa de `-y` quando executado sem um terminal. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` não instala o Rust: se o Rust 1.95 ou posterior não existe, ele imprime `winget install --id Rustlang.Rustup -e` [13] e para. O rustup exige as Build Tools C++ do Visual Studio [14]. O wgpu usa D3D12 ou Vulkan [8]. O WSL não foi verificado; ele se comporta como o Linux, e uma janela exige o WSLg ou um servidor X. |
 
 **O script do rustup não tem verificação de checksum.** O rustup publica arquivos

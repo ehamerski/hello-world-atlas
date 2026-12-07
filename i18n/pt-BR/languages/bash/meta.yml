@@ -1,0 +1,11 @@
+source: languages/bash/meta.yml
+source_sha: a521debf42eb338b014e54e86116f62057559cf0
+year_note: "Brian Fox anunciou a versão beta (versão 0.99) no gnu.announce em junho de 1989; seu ancestral, o shell Bourne, é descrito em um artigo de 1978"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O Bash é o Bourne Again SHell, um trocadilho com o shell que ele substituiu, e uma variável sem aspas ainda corta um nome de arquivo no primeiro espaço que encontra."
+  dictionary:
+    - term: "Bash"
+      definition: "um shell que nasceu de novo e ainda trata um espaço em nome de arquivo como ofensa pessoal."

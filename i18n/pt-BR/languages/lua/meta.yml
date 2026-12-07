@@ -1,5 +1,5 @@
 source: languages/lua/meta.yml
-source_sha: 2a3dec5d66d9949d2bf42304b99a331767822ae1
+source_sha: 766b0e08a0b96f51312b8676e80b790b6d63d5ec
 year_note: "nascida em 1993 no Tecgraf, PUC-Rio; primeira versão pública, Lua 1.1, em julho de 1994"
 categories:
   - folder: "cli"

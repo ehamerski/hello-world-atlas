@@ -1,5 +1,5 @@
 source: languages/c/meta.yml
-source_sha: 393cf4654e1261748ae8ab59ba4113520e4b5687
+source_sha: 9d2936cf352814c5112f02b7c261266c073d036a
 year_note: "o C surgiu entre 1969 e 1973, com o período mais criativo em 1972; padronizado como ANSI X3.159-1989 / ISO/IEC 9899:1990"
 categories:
   - folder: "cli"

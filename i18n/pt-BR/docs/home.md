@@ -1,6 +1,6 @@
 ---
 source: docs/home.md
-source_sha: c6e5d96a19e78fa679ada77de4cb863fe1254d91
+source_sha: e42fbf901c9db149426bcb5e388563175b3e45bb
 ---
 # Hello World em várias linguagens de programação
 
@@ -26,11 +26,20 @@ uso atual. Todo fato dessas páginas cita uma fonte.
 Cada exemplo é uma pasta com seu código e três scripts: `install.sh`
 verifica as ferramentas, `build.sh` compila o programa quando a linguagem
 exige e `run.sh` o executa. Durante a execução, cada script informa o que
-faz e por quê, e pede confirmação antes de instalar qualquer coisa.
+faz e por quê, e pede confirmação antes de instalar qualquer coisa. `run.sh --verify` executa
+o programa uma vez e termina sozinho, de modo que `scripts/verify-all.sh`
+possa verificar todos os exemplos.
+
+![Quatro scripts em sequência: install.sh verifica as ferramentas, build.sh compila o programa quando a linguagem exige, run.sh o executa, e run.sh --verify o executa uma vez e termina para que verify-all.sh confira a saída.](images/implementation-steps.svg)
 
 Cada exemplo pode ser baixado como arquivo ZIP na página da sua linguagem.
 As páginas deste site são construídas a partir dos mesmos arquivos; assim,
-o código lido aqui é o código que é executado.
+o código lido aqui é o código que é executado. `scripts/build-site.sh` lê os
+arquivos `README.md` e `meta.yml`, escreve as páginas, constrói o site e
+empacota os arquivos ZIP. Para mudar uma página, edite o código-fonte em
+Markdown, não a página.
+
+![Os arquivos README.md e meta.yml alimentam generate.mjs, que escreve as páginas que o construtor do site transforma no site, e package-downloads.sh, que empacota um arquivo ZIP para cada exemplo; os dois terminam no site.](images/site-build.svg)
 
 ## Licença
 O código é distribuído sob a Licença MIT, e o texto e as imagens, sob a

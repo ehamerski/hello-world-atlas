@@ -1,5 +1,5 @@
 source: languages/pascal/meta.yml
-source_sha: 2ddfddb79cfeb9f425893efb524031e022ac6512
+source_sha: 720afbe3f475ef7917cdb159ab2780c5661fde07
 year_note: "desenvolvida entre 1968 e 1970; relatório \"The Programming Language Pascal\" datado de novembro de 1970"
 categories:
   - folder: "cli"

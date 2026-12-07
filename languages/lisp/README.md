@@ -243,7 +243,68 @@ binding, a GTK installation plus a binding outside the main Quicklisp
 distribution, or a commercial Lisp. None of these options meets the three
 conditions above.
 
+## Expressiveness and abilities
+
+How to read this section: every cell cites a source or says "not stated by
+official sources". The Common Lisp facts come from the Common Lisp
+HyperSpec [11], which is LispWorks' hosting of the ANSI standard (ANSI
+INCITS 226-1994), and from the SBCL manual [50] for what the standard does
+not cover, such as threads. A cell taken from the SBCL manual says so. The
+HyperSpec pages read are a subset of the standard, so "not stated" means "not
+found in the pages read". The
+[comparison page](../../docs/expressiveness.md) puts this language next to
+the others.
+
+**Good for:** flexible, object-oriented work and fast prototyping. The Common Lisp project says: "Common Lisp is known for being extremely flexible, having excellent support for object oriented programming, and fast prototyping capabilities." [16] Guide: [Software engineering, from simple to complex](../../docs/which-language.md#software-engineering-from-simple-to-complex).
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Identity | Defined by a joint effort: "In April 1981, after a DARPA-sponsored meeting concerning the splintered Lisp community, Symbolics, the SPICE project, the NIL project, and the S-1 Lisp project joined together to define Common Lisp." [9] Early Lisp ideas are John McCarthy's [9]. Original designers: see History [1]. A first-release year for Common Lisp is not stated in the pages read. Standard: "ANSI INCITS 226-1994 (formerly ANSI X3.226:1994)" [11]. Implementation used here: SBCL, whose newest release on the read date was 2.6.11 [51]. License of SBCL: "a mixture of BSD-style (for a few subsystems) and public domain (for the rest of the system)" [51]. |
+| 2 | Level of abstraction | In the SBCL manual's words: "Because of Lisp’s emphasis on dynamic memory allocation and garbage collection, Lisp implementations use non-C-like memory representations for objects." [50] Variables can be assigned: "(setq var1 form1 var2 form2 ...) is the simple variable assignment statement of Lisp." [44] Jumps exist too: "if (go tag) is evaluated, control jumps to the part of the body labeled with the tag." [44] Everything is a form: "any object meant to be evaluated" [43]. Whole-collection work: `map` applies a function across sequences and `reduce` combines their elements [47]. The pages read state no algebraic laws. |
+| 3 | Paradigms, execution, typing | "Common Lisp is a mainstream, modern, multi-paradigm, high-performance, compiled, ANSI-standardized descendant of the long-running family of Lisp programming languages." [16] SBCL has "a high-performance native Compiler" and, by default, "implements eval by calling the native-code compiler" [50]. Types are dynamic: "Objects, not variables, have types." [42] Declarations are optional, and SBCL treats them as "assertions about the program that should be checked" [50]. The pages read do not use the word "strong". Type inference is described for the SBCL compiler, not in the standard [50]. |
+| 5 | Where it is used and why | "Common Lisp is known for being extremely flexible, having excellent support for object oriented programming, and fast prototyping capabilities." [16] See also Importance then and now. |
+| 7 | Ecosystem | "Quicklisp is a library manager for Common Lisp." [29] "ASDF is a flexible and popular protocol-oriented system definition tool by Daniel Barlow. It is bundled with SBCL." [50] A governance page for the language was not found in the pages read. |
+| 8 | Teaching value | Our reading: generic functions let a new case and a new operation live in new files [45], and compile-time warnings about illegal states come from the implementation and its declarations, not from the standard [50]. |
+| 9 | Hello World | [cli](cli/) and [web](web/) implementations (see Implementations). |
+
+| Question | Answer |
+|---|---|
+| E1 Locality | Structure types plus generic functions (`defgeneric` and `defmethod`). "A generic function is a function whose behavior depends on the classes or identities of the arguments supplied to it." [45] |
+| E2 Extension | Not stated by official sources in the pages read. |
+| E3 Domain modeling | Not stated by official sources in the pages read. SBCL treats declarations as "assertions about the program that should be checked" [50]. |
+| E4 Information hiding | The unit is the package: "A package establishes a mapping from names to symbols." [49] Two levels: external symbols are "part of the `external interface' to the package" [43], and `export` makes a symbol external [49]. A slot is not hidden by the standard: "slots can always be accessed using slot-value" [45]; hiding is by not exporting names. SBCL adds package locks, which "are not, and should not be used as, a security measure" [50]. |
+| E5 Notation | Whole collections: `map` and `reduce` over sequences [47]. Calls are prefix: "Ordinary functions and generic functions are called with identical syntax." [45] No sentence on infix or user-defined operator syntax was found. |
+| E6 Concurrency | The standard pages read mention no threads. The SBCL manual documents native threads, mutexes and wait queues, and a contributed `sb-concurrency` queue and mailbox [50]. Named state and concurrency combine; the manual warns: "Threads do not inherit dynamic bindings from the parent thread." [50] and, of wait queues, "It sounds simple but is astonishingly easy to deadlock if another process runs when you weren’t expecting it to." [50] |
+| E7a Growing: vocabulary | User-defined operators on user types: not stated by official sources (named prefix functions can be defined [44]). Generics (parametric): not stated. Dispatch on user classes: yes, by generic functions [45]. Value types: not stated. |
+| E7b Growing: rules of meaning | Macros: "Defines name as a macro by associating a macro function with that name in the global environment." [44] |
+| E8 Price and escape hatches | Costs stated: in the unsafe policy of SBCL, "Any type errors in code where type checks are not performed are liable to corrupt the heap." [50] Escape hatch: the foreign function interface, which exists because of the "representation mismatch" between Lisp objects and C data [50]. Performance: "In SBCL, as with any language on any computer, the path to efficient code starts with good algorithms and sensible programming techniques" [50]. |
+
+**Scale of evidence:** reference-text cells come from the HyperSpec [11] [9]
+and the SBCL manual [50] (version 2.6.11, read 2026-12-01). Twelve of the 25
+concept cells are "not stated by official sources".
+
+**Insights**
+
+1. Generic functions keep each new case and each new operation in its own
+   file [45].
+   The price is that the forgotten method shows up only when it is called.
+2. "Objects, not variables, have types." [42] Our reading: compile-time checks of declarations depend on SBCL, which checks declarations as
+   "assertions about the program that should be checked" [50], so a program
+   moved to another implementation may get no warning.
+3. The standard pages read contain no thread operators, while SBCL documents
+   its own [50]. Our reading: concurrency is a property of the
+   implementation.
+
+**Use it when / avoid it when:** use it for flexible, object-oriented work and fast
+prototyping, in the project's words: "Common Lisp is known for being extremely
+flexible, having excellent support for object oriented programming, and fast
+prototyping capabilities." [16] Avoid the unsafe policy of SBCL unless you
+need it: with it, "Any type errors in code where type checks are
+not performed are liable to corrupt the heap." [50] The project states no
+avoid-when sentence; this is the closest sourced limit.
+
 ## Sources
+
 1. Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I (Communications of the ACM, April 1960). John McCarthy. <https://www-formal.stanford.edu/jmc/recursive.pdf> (accessed 2026-11-01)
 2. History of Lisp (draft dated 1979-02-12): "LISP prehistory - Summer 1956 through Summer 1958". John McCarthy. <https://www-formal.stanford.edu/jmc/history/lisp/node2.html> (accessed 2026-11-01)
 3. History of Lisp: "The implementation of LISP". John McCarthy. <https://www-formal.stanford.edu/jmc/history/lisp/node3.html> (accessed 2026-11-01)
@@ -285,3 +346,13 @@ conditions above.
 39. LispWorks prices. LispWorks. <https://www.lispworks.com/buy/prices-1c.html> (accessed 2026-11-01)
 40. LispWorks Personal Edition (download page and limitations). LispWorks. <https://www.lispworks.com/downloads/index.html> (accessed 2026-11-01)
 41. History of Lisp: "Conclusions". John McCarthy. <https://www-formal.stanford.edu/jmc/history/lisp/node6.html> (accessed 2026-11-01)
+42. Common Lisp HyperSpec, 3.2 Compilation; 4.1 Introduction (types); 4.2.2 Type Relationships. LispWorks (hosting of ANSI INCITS 226-1994). <https://www.lispworks.com/documentation/HyperSpec/Body/04_a.htm> (accessed 2026-12-01)
+43. Common Lisp HyperSpec, Glossary (lexical closure, form, external symbol). LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/26_glo_l.htm> (accessed 2026-12-01)
+44. Common Lisp HyperSpec, dictionary entries DEFSTRUCT, SETQ, TAGBODY, DEFUN and DEFMACRO. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/m_defstr.htm> (accessed 2026-12-01)
+45. Common Lisp HyperSpec, DEFCLASS, DEFGENERIC, DEFMETHOD and 7.6.1 Introduction to Generic Functions. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/m_defcla.htm> (accessed 2026-12-01)
+46. Common Lisp HyperSpec, Function COERCE and 12.1.4.1 Rule of Float and Rational Contagion. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/f_coerce.htm> (accessed 2026-12-01)
+47. Common Lisp HyperSpec, Function MAP and Function REDUCE. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/f_map.htm> (accessed 2026-12-01)
+48. Common Lisp HyperSpec, 9.1 Condition System Concepts and Macro HANDLER-CASE. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/09_a.htm> (accessed 2026-12-01)
+49. Common Lisp HyperSpec, 11.1.1 Introduction to Packages, DEFPACKAGE and EXPORT. LispWorks. <https://www.lispworks.com/documentation/HyperSpec/Body/11_aa.htm> (accessed 2026-12-01)
+50. SBCL User Manual, version 2.6.11 (Introduction; Handling of Types; Interpreter; Efficiency; Foreign Function Interface; Package Locks; Threading; sb-concurrency). SBCL. <https://www.sbcl.org/manual/> (accessed 2026-12-01)
+51. Steel Bank Common Lisp (home page, History and Copyright, News). SBCL. <https://www.sbcl.org/> (accessed 2026-12-01)

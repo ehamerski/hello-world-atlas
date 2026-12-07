@@ -13,6 +13,7 @@ languages/
 # change to the line above can never leave it out.
 languages/APPROVED.txt
 docs/
+agentic/
 i18n/
 site/
 scripts/

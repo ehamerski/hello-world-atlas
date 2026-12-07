@@ -1,6 +1,6 @@
 ---
 source: languages/clojure/desktop/README.md
-source_sha: 5ad09565c51a9e4ac90a4ce9bc28c9e257f83baf
+source_sha: f94871f4b33e59d26c810bf81202cacd59c5f849
 ---
 # Clojure · desktop: Hello, World!
 
@@ -176,8 +176,8 @@ Abra o [`core.clj`](src/hello/core.clj) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-04) | Temurin 21.0.8, Clojure CLI 1.12.6.1673 (Clojure 1.12.6). |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. Use um Java runtime arm64. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). A janela abre em um display X virtual (Xvfb). |
-| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O Swing faz parte do JDK, portanto nada mais é instalado. O WSL não foi verificado; ele se comporta como o Linux. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). A janela abre em um display X virtual (Xvfb). Para instalar manualmente, execute `curl -L -O https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh`, depois `chmod +x linux-install.sh` e `sudo ./linux-install.sh` [14]. O Java 21 vem de `sudo apt-get install -y openjdk-21-jdk`. |
+| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` faz o mesmo que em [../cli](../cli/README.md#platform-notes). O Swing faz parte do JDK, portanto nada mais é instalado. O WSL não foi verificado; ele se comporta como o Linux. O guia do Clojure recomenda o WSL (nesse caso, siga os passos do Linux) ou o instalador clj-msi [14]. O Java 21 vem de `winget install --id EclipseAdoptium.Temurin.21.JDK -e`. |
 
 ## Saída esperada
 O `./run.sh` abre uma pequena janela intitulada "Hello, World!" com o texto
@@ -212,3 +212,4 @@ Hello, World!
 11. Timer (Java SE 21 API). Oracle. <https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/Timer.html> (acessado em 2026-11-04)
 12. Datatypes: deftype, defrecord, and reify. clojure.org. <https://clojure.org/reference/datatypes> (acessado em 2026-11-04)
 13. A History of Clojure, section 3.5 "Clojure and the Host". Rich Hickey, Proc. ACM Program. Lang. 4, HOPL, 2020. <https://web.archive.org/web/2023/https://download.clojure.org/papers/clojure-hopl-iv-final.pdf> (acessado em 2026-11-04)
+14. Install Clojure. clojure.org. <https://clojure.org/guides/install_clojure> (acessado em 2026-11-25)

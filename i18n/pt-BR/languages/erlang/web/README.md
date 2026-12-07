@@ -1,6 +1,6 @@
 ---
 source: languages/erlang/web/README.md
-source_sha: 54cacb6968e914976d7e202782bc461c27c8416d
+source_sha: 74b95c6b09dd36fab20e25960ec32e193897bf8f
 ---
 # Erlang · web: Hello, World!
 
@@ -171,7 +171,7 @@ Abra o [`hello_httpd.erl`](hello_httpd.erl) ao lado desta lista.
 | macOS Intel | ✅ verificado (2026-11-04) | Erlang/OTP 29.1.2, `inets` 9.8.1 do Homebrew. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos. O Homebrew instala um bottle [2]. |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o `erlang` com o apt quando `erl`, `erlc` ou a aplicação `inets` não existe, como em [../cli](../cli/README.md#platform-notes). |
-| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` extrai o zip oficial de 64 bits do Erlang/OTP em `~/.local/otp-29.1.2` quando ele não existe, como em [../cli](../cli/README.md#platform-notes). O zip inclui o `inets`. O WSL não foi verificado; ele se comporta como o Linux. |
+| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` extrai o zip oficial de 64 bits do Erlang/OTP em `~/.local/otp-29.1.2` quando ele não existe, como em [../cli](../cli/README.md#platform-notes). O zip inclui o `inets`. O WSL não foi verificado; ele se comporta como o Linux. Manualmente, use o instalador para Windows ou o zip de 64 bits da página de downloads do Erlang [11]. |
 
 ## Saída esperada
 O `./run.sh` (o servidor continua em execução até Ctrl+C):
@@ -226,3 +226,4 @@ down`.
 8. Design principles (applications, supervision trees). Erlang/OTP documentation. Ericsson AB, erlang.org. <https://www.erlang.org/doc/system/design_principles.html> (acessado em 2026-11-04)
 9. `io` (control sequence `~w`). Erlang/OTP documentation, stdlib. Ericsson AB, erlang.org. <https://www.erlang.org/doc/apps/stdlib/io.html> (acessado em 2026-11-04)
 10. Conc prog (processes). Erlang/OTP documentation, Getting Started. Ericsson AB, erlang.org. <https://www.erlang.org/doc/system/conc_prog.html> (acessado em 2026-11-04)
+11. Downloads. Erlang/OTP, erlang.org. <https://www.erlang.org/downloads> (acessado em 2026-11-25)

@@ -1,5 +1,5 @@
 source: languages/clipper/meta.yml
-source_sha: 14e6406450777f261eb0e8a1564ae4fa68d84909
+source_sha: 856516c82339d4875a2174c35d0ccf234606486c
 year_note: "primeira versão chamada \"Winter 85\" (um compilador dBASE da Nantucket); a história dos fundadores vem de um relato histórico de terceiros"
 categories:
   - folder: "cli"

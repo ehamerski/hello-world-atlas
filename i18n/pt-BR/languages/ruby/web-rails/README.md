@@ -1,6 +1,6 @@
 ---
 source: languages/ruby/web-rails/README.md
-source_sha: 705091b268250da0449b87745e7e50f549a7e422
+source_sha: 884ec58cce4dcebd5da46f1621b49db1df433d1f
 ---
 # Ruby · web-rails: Hello, World!
 
@@ -73,7 +73,7 @@ comentários.
 | Bundler (`bundle`) | 4.0.20 (instalado com o Ruby) | instala as gems fixadas em `vendor/bundle` e executa o Ruby com elas |
 | Railties | 8.1.4.1 (fixada no `Gemfile`) | o núcleo do Rails: `Rails::Application` e a sequência de inicialização |
 | Action Pack | 8.1.4.1 (fixada no `Gemfile`) | o roteador (Action Dispatch) e os controllers (Action Controller) |
-| Puma | 8.1.1 (fixada no `Gemfile`) | o servidor web |
+| Puma | 8.1.3 (fixada no `Gemfile`) | o servidor web |
 | Rackup | 2.3.1 (fixada no `Gemfile`) | o comando `rackup`, que lê o `config.ru` e inicia o Puma |
 | curl | curl do sistema | apenas para `./run.sh --verify` e para testes manuais |
 
@@ -213,7 +213,7 @@ Abra o [`config.ru`](config.ru) ao lado desta lista.
 ## Notas por plataforma
 | Plataforma | Situação | Notas |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-11-19) | Ruby 4.0.7, Rails 8.1.4.1 (railties, actionpack), Puma 8.1.1. O Puma e o nio4r têm uma parte em C, que o `bundle install` compilou neste computador. O Nokogiri veio como uma gem pré-compilada para `x86_64-darwin`. |
+| macOS Intel | ✅ verificado (2026-12-07) | Ruby 4.0.7, Rails 8.1.4.1 (railties, actionpack), Puma 8.1.3. O Puma e o nio4r têm uma parte em C, que o `bundle install` compilou neste computador. O Nokogiri veio como uma gem pré-compilada para `x86_64-darwin`. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos do Intel. |
 | Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala `ruby-full` e `build-essential` com o apt quando o `ruby` não existe [17] e o `bundler` quando o `bundle` não existe. Em seguida, instala as gems em `vendor/bundle`. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O Ruby da imagem do runner não tem o Bundler; por isso o `install.sh` instala os pacotes do MSYS2 para Ruby 4.0 (com o Bundler), GCC e `make` com o `pacman` (o MSYS2 já vem instalado em `C:\msys64`) e coloca `C:\msys64\ucrt64\bin` no início do PATH. Um pequeno wrapper `bundle` em `languages/ruby/msys2-bin` permite que o Git Bash inicie o Bundler, e as gems com uma parte em C são compiladas com o `make` do MSYS2. No Windows, o Gemfile adiciona a gem `tzinfo-data`. O WSL não foi verificado; ele se comporta como o Linux. |
@@ -226,7 +226,7 @@ Abra o [`config.ru`](config.ru) ao lado desta lista.
     WHY: 'rackup' loads config.ru and serves the Rails app with Puma on 127.0.0.1 (this computer only).
     Open http://localhost:8080/ in your browser. Stop with Ctrl+C.
 Puma starting in single mode...
-* Puma version: 8.1.1 ("Puma Psychosis")
+* Puma version: 8.1.3 ("Puma Psychosis")
 * Ruby version: ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-darwin23]
 *  Min threads: 0
 *  Max threads: 5

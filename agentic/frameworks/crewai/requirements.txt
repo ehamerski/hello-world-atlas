@@ -1,0 +1,6 @@
+# Tested on 2026-11-24 with Python 3.12.16 on macOS Intel (x86_64).
+# Why not the newest crewai (1.15.44)? It needs lancedb>=0.33, and PyPI
+# publishes an Intel-macOS wheel only up to lancedb 0.25.3, so pip would
+# compile lancedb from Rust source, which failed here (protoc too old).
+# crewai 1.9.3 resolves to prebuilt wheels on this machine.
+crewai[anthropic]==1.9.3

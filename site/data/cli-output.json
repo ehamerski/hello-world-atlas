@@ -1,0 +1,143 @@
+{
+  "impls": {
+    "ada/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "algol68/cli": {
+      "output": "==> Run the program\n    WHY: a68g reads hello.a68 and runs it directly (no build step).\nHello, World!"
+    },
+    "assembly/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system loads it and the CPU runs it.\nHello, World!"
+    },
+    "bash/cli": {
+      "output": "==> Run the program\n    WHY: 'bash hello.sh' starts the interpreter, which runs the file from top to bottom.\nHello, World!"
+    },
+    "basic/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "c/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "clipper/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "clojure/cli": {
+      "output": "==> Run the program\n    WHY: 'clojure -M -m hello.core' loads hello.core and calls its -main function.\nHello, World!"
+    },
+    "cobol/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly\n         and loads libcob, the GnuCOBOL runtime library.\nHello, World!"
+    },
+    "cpp/cli": {
+      "output": "==> Run the program\n    WHY: build/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "csharp/cli": {
+      "output": "==> Run the program\n    WHY: 'dotnet' starts the .NET runtime, which JIT-compiles the IL in the .dll and runs it.\nHello, World!"
+    },
+    "dart/cli": {
+      "output": "==> Run the program\n    WHY: 'dart hello.dart' compiles and runs the file in one step.\nHello, World!"
+    },
+    "dbase/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.prg.\nHello, World!"
+    },
+    "delphi/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.pas.\nHello, World!"
+    },
+    "eiffel/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.e.\nHello, World!"
+    },
+    "elixir/cli": {
+      "output": "==> Run the program\n    WHY: elixir compiles hello.exs in memory, runs it on the BEAM, and exits\n         when the script ends.\nHello, World!"
+    },
+    "erlang/cli": {
+      "output": "==> Run the program\n    WHY: escript compiles hello.erl in memory and calls main/1; there is no build step.\nHello, World!"
+    },
+    "fortran/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly\n         and loads libgfortran, the Fortran runtime library.\nHello, World!"
+    },
+    "fsharp/cli": {
+      "output": "==> Run the program\n    WHY: dotnet starts the runtime, which loads build/hello.dll and runs it.\nHello, World!"
+    },
+    "go/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "haskell/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code with the Haskell runtime inside;\n         the operating system runs it directly.\nHello, World!"
+    },
+    "java/cli": {
+      "output": "==> Run the program\n    WHY: 'java -jar target/hello-cli.jar' starts the JVM, which runs Hello.main().\nHello, World!"
+    },
+    "julia/cli": {
+      "output": "==> Run the program\n    WHY: julia compiles and runs hello.jl; --startup-file=no ignores your startup.jl.\nHello, World!"
+    },
+    "kotlin/cli": {
+      "output": "==> Run the program\n    WHY: 'java -jar' starts the JVM and runs the main function in the jar.\nHello, World!"
+    },
+    "lisp/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is a saved Lisp image plus the SBCL runtime; the\n         operating system runs it, and the image calls MAIN.\nHello, World!"
+    },
+    "lua/cli": {
+      "output": "==> Run the program\n    WHY: 'lua hello.lua' starts the interpreter, which runs the file top to bottom.\nHello, World!"
+    },
+    "node/cli": {
+      "output": "==> Run the program\n    WHY: 'node hello.js' starts the Node.js runtime, which runs the file top to bottom.\nHello, World!"
+    },
+    "objectivec/cli": {
+      "output": "==> Run the program\n    WHY: hello is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "ocaml/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.ml.\nHello, World!"
+    },
+    "pascal/cli": {
+      "output": "==> Run the program\n    WHY: bin/hello-cli is machine code; the operating system runs it directly.\n         Free Pascal's runtime library is inside the executable.\nHello, World!"
+    },
+    "perl/cli": {
+      "output": "==> Run the program\n    WHY: 'perl hello.pl' starts the interpreter, which runs the file top to bottom.\nHello, World!"
+    },
+    "php/cli": {
+      "output": "==> Run the program\n    WHY: 'php hello.php' starts the interpreter, which runs the file top to bottom.\nHello, World!"
+    },
+    "prolog/cli": {
+      "output": "==> Run the program\n    WHY: swipl loads hello.pl and proves the goal 'main', which prints the\n         greeting as a side effect; then the program stops.\nHello, World!"
+    },
+    "python/cli": {
+      "output": "==> Run the program\n    WHY: 'python3.14 hello.py' starts the interpreter, which runs the file top to bottom.\nHello, World!"
+    },
+    "qcl/cli": {
+      "output": "==> Run the program\n    WHY: qcl interprets hello.qcl; -b 2 sets the qubit count, -I points at its library.\n: Hello, World!"
+    },
+    "r/cli": {
+      "output": "==> Run the program\n    WHY: 'Rscript hello.R' starts R without a session and evaluates the file.\nHello, World!"
+    },
+    "racket/cli": {
+      "output": "==> Run the program\n    WHY: 'racket hello.rkt' starts Racket, which compiles the module in memory and runs it.\nHello, World!"
+    },
+    "ruby/cli": {
+      "output": "==> Run the program\n    WHY: 'ruby hello.rb' starts the interpreter, which runs the file top to bottom.\nHello, World!"
+    },
+    "rust/cli": {
+      "output": "==> Run the program\n    WHY: target/release/hello-cli is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "scala/cli": {
+      "output": "==> Run the program\n    WHY: scala run starts the JVM and runs the main method in build/.\nscala run --main-class hello --classpath build\nHello, World!"
+    },
+    "simula/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.sim.\nHello, World!"
+    },
+    "smalltalk/cli": {
+      "output": "==> Run the program\n    WHY: 'gst hello.st' starts the interpreter, which reads and evaluates the file.\nHello, World!"
+    },
+    "swift/cli": {
+      "output": "==> Run the program\n    WHY: hello is machine code; the operating system runs it directly.\nHello, World!"
+    },
+    "typescript/cli": {
+      "output": "==> Run the program\n    WHY: 'node build/hello.js' runs the compiled JavaScript.\nHello, World!"
+    },
+    "visual-basic/cli": {
+      "output": "==> Run the program\n    WHY: dotnet runs the built program; --no-build reuses what build.sh made.\nHello, World!"
+    },
+    "zig/cli": {
+      "output": "==> Run the program\n    WHY: build/hello is the native program that build.sh made from hello.zig.\nHello, World!"
+    }
+  },
+  "capturedOn": "2026-11-26"
+}

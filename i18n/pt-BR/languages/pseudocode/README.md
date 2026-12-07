@@ -1,6 +1,6 @@
 ---
 source: languages/pseudocode/README.md
-source_sha: abfabd0a59515ecce87fe400b8b0af3cffdbb628
+source_sha: f83c623324d856a73e2e40b4187e2ca7265372c2
 ---
 # Pseudocódigo
 
@@ -297,6 +297,71 @@ VisuAlg; a data da primeira versão do PSeInt; o número de universidades que
 adotam o CLRS; números de download ou de adoção do Flowgorithm e do
 pseudocódigo do Cambridge; uma contagem, revisada por pares, das
 universidades latino-americanas que usam o PSeInt.
+
+## Expressividade e capacidades
+
+Como ler esta seção: pseudocódigo é uma notação, não uma linguagem executável.
+Não tem padrão, nem significado definido para suas construções, nem runtime;
+por isso as 25 células de conceitos e a maior parte das perguntas do modelo não
+se aplicam, e cada célula diz "não declarado pelas fontes oficiais" com esse
+motivo. O que pode ser citado são as convenções que duas bancas de exame fixam
+para suas próprias provas: AQA [24] e Cambridge International [15]. Para o
+pseudocódigo de livros didáticos, foi lida apenas uma entrevista de notícia com
+os autores do livro CLRS [13]; as páginas de convenções dos próprios autores
+não puderam ser obtidas. Páginas lidas em 2026-12-04. Sem laboratório. A
+[página de comparação](../../docs/expressiveness.md) põe esta linguagem ao lado
+das outras.
+
+**O que o pseudocódigo pode expressar:** passos escritos para pessoas lerem. As bancas de exame mostram atribuição, laços, seleção, procedimentos e funções, arrays e manipulação de arquivos em um estilo fixo [24] [15]. O guia da AQA dá uma única regra: "The only direction to students when answering questions or describing algorithms written in pseudo-code is that their code is clear, consistent and unambiguous." [24]
+
+**Onde é usado:** provas e livros didáticos. "The following information sets out how pseudocode will appear within the examined components and is provided to allow you to give learners familiarity before the exam." [15] O livro CLRS "has now officially sold over 1 million copies worldwide." [13]
+
+**Limites:** uma notação não pode ser executada nem verificada por uma ferramenta, então um erro nela só aparece quando um leitor o encontra. Cada banca fixa seu estilo para suas próprias provas: "Students do not have to use this style of pseudo-code in their own work or written assessments, although they are free to do so." [24] As duas bancas diferem: a AQA escreve comentários com "#" [24], e a Cambridge diz "Comments are preceded by two forward slashes //." [15]
+
+**Bom para:** descrever um algoritmo no estilo que uma banca de exame ou um livro fixa, nas palavras da banca "clear, consistent and unambiguous" [24]. Nossa leitura: serve para ser lido e corrigido por pessoas, não para ser executado. Guia: [Ensino de programação para iniciantes](../../docs/which-language.md#teaching-first-programming).
+
+| # | Campo | Resposta |
+|---|---|---|
+| 1 | Identidade | Criador, ano da primeira versão, versão, licença e padrão: não declarados pelas fontes oficiais; não existe um único pseudocódigo. Os guias são de bancas de exame. Licença dos guias: "It is not confidential and can be freely shared with students." [24] Cambridge: "Registered centres are permitted to copy material from this booklet for their own internal use." [15] |
+| 2 | Nível de abstração | Não se aplica: uma notação não tem significado definido, então os quatro testes (armazenamento, unidades inteiras, separação entre expressão e instrução, leis algébricas) não são declarados pelas fontes oficiais. Uma forma escrita para a atribuição é dada: "Variable assignment" com a forma "Identifier <- Exp" (uma seta para a esquerda no guia) [24]. |
+| 3 | Paradigmas, execução, tipagem | Não se aplica: uma notação não é executada, então execução, verificação, robustez da tipagem e inferência não são declaradas pelas fontes oficiais. O guia da AQA diz o que uma expressão representa: "IntExp, RealExp, BoolExp, CharExp and StringExp mean any expression which can be evaluated to an integer, real, Boolean (False or True), character or string respectively." [24] |
+| 5 | Onde é usada e por quê | "The pseudo-code is described in this resource to help students prepare for their AQA GCSE Computer Science exam (8525/1)." [24] Ver "Onde é usado" acima. |
+| 7 | Ecossistema | Não se aplica: não há gerenciador de pacotes nem biblioteca padrão. Cada banca mantém seu guia: "This resource may be updated as required and the latest version will always be available on our website." [24] |
+| 8 | Valor didático | Nossa leitura: o estudante vê que os mesmos passos podem ser escritos em mais de um estilo fixo [24] [15], e que um estilo é uma convenção de uma banca ou de um livro, não o significado dos passos. |
+| 9 | Hello World | Implementações: [portugol/](portugol/), [pseint/](pseint/) e [clrs/](clrs/) (ver Implementações). |
+
+| Pergunta | Resposta |
+|---|---|
+| E1 Localidade | Não se aplica: uma notação não pode ser alterada e executada, então nenhuma mudança pode ser testada. |
+| E2 Extensão | Não se aplica: nenhum código é verificado ou compilado. |
+| E3 Modelagem de domínio | Não se aplica: não há verificador. O sumário da Cambridge lista um capítulo "4 User-defined data types" [15]; o texto dele não foi lido. |
+| E4 Ocultação de informação | Não se aplica: não há módulos com significado definido. O sumário da Cambridge lista procedimentos, funções e programação orientada a objetos [15]; os capítulos não foram lidos. |
+| E5 Notação | Os guias fixam um estilo escrito: "Keywords are in upper-case, e.g. IF, REPEAT, PROCEDURE." [15] "Lines are indented (usually by three spaces) to indicate that they are contained within a statement in a previous line." [15] Indexação de arrays: "Exam paper questions will assume that indexing for arrays and strings starts at 0 unless specifically stated otherwise." [24] |
+| E6 Concorrência | Não se aplica: uma notação não tem runtime. |
+| E7a Crescimento: vocabulário | Não se aplica: nenhum operador, genérico ou tipo de valor é definido para o pseudocódigo como um todo. |
+| E7b Crescimento: regras de significado | Não se aplica: não há macros. O guia da Cambridge define uma convenção tipográfica para o próprio texto: "Meta-variables – symbols in the pseudocode that should be substituted by other symbols are enclosed in angled brackets < > (as in Backus-Naur Form)." [15] |
+| E8 Preço e válvulas de escape | Não se aplica: nada é executado, então não há custo de execução nem saída de emergência. |
+
+**Escala de evidência:** dois guias de bancas de exame e uma entrevista de
+notícia, lidos em 2026-12-04. Foram lidas apenas as páginas 1-3 do guia da AQA
+de 15 páginas e as páginas 1-6 do guia da Cambridge (capa, sumário, capítulo
+1). Todas as 25 células de conceitos são "não declarado pelas fontes oficiais"
+porque uma notação não tem significado definido.
+
+**Percepções**
+
+1. "Students do not have to use this style of pseudo-code in their own work or written assessments, although they are free to do so." [24]
+   Nossa leitura: uma banca fixa um estilo apenas para suas próprias provas.
+2. "Comments are preceded by two forward slashes //." [15]
+   Nossa leitura: a AQA escreve comentários com "#" [24], então duas bancas dão duas grafias para a mesma ideia.
+3. "Meta-variables – symbols in the pseudocode that should be substituted by other symbols are enclosed in angled brackets < > (as in Backus-Naur Form)." [15]
+   Nossa leitura: o que o guia da Cambridge define é tipografia para seus leitores, não um significado para os passos.
+
+**Use quando / evite quando:** use para descrever um algoritmo a um leitor
+em um estilo que uma banca ou um livro fixa: "clear, consistent and unambiguous"
+[24]. As fontes não declaram nenhum não-objetivo. Nossa leitura: evite quando o
+resultado precisar ser executado ou verificado por uma ferramenta, porque os
+guias lidos não definem nenhum runtime.
 
 ## Fontes
 1. da Silva, E. P.; Caceffo, R. E.; de Azevedo, R. J. "Análise dos Tópicos Mais Abordados em Disciplinas de Introdução à Programação em Universidades Federais Brasileiras". EDUCOMP 2022. SBC OpenLib. <https://sol.sbc.org.br/index.php/educomp/article/download/19196/19025> (acessado em 2026-11-02)

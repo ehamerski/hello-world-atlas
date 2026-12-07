@@ -12,6 +12,17 @@ page shows how to get a terminal that can run them, and what the scripts do.
   the repository, so the example is in `languages/<language>/<category>/`
   inside the unzipped folder, next to the shared `scripts/common.sh`.
 - **Everything:** clone the repository with Git.
+- **Nothing installed:** open the repository in
+  [GitHub Codespaces](https://codespaces.new/ehamerski/hello-world-atlas), a
+  development environment that runs in your browser. Every GitHub personal
+  account has a free monthly quota of Codespaces compute time and storage;
+  what you use comes from your own quota, not from this repository
+  ([GitHub Docs: About billing for GitHub Codespaces](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces),
+  read 2026-11-27). The link follows GitHub's
+  [quick-creation link format](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces).
+- **One language, in the browser:** for some languages, the language's own project runs
+  a playground in the browser. The language page lists it under **Run it
+  online** when there is one.
 
 ## 2. Open a terminal that runs `sh` scripts
 The scripts are POSIX `sh` scripts ([CONTRIBUTING.md](../CONTRIBUTING.md#script-contract)).
@@ -104,7 +115,23 @@ The three `mobile` examples ([`kotlin/mobile-android`](../languages/kotlin/mobil
 
 On what has actually been run where, read [Platform support](platform-support.md).
 
-## 6. Where to go next
+## 6. Choose a learning path
+Pick what you want to learn, read the three implementations in the order
+shown, then open the comparison. The order comes from the
+[guided path through the walkthroughs](comparisons.md#a-guided-path-through-the-walkthroughs);
+it is this repository's suggestion, not a standard curriculum.
+
+| You want to learn | Read these three, in this order | Then compare |
+|---|---|---|
+| Scripting, with no build step | [`python/cli`](../languages/python/cli/README.md#step-by-step-walkthrough), [`ruby/cli`](../languages/ruby/cli/README.md#step-by-step-walkthrough), [`lua/cli`](../languages/lua/cli/README.md#step-by-step-walkthrough) | [the cli programs](comparisons.md#the-cli-hello-world-in-every-language) |
+| Compiled languages and the machine | [`c/cli`](../languages/c/cli/README.md#step-by-step-walkthrough), [`cpp/cli`](../languages/cpp/cli/README.md#step-by-step-walkthrough), [`assembly/cli`](../languages/assembly/cli/README.md#step-by-step-walkthrough) | [from source to running program](comparisons.md#from-source-to-running-program) |
+| Object orientation | [`simula/cli`](../languages/simula/cli/README.md#step-by-step-walkthrough), [`smalltalk/cli`](../languages/smalltalk/cli/README.md#step-by-step-walkthrough), [`swift/cli`](../languages/swift/cli/README.md#step-by-step-walkthrough) | [where object orientation came from](paradigms.md#where-object-orientation-came-from) |
+| The functional paradigm | [`haskell/cli`](../languages/haskell/cli/README.md#step-by-step-walkthrough), [`lisp/cli`](../languages/lisp/cli/README.md#step-by-step-walkthrough), [`ocaml/cli`](../languages/ocaml/cli/README.md#step-by-step-walkthrough) | [functional](paradigms.md#functional) |
+| Languages on one virtual machine | [`java/cli`](../languages/java/cli/README.md#step-by-step-walkthrough), [`kotlin/cli`](../languages/kotlin/cli/README.md#step-by-step-walkthrough), [`scala/cli`](../languages/scala/cli/README.md#step-by-step-walkthrough) | [what the cli programs have in common](comparisons.md#what-the-cli-programs-have-in-common-and-where-they-differ) |
+| Concurrent processes | [`erlang/cli`](../languages/erlang/cli/README.md#step-by-step-walkthrough), [`elixir/cli`](../languages/elixir/cli/README.md#step-by-step-walkthrough), [`go/cli`](../languages/go/cli/README.md#step-by-step-walkthrough) | [concurrent](paradigms.md#concurrent-processes-messages-and-the-actor-model) |
+| A server or a window | [`python/web`](../languages/python/web/README.md#step-by-step-walkthrough), [`python/desktop`](../languages/python/desktop/README.md#step-by-step-walkthrough), [`java/web-react`](../languages/java/web-react/README.md#step-by-step-walkthrough) | [web](comparisons.md#web-one-page-twenty-six-servers) and [desktop](comparisons.md#desktop-one-label-twenty-windows) |
+
+## 7. Where to go next
 - New to programming? Follow the
   [guided path through the walkthroughs](comparisons.md#a-guided-path-through-the-walkthroughs).
 - Curious about the ideas behind the languages? Read the

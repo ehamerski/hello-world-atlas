@@ -48,24 +48,44 @@ const short = (r: (typeof rows)[number]) => (r.label === 'cli' ? r.language : `$
 ---
 
 <StarlightPage frontmatter={{ title: ui['facts.title'], description: ui['facts.description'] }}
-  headings={[{ depth: 2, slug: 'method', text: ui['facts.method'] }, { depth: 2, slug: 'machine', text: ui['facts.machine'] }]} lang={translated ? tag : 'en'}>
+  headings={[{ depth: 2, slug: 'measurements', text: ui['facts.measurements'] }, { depth: 2, slug: 'method', text: ui['facts.method'] }, { depth: 2, slug: 'machine', text: ui['facts.machine'] }]} lang={translated ? tag : 'en'}>
+  <div class="page-wide" hidden></div>
   {!translated && <FallbackContentNotice />}
   <p set:html={inline(format(ui['facts.intro'], { date: facts.measuredOn }))} />
 
-  <h2 id="method">{ui['facts.method']}</h2>
-  <p set:html={inline(ui['facts.methodScript'])} />
-  <ul>
-    {['Lines', 'Files', 'Deps', 'Steps', 'Build', 'Time'].map((k) => <li set:html={inline(format(ui[`facts.method${k}`], { runs: facts.runs }))} />)}
-  </ul>
-
-  <h2 id="machine">{ui['facts.machine']}</h2>
-  <dl class="machine">
-    <dt>{ui['facts.os']}</dt><dd>{facts.machine.os}</dd>
-    <dt>{ui['facts.cpu']}</dt><dd>{facts.machine.cpu}</dd>
-    <dt>{ui['facts.memory']}</dt><dd>{facts.machine.memory}</dd>
-    <dt>{ui['facts.node']}</dt><dd>{facts.machine.node}</dd>
-  </dl>
-  <p>{format(ui['facts.measuredOn'], { date: facts.measuredOn })}</p>
+  <h2 id="measurements">{ui['facts.measurements']}</h2>
+  <div class="table-scroll not-content">
+    <table class="data-table stack-table" role="table">
+      <caption class="academic-caption">{ui['caption.table']} 1. {ui['facts.title']}</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">{ui['facts.implementation']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.codeLines']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.commentLines']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.files']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.deps']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.steps']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.output']}</th>
+          <th scope="col" class="num" role="columnheader">{ui['facts.time']}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rows.map((r) => (
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href={r.url}>{r.language} · {r.label}</a></th>
+            <td class="num" role="cell" data-label={ui['facts.codeLines']}>{num(r.f.codeLines)}</td>
+            <td class="num" role="cell" data-label={ui['facts.commentLines']}>{num(r.f.commentLines)}</td>
+            <td class="num" role="cell" data-label={ui['facts.files']}>{num(r.f.files)}</td>
+            <td class="num" role="cell" data-label={ui['facts.deps']}>{num(r.f.deps)}</td>
+            <td class="num" role="cell" data-label={ui['facts.steps']}>{num(r.f.steps)}</td>
+            <td class="num" role="cell" data-label={ui['facts.output']}>{r.f.buildBytes == null ? '–' : format(ui['facts.kib'], { v: nf.format(Math.round(r.f.buildBytes / 1024)) })}</td>
+            <td class="num" role="cell" data-label={ui['facts.time']}>{r.f.runMs == null ? '–' : format(ui['facts.ms'], { v: num(r.f.runMs) })}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><small>– = {ui['facts.notMeasured']}</small></p>
 
   <figure class="figure not-content">
     <figcaption id="fig-lines">{ui['caption.figure']} 1. {ui['facts.chartLines']}</figcaption>
@@ -108,36 +128,18 @@ const short = (r: (typeof rows)[number]) => (r.label === 'cli' ? r.language : `$
     </figure>
   )}
 
-  <div class="table-scroll not-content">
-    <table class="data-table">
-      <caption class="academic-caption">{ui['caption.table']} 1. {ui['facts.title']}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{ui['facts.implementation']}</th>
-          <th scope="col" class="num">{ui['facts.codeLines']}</th>
-          <th scope="col" class="num">{ui['facts.commentLines']}</th>
-          <th scope="col" class="num">{ui['facts.files']}</th>
-          <th scope="col" class="num">{ui['facts.deps']}</th>
-          <th scope="col" class="num">{ui['facts.steps']}</th>
-          <th scope="col" class="num">{ui['facts.output']}</th>
-          <th scope="col" class="num">{ui['facts.time']}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr>
-            <th scope="row"><a href={r.url}>{r.language} · {r.label}</a></th>
-            <td class="num">{num(r.f.codeLines)}</td>
-            <td class="num">{num(r.f.commentLines)}</td>
-            <td class="num">{num(r.f.files)}</td>
-            <td class="num">{num(r.f.deps)}</td>
-            <td class="num">{num(r.f.steps)}</td>
-            <td class="num">{r.f.buildBytes == null ? '–' : format(ui['facts.kib'], { v: nf.format(Math.round(r.f.buildBytes / 1024)) })}</td>
-            <td class="num">{r.f.runMs == null ? '–' : format(ui['facts.ms'], { v: num(r.f.runMs) })}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p><small>– = {ui['facts.notMeasured']}</small></p>
+  <h2 id="method">{ui['facts.method']}</h2>
+  <p set:html={inline(ui['facts.methodScript'])} />
+  <ul>
+    {['Lines', 'Files', 'Deps', 'Steps', 'Build', 'Time'].map((k) => <li set:html={inline(format(ui[`facts.method${k}`], { runs: facts.runs }))} />)}
+  </ul>
+
+  <h2 id="machine">{ui['facts.machine']}</h2>
+  <dl class="machine">
+    <dt>{ui['facts.os']}</dt><dd>{facts.machine.os}</dd>
+    <dt>{ui['facts.cpu']}</dt><dd>{facts.machine.cpu}</dd>
+    <dt>{ui['facts.memory']}</dt><dd>{facts.machine.memory}</dd>
+    <dt>{ui['facts.node']}</dt><dd>{facts.machine.node}</dd>
+  </dl>
+  <p>{format(ui['facts.measuredOn'], { date: facts.measuredOn })}</p>
 </StarlightPage>

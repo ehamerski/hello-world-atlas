@@ -1,0 +1,11 @@
+source: languages/ocaml/meta.yml
+source_sha: a8883890fd4ddaa2a1a468d444c3cfade5ed0ec7
+year_note: "o Caml V3.1 foi distribuído a partir de 1987; o Objective Caml foi lançado em 1996; o nome oficial passou a ser OCaml em 2011"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "Os programas em OCaml quase não declaram seus tipos em lugar nenhum, e o compilador ainda assim conhece cada um deles."
+  dictionary:
+    - term: "OCaml"
+      definition: "uma linguagem cujo compilador discute com você sobre tipos para que mais ninguém precise fazê-lo depois."

@@ -61,6 +61,13 @@ Layout reference: the folders are created by `flutter create`, which the
 The [Flutter architectural overview](https://docs.flutter.dev/resources/architectural-overview) [3]
 explains how the app code in `lib/` is organized.
 
+The binary `android/gradle/wrapper/gradle-wrapper.jar` is the Gradle wrapper
+that Gradle's own release gives to a project. Its SHA-256 digest
+(`621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8`) is the
+one that [Gradle's release checksums page](https://gradle.org/release-checksums/)
+lists as "Wrapper JAR" for Gradle 9.9.1, 9.9.2 and 9.9.3 (read 2026-12-07).
+`gradle-wrapper.properties` also pins the distribution with `distributionSha256Sum`.
+
 ## Step-by-step walkthrough
 1. `pubspec.yaml` names the app `hello_flutter`, and its only dependency is the
    Flutter SDK itself. Dart packages from pub.dev are not needed for this
@@ -94,8 +101,8 @@ physical device [6][7].
 |---|---|---|
 | macOS Intel (Android emulator, x86_64) | ✅ verified (2026-11-12) | `install.sh`, `build.sh` and `run.sh --verify` were run on the dev machine (macOS 26, Flutter 3.47.9, Android API 36 emulator). The release build turns Impeller off; see the Android run notes below. |
 | macOS Apple Silicon | ⚠️ not verified | `install.sh` pins the Intel archive only. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | No Flutter or Android setup was run on Linux. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Install Flutter and the Android SDK by hand, then run `./build.sh`. |
+| Linux (Debian/Ubuntu) | ⚠️ not verified | No Flutter or Android setup was run on Linux. Install Flutter by downloading the SDK bundle, extracting it and adding it to `PATH` [1], and install a JDK and the Android SDK; then run `./run.sh`. The scripts and Flutter commands are the same as on macOS. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Install Flutter and the Android SDK by hand, then run `./build.sh`. Install Flutter by downloading the SDK bundle, extracting it and adding it to `PATH` [1], and install a JDK and the Android SDK; then run `./run.sh` in Git Bash or WSL. |
 | iOS (Simulator) | ⚠️ not verified | Not built or run on the dev machine: `build.sh` and `run.sh` build and start the Android app only. The `ios/` folder is the Xcode project that `flutter create` generated. |
 
 **Android run notes (dev machine):** `flutter build apk --release` built the

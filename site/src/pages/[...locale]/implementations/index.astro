@@ -1,0 +1,272 @@
+---
+// site/src/pages/[...locale]/implementations/index.astro - the matrix of
+// every language (rows) by category (columns). A cell links to the
+// implementation and shows its status as an icon; a legend above the table
+// names each icon, and each icon has a text alternative (WCAG 2.2, 1.1.1)
+// and a shape of its own, so no meaning rests on colour alone (1.4.1). A name search and filters by category, status and
+// paradigm narrow the rows; the choice is kept in the address, so a view can
+// be shared. The data is the same as for the Languages page
+// (src/generated/languages.json, written by scripts/generate.mjs) and the
+// search rule is the one in src/scripts/language-finder.ts.
+// Without JavaScript the whole table stays visible and readable.
+// [...locale] makes one page per locale: /implementations/ for English and
+// /<dir>/implementations/ for the others.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import FallbackContentNotice from '@astrojs/starlight/components/FallbackContentNotice.astro';
+import { LOCALES, ROOT_LOCALE, format } from '../../../../i18n.mjs';
+import languagesByLocale from '../../../generated/languages.json';
+import uiByLocale from '../../../generated/ui.json';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { locale: l.dir || undefined }, props: { tag: l.tag } }));
+}
+
+const { tag } = Astro.props;
+const languages = languagesByLocale[tag as keyof typeof languagesByLocale];
+const { strings: ui, translated } = uiByLocale[tag as keyof typeof uiByLocale];
+// A label the locale has not translated yet is still English: mark it so a
+// screen reader reads it as English (WCAG 3.1.2).
+const english = uiByLocale[ROOT_LOCALE.tag as keyof typeof uiByLocale].strings;
+const langOf = (key: string) => (tag !== ROOT_LOCALE.tag && translated && ui[key] === english[key] ? 'en' : undefined);
+
+// Columns and status filter in a fixed order, as in the README tables.
+const KINDS = ['cli', 'desktop', 'web', 'web-frontend', 'mobile'];
+const STATUSES = ['verified', 'compromise', 'not-verified', 'documented'];
+const kindLabel = (k: string) => ui[`cards.kind.${k}`];
+const statusLabel = (s: string) => ui[`status.${s}`];
+// A status string is "icon words" (for example "✅ verified").
+const statusIcon = (s: string) => statusLabel(s).split(' ')[0];
+const statusWords = (s: string) => statusLabel(s).split(' ').slice(1).join(' ');
+const statusesUsed = STATUSES.filter((s) => languages.some((l) => l.cells.some((c) => c.status === s)));
+const paradigms = [...new Set(languages.flatMap((l) => l.paradigms))].sort((a, b) => a.localeCompare(b, 'en'));
+const total = languages.reduce((n, l) => n + l.cells.length, 0);
+
+// What the script needs: the data (without the links) and the labels.
+const data = {
+  rows: languages.map((l) => ({
+    slug: l.slug, name: l.name, otherNames: l.otherNames, paradigms: l.paradigms,
+    kinds: [...new Set(l.cells.map((c) => c.kind))], statuses: [...new Set(l.cells.map((c) => c.status))],
+    count: l.cells.length,
+  })),
+  total,
+  ui: Object.fromEntries(['shown', 'empty', 'emptySearch', 'alsoCalled', 'searchChip', 'remove', 'copied', 'copyFailed']
+    .map((k) => [k, ui[`matrix.${k}`] ?? ui[`cards.${k}`]])),
+  legend: { kind: ui['matrix.hasKind'], status: ui['matrix.status'], paradigm: ui['cards.paradigm'] },
+  labels: {
+    kind: Object.fromEntries(KINDS.map((k) => [k, kindLabel(k)])),
+    status: Object.fromEntries(statusesUsed.map((s) => [s, statusLabel(s)])),
+    paradigm: Object.fromEntries(paradigms.map((p) => [p, p])),
+  },
+};
+---
+
+<StarlightPage frontmatter={{ title: ui['matrix.title'], description: ui['matrix.description'], tableOfContents: false }} lang={translated ? tag : 'en'}>
+  <div class="page-wide" hidden></div>
+  {!translated && <FallbackContentNotice />}
+  <p>{format(ui['matrix.intro'], { languages: languages.length, total })}</p>
+  <p><a href={Astro.url.pathname.replace(/implementations\/$/, 'languages/')}>{ui['matrix.languagesLink']}</a></p>
+
+  {/* Shown by the script: without JavaScript the table has no controls. */}
+  <div class="filters not-content" id="matrix-controls" lang={langOf('matrix.search')} hidden>
+    <div class="finder-row">
+      <div class="finder-field">
+        <label for="matrix-q">{ui['matrix.search']}</label>
+        <input type="search" id="matrix-q" size="24" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+    <details class="finder-filters">
+      <summary>{ui['cards.filters']}</summary>
+      <p>{ui['matrix.filtersIntro']}</p>
+      <div class="finder-groups">
+        <fieldset>
+          <legend>{ui['matrix.hasKind']}</legend>
+          {KINDS.map((k) => <label><input type="checkbox" name="kind" value={k} /> {kindLabel(k)}</label>)}
+        </fieldset>
+        <fieldset>
+          <legend>{ui['matrix.status']}</legend>
+          {statusesUsed.map((s) => <label><input type="checkbox" name="status" value={s} /> {statusLabel(s)}</label>)}
+        </fieldset>
+        <fieldset>
+          <legend>{ui['cards.paradigm']}</legend>
+          {paradigms.map((p) => <label><input type="checkbox" name="paradigm" value={p} /> {p}</label>)}
+        </fieldset>
+      </div>
+    </details>
+    <div class="finder-applied" id="matrix-applied" hidden>
+      <span id="matrix-applied-label">{ui['cards.applied']}:</span>
+      <ul aria-labelledby="matrix-applied-label" id="matrix-chips"></ul>
+      <button type="button" class="matrix-clear">{ui['cards.clear']}</button>
+    </div>
+    <p class="finder-copy">
+      <button type="button" id="matrix-copy">{ui['cards.copy']}</button>
+      <span id="matrix-copied" role="status"></span>
+    </p>
+  </div>
+  <p id="matrix-count" role="status" lang={langOf('matrix.shown')}></p>
+  <p class="finder-empty" id="matrix-empty" lang={langOf('matrix.empty')} hidden>
+    <span id="matrix-empty-text"></span>
+    <button type="button" class="matrix-clear">{ui['cards.clear']}</button>
+  </p>
+
+  <div class="matrix-legend" lang={langOf('matrix.legend')}>
+    <span id="matrix-legend-label">{ui['matrix.legend']}</span>
+    <ul aria-labelledby="matrix-legend-label">
+      {statusesUsed.map((s) => <li lang={langOf('status.verified')}>{statusLabel(s)}</li>)}
+    </ul>
+  </div>
+
+  <div class="finder-table matrix" id="matrix-box" role="region" aria-labelledby="matrix-caption" tabindex="0">
+    <table class="stack-table" role="table">
+      <caption id="matrix-caption" lang={langOf('matrix.caption')}>{ui['matrix.caption']}</caption>
+      <thead lang={langOf('cards.col.language')} role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">{ui['cards.col.language']}</th>
+          {KINDS.map((k) => <th scope="col" role="columnheader">{kindLabel(k)}</th>)}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {languages.map((l) => (
+          <tr data-slug={l.slug} role="row">
+            <th scope="row" role="rowheader" class="stack-title"><a href={l.url}>{l.name}</a> <span class="finder-via" lang={langOf('cards.alsoCalled')} hidden></span></th>
+            {KINDS.map((k) => {
+              const cells = l.cells.filter((c) => c.kind === k);
+              return (
+                <td role="cell" data-label={kindLabel(k)} lang={langOf('status.verified')}>
+                  {cells.length === 0
+                    ? <><span aria-hidden="true">–</span><span class="sr-only">{ui['matrix.none']}</span></>
+                    : cells.map((c) => (
+                      <a class="matrix-cell" href={c.url} title={`${statusWords(c.status)} · ${c.toolchain}`}>{c.label !== k && <span class="matrix-label">{c.label}:</span>}<span class="matrix-status" aria-hidden="true">{statusIcon(c.status)}</span><span class="sr-only">{statusWords(c.status)}</span></a>
+                    ))}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <script type="application/json" id="matrix-data" set:html={JSON.stringify(data)} />
+</StarlightPage>
+
+
+
+<script>
+  // Wires the controls to the rows. The state lives in the address
+  // (?q=…&kind=cli,web&status=verified&paradigm=functional).
+  import { search } from '../../../scripts/language-finder.ts';
+
+  const KEYS = ['kind', 'status', 'paradigm'] as const;
+  type Key = (typeof KEYS)[number];
+  type Row = { slug: string; name: string; otherNames: string[]; paradigms: string[]; kinds: string[]; statuses: string[]; count: number };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const data = JSON.parse($('matrix-data').textContent!);
+  const rows: Row[] = data.rows;
+  const fill = (text: string, values: Record<string, string | number>) =>
+    text.replace(/\{(\w+)\}/g, (all, k) => (k in values ? String(values[k]) : all));
+
+  const q = $<HTMLInputElement>('matrix-q');
+  const chips = $('matrix-chips');
+  const trs = new Map([...document.querySelectorAll<HTMLElement>('#matrix-box tbody tr')].map((e) => [e.dataset.slug!, e]));
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('#matrix-controls input[type=checkbox]')];
+
+  let state = { q: '', kind: [] as string[], status: [] as string[], paradigm: [] as string[] };
+  const field: Record<Key, (r: Row) => string[]> = { kind: (r) => r.kinds, status: (r) => r.statuses, paradigm: (r) => r.paradigms };
+  // Values of one filter combine with OR, different filters with AND.
+  const shows = (r: Row) => !!search({ ...r, year: null, implementations: r.count, translated: true }, state.q)
+    && KEYS.every((k) => state[k].length === 0 || field[k](r).some((v) => state[k].includes(v)));
+
+  function fromQuery() {
+    const params = new URLSearchParams(location.search);
+    state.q = params.get('q') ?? '';
+    for (const k of KEYS) {
+      const known = new Set(Object.keys(data.labels[k]));
+      state[k] = (params.get(k) ?? '').split(',').filter((v) => known.has(v));
+    }
+  }
+  function toQuery() {
+    const params = new URLSearchParams();
+    if (state.q.trim()) params.set('q', state.q.trim());
+    for (const k of KEYS) if (state[k].length) params.set(k, state[k].join(','));
+    const s = params.toString();
+    return s ? `?${s}` : '';
+  }
+  function showState() {
+    q.value = state.q;
+    for (const b of boxes) b.checked = state[b.name as Key].includes(b.value);
+    if (KEYS.some((k) => state[k].length)) document.querySelector('.finder-filters')!.setAttribute('open', '');
+  }
+  function readState() {
+    state = { q: q.value, kind: [], status: [], paradigm: [] };
+    for (const b of boxes) if (b.checked) state[b.name as Key].push(b.value);
+  }
+
+  let announce: number | undefined;
+  function update(delayStatus = false) {
+    const shown = rows.filter(shows);
+    for (const r of rows) {
+      const tr = trs.get(r.slug)!;
+      tr.hidden = !shown.includes(r);
+      const via = search({ ...r, year: null, implementations: r.count, translated: true }, state.q)?.via;
+      const note = tr.querySelector<HTMLElement>('.finder-via')!;
+      note.hidden = !via;
+      note.textContent = via ? `(${fill(data.ui.alsoCalled, { name: via })})` : '';
+    }
+    $('matrix-box').hidden = shown.length === 0;
+
+    chips.replaceChildren();
+    const chip = (text: string, remove: () => void, key: string) => {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.key = key;
+      button.innerHTML = '<span></span><span class="sr-only"></span> <span aria-hidden="true">×</span>';
+      button.children[0].textContent = text;
+      button.children[1].textContent = ` (${data.ui.remove})`;
+      button.addEventListener('click', () => {
+        const next = (li.nextElementSibling ?? li.previousElementSibling)?.querySelector('button')?.dataset.key;
+        remove(); showState(); update();
+        (chips.querySelector<HTMLElement>(`[data-key="${next}"]`) ?? q).focus();
+      });
+      li.append(button);
+      chips.append(li);
+    };
+    if (state.q.trim()) chip(`${data.ui.searchChip}: "${state.q.trim()}"`, () => { state.q = ''; }, 'q');
+    for (const k of KEYS) for (const v of state[k]) {
+      chip(`${data.legend[k]}: ${data.labels[k][v]}`, () => { state[k] = state[k].filter((x) => x !== v); }, `${k}:${v}`);
+    }
+    $('matrix-applied').hidden = chips.children.length === 0;
+
+    $('matrix-empty').hidden = shown.length > 0;
+    $('matrix-empty-text').textContent = state.q.trim() ? fill(data.ui.emptySearch, { q: state.q.trim() }) : data.ui.empty;
+
+    // The result line is a status message (WCAG 2.2, 4.1.3): while typing,
+    // it is updated only once the typing stops.
+    const text = fill(data.ui.shown, { shown: shown.length, total: rows.length });
+    clearTimeout(announce);
+    if (delayStatus) announce = window.setTimeout(() => { $('matrix-count').textContent = text; }, 600);
+    else $('matrix-count').textContent = text;
+    history.replaceState(null, '', location.pathname + toQuery() + location.hash);
+  }
+
+  q.addEventListener('input', () => { readState(); update(true); });
+  for (const b of boxes) b.addEventListener('change', () => { readState(); update(); });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.matrix-clear')) {
+    button.addEventListener('click', () => {
+      state = { q: '', kind: [], status: [], paradigm: [] };
+      showState(); update(); q.focus();
+    });
+  }
+  $('matrix-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $('matrix-copied').textContent = data.ui.copied;
+    } catch {
+      $('matrix-copied').textContent = data.ui.copyFailed;
+    }
+  });
+
+  $('matrix-controls').hidden = false;
+  fromQuery();
+  showState();
+  update();
+</script>

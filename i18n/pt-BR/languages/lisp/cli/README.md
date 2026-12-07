@@ -1,6 +1,6 @@
 ---
 source: languages/lisp/cli/README.md
-source_sha: 146a24e2772a354933b4038ba465cd83ea42dc12
+source_sha: 6bfeeced80f974afb29d5d16c24d81782c0b3e79
 ---
 # Common Lisp · cli: Hello, World!
 
@@ -200,7 +200,7 @@ Abra [`hello.lisp`](hello.lisp) ao lado desta lista.
 |---|---|---|
 | macOS Intel | ✅ verificado (2026-11-01) | SBCL 2.6.10 do Homebrew, compilado a partir do código-fonte (sem bottle para Intel; compila com `ecl`) [4]. |
 | macOS Apple Silicon | ⚠️ não verificado | `brew install sbcl` instala um bottle pré-compilado [4]. Mesmos comandos. |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o `sbcl` com o apt quando ele não existe. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o `sbcl` com o apt quando ele não existe. Para instalá-lo manualmente, execute `sudo apt-get install sbcl` [15]. |
 | Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` exige o MSYS2 em `C:\msys64` e instala o pacote UCRT64 `sbcl` com o `pacman` quando o `sbcl` não existe. O WSL não foi verificado; ele se comporta como o Linux. |
 
 ## Saída esperada

@@ -376,3 +376,53 @@ terms:
     definition: Said of a framework that covers every layer of a web application, from the database to the HTML.
     do_not_translate: true
     translations: { pt-BR: full-stack }
+
+  - term: agent
+    definition: A program in which a language model chooses and runs steps, such as reading files and running commands, to reach a goal.
+    do_not_translate: false
+    translations: { pt-BR: agente }
+
+  - term: coding agent
+    definition: An agent that reads, edits and runs code in a project on behalf of a person.
+    do_not_translate: false
+    translations: { pt-BR: agente de programação }
+
+  - term: subagent
+    definition: An agent that another agent starts for one task, with its own context.
+    do_not_translate: false
+    translations: { pt-BR: subagente }
+
+  - term: prompt
+    definition: The text given to a language model as instructions.
+    do_not_translate: true
+    translations: { pt-BR: prompt }
+
+  - term: spec
+    definition: The written description of what is wanted, with a "done when" condition, that starts the agentic method.
+    do_not_translate: false
+    translations: { pt-BR: especificação }
+
+  - term: gate
+    definition: The point at which a person checks the output of one step and approves it before the next step starts.
+    do_not_translate: false
+    translations: { pt-BR: ponto de aprovação }
+
+  - term: skill
+    definition: A folder of instructions and files that an agent loads when a task needs them (Agent Skills format).
+    do_not_translate: true
+    translations: { pt-BR: skill }
+
+  - term: hook
+    definition: A command that a tool runs automatically at a fixed point of its life cycle, for example before a tool call.
+    do_not_translate: true
+    translations: { pt-BR: hook }
+
+  - term: context window
+    definition: The amount of text a language model can take into account at one time.
+    do_not_translate: false
+    translations: { pt-BR: janela de contexto }
+
+  - term: orchestrator
+    definition: The agent or program that splits a goal into tasks and hands them to other agents.
+    do_not_translate: false
+    translations: { pt-BR: orquestrador }

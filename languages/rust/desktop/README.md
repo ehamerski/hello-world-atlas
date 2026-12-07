@@ -21,7 +21,7 @@ close the window.
 |---|---|---|
 | Rust 1.95 or newer (`rustc` + `cargo`) | Rust 1.98.1 (Homebrew) | builds the program; downloads eframe |
 | eframe (with egui) | 0.37.0 (published 2026-10-15) [6] | the GUI framework; downloaded by `cargo build`, not by `install.sh` |
-| Linux only: window-system libraries | not verified | X11/Wayland development packages (see Platform notes) |
+| Linux only: window-system libraries | not verified | X11/Wayland development packages (see Platform notes). |
 
 The minimum is higher than in [../cli](../cli/) (1.85): eframe 0.37.0
 declares `rust_version` 1.95 [6], and `Cargo.toml` repeats it. Rust 1.95.0
@@ -137,7 +137,7 @@ Open [`src/main.rs`](src/main.rs) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Rust 1.98.1, eframe 0.37.0, rendered with Metal through wgpu. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` with apt when any is missing, then runs the rustup installer when Rust 1.95 or newer is missing. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` with apt when any is missing, then runs the rustup installer when Rust 1.95 or newer is missing. To install Rust by hand, run `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` [20]; install the libraries above with `sudo apt-get install`; then run `./run.sh`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the `rustup` step failed because it needs `-y` when run without a terminal. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Rust: if Rust 1.95 or newer is missing it prints `winget install --id Rustlang.Rustup -e` [13] and stops. rustup needs the Visual Studio C++ Build Tools [14]. wgpu uses D3D12 or Vulkan [8]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
 
 **The rustup script is not digest-checked.** rustup publishes SHA-256

@@ -1,0 +1,11 @@
+source: languages/dbase/meta.yml
+source_sha: b6bfc36883fdfe59aed1e18937f69dd9d67f6c0a
+year_note: "dBASE II, o Vulcan de Wayne Ratliff rebatizado, apresentado pela Ashton-Tate em 1981; esta pasta tem como alvo o dialeto dBASE III Plus (software proprietário para DOS, não executado aqui)"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O dBASE lembra dos seus registros por você; só não conta como os encontrou."
+  dictionary:
+    - term: "dBASE"
+      definition: "um banco de dados que responde em um prompt de ponto, e um prompt que responde de volta em letras maiúsculas."

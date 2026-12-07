@@ -105,8 +105,8 @@ Layout reference: the repository convention in [CONTRIBUTING.md](../../../CONTRI
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-12) | Algol 68 Genie 3.13.4 built with Apple clang; `install.sh` (check, and a clean build into an empty prefix, about 1 minute 15 seconds), `run.sh`, and `run.sh --verify` run |
 | macOS Apple Silicon | ⚠️ not verified | the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the project says it develops Algol 68 Genie 3 on Debian GNU/Linux [2]; these scripts were not run there |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops on Windows. The project offers a prebuilt WIN64 binary for Windows 11 in a zip archive [2]; it was not tried |
+| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | The project says it develops Algol 68 Genie 3 on Debian GNU/Linux [2]. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops on Windows. The project offers a prebuilt WIN64 binary for Windows 11 in a zip archive [2]; it was not tried.To follow the Linux route use WSL: `./install.sh`, then `./run.sh` in Git Bash or WSL. |
 
 ## Expected output
 Run this command in this folder:

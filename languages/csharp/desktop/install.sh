@@ -106,7 +106,7 @@ else
 fi
 
 step "2/2 Download the Avalonia packages (dotnet restore)"
-explain "WHY: hello-desktop.csproj lists Avalonia 12.1.6 as PackageReference items;"
+explain "WHY: hello-desktop.csproj lists Avalonia 12.2.1 as PackageReference items;"
 explain "     restore downloads exactly those versions from NuGet. Already-downloaded"
 explain "     packages are reused, so a second run takes a few seconds."
 # restore writes obj/project.assets.json; if it is there, the packages are

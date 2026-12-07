@@ -1,0 +1,11 @@
+source: languages/eiffel/meta.yml
+source_sha: 3c44aa99c112487ebd45e8f4fbd25e2c3c6653f1
+year_note: "projetado em 1985; primeira implementação comercial lançada em 1986 (ECMA-367, 2006)"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "Os programas em Eiffel vêm com um contrato, e o compilador o lê antes de deixar o seu programa executar."
+  dictionary:
+    - term: "Eiffel"
+      definition: "uma linguagem em que seus métodos assinam um contrato antes de poderem executar."

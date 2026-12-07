@@ -72,7 +72,12 @@ The file lists 133 packages, counting those that ship with GHC, such as
 `base`. The freeze file pins `http2` 5.4.14 and `network` 3.2.14.0:
 `http2` 5.4.14 fixes
 [HSEC-2026-0015](https://osv.dev/vulnerability/HSEC-2026-0015), a missing
-validation of CONNECT requests, and needs `network` 3.2.12 or newer. One
+validation of CONNECT requests, and needs `network` 3.2.12 or newer. It also pins `crypton-x509` 1.11.1, which fixes
+[HSEC-2026-0019](https://osv.dev/vulnerability/HSEC-2026-0019) (signed-byte
+malleability in `decodeSignedObject`), and `unordered-containers` 0.2.21.1, which
+fixes [HSEC-2026-0018](https://osv.dev/vulnerability/HSEC-2026-0018) (`fromList`
+leaking elements between calls). The `index-state` line is 2026-12-07, because
+the solver cannot pick a release published after that date. One
 advisory cannot be fixed by any release:
 [HSEC-2023-0007](https://osv.dev/vulnerability/HSEC-2023-0007) covers
 `Numeric.readFloat` in every version of `base`. This program never calls
@@ -198,7 +203,7 @@ Open [`app/Main.hs`](app/Main.hs) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-01) | GHC 9.10.3, cabal-install 3.16.1.0, GHCup 0.2.6.2. The link step prints `ld: warning: -U option is redundant when using -undefined dynamic_lookup`; the build still succeeds and the server works. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; GHC has an AArch64 macOS build [18]. See the GHCup note on LLVM in [../cli](../cli/README.md#platform-notes). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs GHCup's bootstrap script from `get-ghcup.haskell.org` (non-interactive, without Stack) when `ghc` or `cabal` is missing. It installs GHC and Cabal into `~/.ghcup`. If another GHC version is found, it runs `ghcup install ghc 9.10.3 --set`. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs GHCup's bootstrap script from `get-ghcup.haskell.org` (non-interactive, without Stack) when `ghc` or `cabal` is missing. It installs GHC and Cabal into `~/.ghcup`. If another GHC version is found, it runs `ghcup install ghc 9.10.3 --set`. By hand: run the command on the GHCup install page [31], which downloads from `get-ghcup.haskell.org`. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install GHC or Cabal: if either is missing it prints GHCup's PowerShell command [4] and stops. If another GHC version is found, it runs `ghcup install ghc 9.10.3 --set`. WSL not verified; it behaves like Linux. |
 
 **GHCup's bootstrap script is not digest-checked.** GHCup's install page

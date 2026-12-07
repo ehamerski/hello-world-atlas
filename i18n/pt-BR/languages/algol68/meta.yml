@@ -1,0 +1,11 @@
+source: languages/algol68/meta.yml
+source_sha: 3c906dd6daa899f34b3f2ecbb13b717cc8552a4b
+year_note: "Report on the Algorithmic Language ALGOL 68 adotado pelo IFIP Working Group 2.1 em 1968-12-20 e publicado em 1969; o Revised Report foi aceito em 1973 e publicado em 1975"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "O ALGOL 68 fecha um `if` com `fi` e um `case` com `esac`, o mais perto que uma linguagem chega de escrever de trás para a frente de propósito."
+  dictionary:
+    - term: "fi"
+      definition: "o fim de um `if` no ALGOL 68, escrito do jeito que o `if` aparece visto do outro lado."

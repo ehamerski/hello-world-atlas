@@ -1,5 +1,5 @@
 source: languages/clojure/meta.yml
-source_sha: 325cda73d684118338bcf40d30ceeccacc9c1e71
+source_sha: 557d1b04213840fff59bc533519db69d20c2e238
 year_note: "Rich Hickey iniciou o trabalho em 2005; anunciado em 2007-10-17 como alfa; Clojure 1.0 lançado em maio de 2009"
 categories:
   - folder: "cli"

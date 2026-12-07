@@ -159,7 +159,7 @@ Open [`hello.hs`](hello.hs) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-01) | GHC 9.10.3, GHCup 0.2.6.2. GHC has an x86-64 macOS build [2]. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; GHC has an AArch64 macOS build [2]. GHCup notes: "On Darwin M1 you might also need a working llvm installed (e.g. via brew) and have the toolchain exposed in PATH" [13]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs GHCup's bootstrap script from `get-ghcup.haskell.org` (non-interactive, without Stack) when `ghc` is missing. It installs GHC and Cabal into `~/.ghcup`. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs GHCup's bootstrap script from `get-ghcup.haskell.org` (non-interactive, without Stack) when `ghc` is missing. It installs GHC and Cabal into `~/.ghcup`. By hand: run the command on the GHCup install page [4], which downloads from `get-ghcup.haskell.org`. |
 | Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install GHC: if `ghc` is missing it prints GHCup's PowerShell command [4] and stops. WSL not verified; it behaves like Linux. |
 
 **GHCup's bootstrap script is not digest-checked.** GHCup's install page

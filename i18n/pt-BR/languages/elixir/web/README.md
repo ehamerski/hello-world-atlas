@@ -1,6 +1,6 @@
 ---
 source: languages/elixir/web/README.md
-source_sha: 2d6afaaa9bdee25cbba68cbec588d9f9b5e8eea6
+source_sha: d89656ead4cf7134484740e399758d39794e9ef8
 ---
 # Elixir · web: Hello, World!
 
@@ -36,11 +36,11 @@ requisição.
 | Elixir e Mix | 1.20.5 (Homebrew), sobre Erlang/OTP 29.1.2 | compilam e executam o projeto; veja [../cli](../cli/README.md#prerequisites) |
 | Hex | 2.6.0 (instalado por `mix local.hex --force`) | o gerenciador de pacotes que baixa as bibliotecas |
 | Plug | 1.20.4 (fixada em `mix.lock`) | a especificação de plug e o `Plug.Router` |
-| Bandit | 1.14.1 (fixada em `mix.lock`) | o servidor HTTP |
+| Bandit | 1.15.0 (fixada em `mix.lock`) | o servidor HTTP |
 | curl | curl do sistema | apenas para `./run.sh --verify` e para testes manuais |
 
-O Plug 1.20.4 foi publicado no Hex em 2026-11-17 [2], e o Bandit 1.14.1 em
-2026-10-28 [4]. O Plug é licenciado sob Apache-2.0 [2] e o Bandit sob MIT [4].
+O Plug 1.20.4 foi publicado no Hex em 2026-11-17 [2], e o Bandit 1.15.0 em
+2026-11-17 [4]. O Plug é licenciado sob Apache-2.0 [2] e o Bandit sob MIT [4].
 O Plug e o Bandit precisam de mais seis pacotes, que o `mix.lock` também fixa:
 `hpax`, `mime`, `plug_crypto`, `telemetry`, `thousand_island` e `websock`.
 
@@ -204,10 +204,10 @@ Abra o [`lib/hello_web/application.ex`](lib/hello_web/application.ex) e o
 ## Notas por plataforma
 | Plataforma | Situação | Notas |
 |---|---|---|
-| macOS Intel | ✅ verificado (2026-11-04) | Elixir 1.20.5, Erlang/OTP 29.1.2, Hex 2.6.0. |
+| macOS Intel | ✅ verificado (2026-12-07) | Elixir 1.20.5, Erlang/OTP 29.1.2, Hex 2.6.0, Bandit 1.15.0. |
 | macOS Apple Silicon | ⚠️ não verificado | Mesmos comandos; o Homebrew instala bottles para o Elixir e o Erlang [../cli](../cli/README.md#platform-notes). |
-| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o Elixir com o script de instalação oficial quando ele não existe, como em [../cli](../cli/README.md#platform-notes). Em seguida, executa `mix local.hex --force` e `mix deps.get`. |
-| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` instala o Elixir com o script de instalação oficial quando ele não existe, como em [../cli](../cli/README.md#platform-notes). Em seguida, executa `mix local.hex --force` e `mix deps.get`. O WSL não foi verificado; ele se comporta como o Linux. |
+| Linux (Debian/Ubuntu) | ✅ verificado no CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). O `install.sh` instala o Elixir com o script de instalação oficial quando ele não existe, como em [../cli](../cli/README.md#platform-notes). Em seguida, executa `mix local.hex --force` e `mix deps.get`. Manualmente: `curl -fsSO https://elixir-lang.org/install.sh` e, em seguida, `sh install.sh elixir@1.20.5 otp@29.1` [15]. |
+| Windows (Git Bash / WSL) | ✅ verificado no CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. O `install.sh` instala o Elixir com o script de instalação oficial quando ele não existe, como em [../cli](../cli/README.md#platform-notes). Em seguida, executa `mix local.hex --force` e `mix deps.get`. O WSL não foi verificado; ele se comporta como o Linux. Manualmente, no PowerShell: `curl.exe -fsSO https://elixir-lang.org/install.bat` e, em seguida, `.\install.bat elixir@1.20.5 otp@29.1` [15]. |
 
 ## Saída esperada
 `./run.sh` (o servidor continua em execução até Ctrl+C):
@@ -217,7 +217,7 @@ Abra o [`lib/hello_web/application.ex`](lib/hello_web/application.ex) e o
          (this computer only) and keeps the Erlang VM alive with --no-halt.
     Open http://localhost:8080/ in your browser. Stop with Ctrl+C.
 
-13:10:03.068 [info] Running HelloWeb.Router with Bandit 1.14.1 at 127.0.0.1:8080 (http)
+13:10:03.068 [info] Running HelloWeb.Router with Bandit 1.15.0 at 127.0.0.1:8080 (http)
 ```
 A última linha é o log de inicialização do Bandit, escrito por meio do
 `Logger` do Elixir; seu horário é o horário local da execução [11].
@@ -244,7 +244,7 @@ $ ./run.sh --verify
     WHY: mix run starts HelloWeb.Application, which starts Bandit on 127.0.0.1
          (this computer only) and keeps the Erlang VM alive with --no-halt.
 
-13:09:41.620 [info] Running HelloWeb.Router with Bandit 1.14.1 at 127.0.0.1:8080 (http)
+13:09:41.620 [info] Running HelloWeb.Router with Bandit 1.15.0 at 127.0.0.1:8080 (http)
 <p>Hello, World!</p>
 ```
 A última linha é a página, buscada pelo `curl` no `run.sh`. Quando o `run.sh`
@@ -260,7 +260,7 @@ down`.
 1. Introduction to Mix (Mix and OTP). Elixir team, hexdocs.pm. <https://elixir.hexdocs.pm/introduction-to-mix.html> (acessado em 2026-11-04)
 2. `plug` package (version 1.20.4). Hex. <https://hex.pm/packages/plug> (acessado em 2026-11-19)
 3. Plug: the plug specification (version 1.20.4). Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.html> (acessado em 2026-11-19)
-4. `bandit` package (version 1.14.1). Hex. <https://hex.pm/packages/bandit> (acessado em 2026-11-04)
+4. `bandit` package (version 1.15.0). Hex. <https://hex.pm/packages/bandit> (acessado em 2026-12-07). Release date: <https://hex.pm/api/packages/bandit/releases/1.15.0> (acessado em 2026-12-07)
 5. `mix local.hex`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Local.Hex.html> (acessado em 2026-11-04)
 6. `mix run`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Run.html> (acessado em 2026-11-04)
 7. Mix (module documentation, environment variables). Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.html> (acessado em 2026-11-04)
@@ -271,3 +271,4 @@ down`.
 12. `Supervisor` (strategies). Elixir v1.20.5 documentation, hexdocs.pm. <https://elixir.hexdocs.pm/Supervisor.html> (acessado em 2026-11-04)
 13. `Kernel` (`|>/2`, `def/2`, `defp/2`). Elixir v1.20.5 documentation, hexdocs.pm. <https://elixir.hexdocs.pm/Kernel.html> (acessado em 2026-11-04)
 14. `Plug.Router`. Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.Router.html> (acessado em 2026-11-04)
+15. Install. Elixir team, elixir-lang.org. <https://elixir-lang.org/install/> (acessado em 2026-11-25)

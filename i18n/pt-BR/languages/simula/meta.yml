@@ -1,0 +1,11 @@
+source: languages/simula/meta.yml
+source_sha: 1fdb9cb8cf25471e0962fa127aedd2ddf69d368f
+year_note: "Simula 67 (classes, subclasses, quantidades virtuais) apresentada em maio de 1967; Nygaard começou o trabalho por volta de 1960/61 e Dahl se uniu a ele em janeiro de 1962; Common Base aceita em 1968"
+categories:
+  - folder: "cli"
+    run: "imprime `Hello, World!`"
+humor:
+  line: "Em 1967 o Simula 67 deu classes aos programadores, e todas as linguagens orientadas a objetos desde então vêm discutindo com eles por causa disso."
+  dictionary:
+    - term: "Simula"
+      definition: "a avó da programação orientada a objetos, ainda esperando que os netos digam obrigado."
