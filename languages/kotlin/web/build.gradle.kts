@@ -4,7 +4,7 @@
 
 plugins {
     // Compiles Kotlin code for the JVM.
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     // The Ktor Gradle plugin adds the buildFatJar task, which packs the
     // program and every library into one runnable jar.
     id("io.ktor.plugin") version "3.6.2"
