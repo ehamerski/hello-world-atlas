@@ -15,9 +15,9 @@
 #       TF_NONINTERACTIVE=1 ./install.sh   only checks; never asks
 #
 # Platforms: macOS Intel (verified on the development machine). macOS Apple
-# Silicon and Linux use the other official archives (checksums in scala-env.sh)
-# and are documented but NOT verified. Windows is NOT verified: use the Scala
-# installer from https://www.scala-lang.org/download/.
+# Silicon and Linux use the other official archives (checksums in scala-env.sh); Windows
+# (Git Bash) uses the Windows tar.gz (runs only on the CI runner). Apple Silicon is
+# documented but NOT verified.
 # Sources for the install commands:
 #   https://github.com/scala/scala3/releases/tag/3.10.1
 #   https://docs.scala-lang.org/overviews/jdk-compatibility/overview.html
@@ -100,9 +100,11 @@ else
         linux)
             install_pkg "OpenJDK 21" sudo apt-get install -y openjdk-21-jdk || exit 1 ;;
         windows)
-            explain "On Windows run this in PowerShell, then reopen Git Bash:"
-            explain "    winget install --id EclipseAdoptium.Temurin.21.JDK -e"
-            exit 1 ;;
+            # Chocolatey's "temurin21" package is Adoptium's installer
+            # (https://community.chocolatey.org/packages/temurin21). GitHub's Windows
+            # images already have a JDK, so this runs only on a PC without one.
+            has_cmd choco || fail "Chocolatey (choco) is missing. Install it from https://chocolatey.org/install or a JDK from https://adoptium.net/installation/"
+            install_pkg "Eclipse Temurin 21 (JDK)" choco install -y --no-progress temurin21 || exit 1 ;;
         *)
             fail "Unknown OS. Install a JDK 21 by hand: https://adoptium.net/installation/" ;;
     esac

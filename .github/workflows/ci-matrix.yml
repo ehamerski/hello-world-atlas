@@ -171,6 +171,20 @@ jobs:
           sudo apt-get install -y -q xvfb
           echo "SKIKO_RENDER_API=SOFTWARE" >> "$GITHUB_ENV"
 
+      # dart/mobile-flutter downloads the Android emulator, a system image and the NDK
+      # (several GB) and stopped with "No space left on device". Only the dart job
+      # frees the disk: it is the only language verified with this cleanup (2026-12-10).
+      # Other folders use some of these toolchains (csharp uses /usr/bin/dotnet, haskell
+      # uses /usr/local/.ghcup, kotlin/mobile-android may use the runner's ANDROID_HOME),
+      # so they keep the environment they were verified in.
+      - name: Free disk space (dart only)
+        if: runner.os == 'Linux' && steps.job.outputs.lang == 'dart'
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/lib/android \
+            /opt/hostedtoolcache/CodeQL
+          df -h /
+
       # verify-all.sh accepts folders with or without the languages/ prefix.
       - name: verify-all.sh --install ${{ steps.job.outputs.folders }}
         env:

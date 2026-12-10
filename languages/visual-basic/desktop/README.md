@@ -99,8 +99,8 @@ Open [`Program.vb`](Program.vb) and [`hello-desktop-vb.vbproj`](hello-desktop-vb
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-25) | .NET SDK 10.0.404, Avalonia 12.1.6. `build.sh`: 0 warnings, 0 errors. `run.sh --verify` printed `Hello, World!` and exited 0. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; not run. |
-| Linux | ⚠️ not verified | Not run. Install the SDK with `sudo apt-get install -y dotnet-sdk-10.0` on Ubuntu [4], or let `install.sh` offer Microsoft's install script; then `./install.sh && ./build.sh && ./run.sh`. Avalonia needs a desktop session (X11 or Wayland) [1]. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Not run. Install the SDK with `winget install --id Microsoft.DotNet.SDK.10 -e` in PowerShell, reopen Git Bash, then `./install.sh && ./build.sh && ./run.sh`. WSL has no desktop window by default. |
+| Linux | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` is the same script as on macOS: when no .NET 10 SDK is found it offers Microsoft's `dotnet-install.sh` [4]. By hand on Ubuntu, run `sudo apt-get install -y dotnet-sdk-10.0`. Avalonia needs a desktop session (X11 or Wayland) [1]; CI ran the program with `TF_VERIFY=1`, which closes it after about 2 seconds. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. If no .NET 10 SDK is found, `install.sh` does not install it: it prints `winget install --id Microsoft.DotNet.SDK.10 -e` and stops. Run that in PowerShell, reopen Git Bash, then `./install.sh && ./build.sh && ./run.sh`. WSL has no desktop window by default. |
 
 ## Expected output
 `./run.sh --verify`:

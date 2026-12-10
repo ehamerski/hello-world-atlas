@@ -62,8 +62,9 @@ Android, JavaScript, Wasm, and Native" [1].
 | 2016-02 | Kotlin 1.0, the first official release | [1][3] |
 | 2017-05-17 | The Android team announces "that we are officially adding support for the Kotlin programming language" | [4] |
 | 2019-05-07 | Google I/O 2019: "Android development will become increasingly Kotlin-first" | [5] |
-| 2026-06-03 | Kotlin 2.4.0, the release line of this repository | [6] |
-| 2026-10-08 | **Kotlin 2.4.21, the version used in this repository** | [6] |
+| 2026-06-03 | Kotlin 2.4.0, the release line of the command-line implementation | [6] |
+| 2026-10-08 | **Kotlin 2.4.21, the version used by the command-line implementation** | [6] |
+| 2026-12-02 | **Kotlin 2.5.0, the version used by the Gradle-built implementations** (desktop and web) | [6] |
 
 ## Market usage today
 Every number below has its date and source. They change every year.
@@ -104,7 +105,7 @@ and a count of Android developers and apps. They do not compare directly.
 | | [cli](cli/) | [desktop](desktop/) | [web](web/) |
 |---|---|---|---|
 | Lines of Kotlin (no comments, no imports, no blank lines) | 3 | 13 (8 are the self-check) | 10 |
-| Library | none (`println`) | Compose Multiplatform 1.12.2 | Ktor 3.6.2 with the Netty engine |
+| Library | none (`println`) | Compose Multiplatform 1.13.0 | Ktor 3.6.2 with the Netty engine |
 | Entry point | `main` prints and returns | `main` → `application { Window { Text } }` | `main` → `embeddedServer(...).start(wait = true)` |
 | Build tool | `kotlinc` | Gradle | Gradle |
 | Build output (`build.sh`) | `build/hello.jar` | `build/classes/` (Gradle `classes` task) | `build/libs/hello-web-all.jar` |
@@ -187,7 +188,7 @@ limit.
 3. Kotlin 1.0 Released: Pragmatic Language for the JVM and Android. Andrey Breslav, The JetBrains Blog, 2016. <https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/> (accessed 2026-11-04)
 4. Android Announces Support for Kotlin. Android Developers Blog, 2017-05-17. <https://android-developers.googleblog.com/2017/05/android-announces-support-for-kotlin.html> (accessed 2026-11-04)
 5. Google I/O 2019: Empowering developers to build the best experiences on Android + Play. Android Developers Blog, 2019-05-07. <https://android-developers.googleblog.com/2019/05/google-io-2019-empowering-developers-to-build-experiences-on-Android-Play.html> (accessed 2026-11-04)
-6. Kotlin releases. JetBrains. <https://kotlinlang.org/docs/releases.html> (accessed 2026-11-04)
+6. Kotlin releases. JetBrains. <https://kotlinlang.org/docs/releases.html> (accessed 2026-12-08)
 7. 2026 Stack Overflow Developer Survey: Technology (data). Stack Overflow. <https://survey.stackoverflow.co/2026/technology/data> (accessed 2026-11-04)
 8. TIOBE Index for October 2026. TIOBE Software. <https://www.tiobe.com/tiobe-index/> (accessed 2026-11-04)
 9. Android overview. JetBrains (Kotlin documentation). <https://kotlinlang.org/docs/android-overview.html> (accessed 2026-11-04)

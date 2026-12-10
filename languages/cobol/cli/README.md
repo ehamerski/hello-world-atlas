@@ -122,8 +122,8 @@ Open [`hello.cob`](hello.cob) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-01) | GnuCOBOL 3.2.0 (Homebrew), Apple clang from the Command Line Tools. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands: `brew install gnucobol` [6]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `gnucobol` with apt when `cobc` is missing [8]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gnucobol` and `gcc` with `pacman` when `cobc` is missing [9]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `gnucobol` with apt when `cobc` is missing [8]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gnucobol` and `gcc` with `pacman` when `cobc` is missing [9]. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

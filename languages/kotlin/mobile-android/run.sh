@@ -96,9 +96,12 @@ else
     # When the self-check ends, for any reason, stop the emulator this script
     # started, so no virtual device is left running behind verify-all.sh.
     trap 'if [ "$VERIFY" -eq 1 ] && [ "$STARTED" -eq 1 ]; then adb -s "$SERIAL" emu kill >/dev/null 2>&1 || true; fi' EXIT
+    ensure_kvm
+    # A Linux machine without a screen has no GPU for "-gpu host", so the CPU draws (swiftshader_indirect).
+    if [ "$TF_OS" = linux ]; then VERIFY_GPU=swiftshader_indirect; else VERIFY_GPU=host; fi
     if [ "$VERIFY" -eq 1 ]; then
         explain "--verify: the emulator runs without a window, because nobody looks at it [2]."
-        nohup emulator -avd "$AVD_NAME" -port "$EMU_PORT" -no-snapshot -no-audio -gpu host -no-window \
+        nohup emulator -avd "$AVD_NAME" -port "$EMU_PORT" -no-snapshot -no-audio -gpu "$VERIFY_GPU" -no-window \
             > build/emulator.log 2>&1 &
     else
         nohup emulator -avd "$AVD_NAME" -port "$EMU_PORT" -no-snapshot -no-audio -gpu swiftshader_indirect \
@@ -110,7 +113,7 @@ else
     # Wait until adb lists the device as ready (get-state prints "device").
     tries=$WAIT
     while [ "$(adb -s "$SERIAL" get-state 2>/dev/null)" != device ]; do
-        [ "$tries" -gt 0 ] || fail "The emulator did not appear within $WAIT s. Its log is build/emulator.log."
+        [ "$tries" -gt 0 ] || { tail -n 30 build/emulator.log >&2; fail "The emulator did not appear within $WAIT s. Its log is build/emulator.log."; }
         sleep 1
         tries=$((tries - 1))
     done
@@ -118,7 +121,7 @@ else
     # sys.boot_completed becomes 1 when Android has finished starting.
     tries=$WAIT
     while [ "$(adb -s "$SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]; do
-        [ "$tries" -gt 0 ] || fail "The emulator did not finish booting within $WAIT s. Its log is build/emulator.log."
+        [ "$tries" -gt 0 ] || { tail -n 30 build/emulator.log >&2; fail "The emulator did not finish booting within $WAIT s. Its log is build/emulator.log."; }
         sleep 1
         tries=$((tries - 1))
     done

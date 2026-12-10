@@ -24,7 +24,16 @@ QCL_URL=https://tph.itp.tuwien.ac.at/~oemer/tgz/qcl-$QCL_VERSION.tgz
 QCL_SHA256=0dbdbf90d951e518aa0efa822fa0a819cc3e025a6efa768f5d4227cc899d04e6
 # Override with: QCL_PREFIX=/some/dir ./install.sh (and the same for build.sh and run.sh)
 QCL_PREFIX=${QCL_PREFIX:-$HOME/.local/qcl-$QCL_VERSION}
-QCL=$QCL_PREFIX/bin/qcl
+QCL_EXE=
+if [ "${TF_OS:-}" = windows ]; then
+    # Built in MSYS2's POSIX environment: the program is qcl.exe and loads MSYS2 DLLs
+    # (msys-2.0.dll, the readline DLL) from MSYS2's usr/bin, so that folder goes on PATH.
+    QCL_EXE=.exe
+    MSYS2_ROOT=${MSYS2_ROOT:-/c/msys64}
+    PATH=$PATH:$MSYS2_ROOT/usr/bin
+    export PATH MSYS2_ROOT
+fi
+QCL=$QCL_PREFIX/bin/qcl$QCL_EXE
 QCL_LIB=$QCL_PREFIX/lib
 # The folder that holds include/readline/readline.h and lib/ for GNU readline, used for the
 # include and link paths. With Homebrew (macOS Intel, Apple Silicon) it is the prefix of the

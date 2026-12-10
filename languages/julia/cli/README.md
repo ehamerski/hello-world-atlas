@@ -14,7 +14,7 @@ the file [2].
 | Tool | Version used (macOS Intel) | Why it is needed |
 |---|---|---|
 | Julia (`julia`) | 1.13.4, official tarball `julia-1.13.4-mac64.tar.gz` | reads, compiles and runs `hello.jl` |
-| `curl`, `shasum`, `tar` | from macOS | only for `install.sh`, when Julia is missing: download, check, unpack |
+| `curl`, `shasum` or `sha256sum`, `tar` | from macOS, Linux and Git Bash (Windows unpacks the zip with PowerShell) | only for `install.sh`, when Julia is missing: download, check, unpack |
 
 The Julia downloads page listed 1.13.4 as the stable release on
 2026-11-20 (released 2026-11-13) [3]. The tarball is about 275 MB. `julia-env.sh` pins its SHA-256
@@ -92,8 +92,8 @@ Julia needs no project layout for a single script.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | Julia 1.13.4 from the official tarball; `install.sh`, `run.sh` and `run.sh --verify` run, each exit status 0 |
 | macOS Apple Silicon | ⚠️ not verified | the pinned tarball is for Intel; `install.sh` stops and says so. Julia publishes other tarballs [10] |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | same: pick the Linux tarball and digest from [10] and put them in `julia-env.sh`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Once `julia` is on `PATH`, run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` downloads Julia only for macOS and Linux and stops on Windows. See the Julia downloads page [3], then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads `julia-1.13.4-linux-x86_64.tar.gz` from the Julia downloads [10], checks its SHA-256 digest and unpacks it into `~/.local/julia-1.13.4`. Then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `julia-1.13.4-win64.zip` from the Julia downloads [10], checks its SHA-256 digest and unpacks it with PowerShell `Expand-Archive` into `~/.local/julia-1.13.4`. Run `./run.sh` in Git Bash after `./install.sh`. |
 
 ## Expected output
 Run these commands in this folder:

@@ -164,8 +164,8 @@ functions" [8]. So the header needs C99, and `build.sh` uses `-std=c99
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Apple clang 21.0.0, libmicrohttpd 1.0.10, and pkgconf 3.0.10 from Homebrew (bottled for Intel [2]). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; Homebrew has arm64 bottles [2]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential`, `pkg-config` and `libmicrohttpd-dev` with apt when missing [3]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `pkgconf` and `libmicrohttpd` with `pacman` when missing [4]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential`, `pkg-config` and `libmicrohttpd-dev` with apt when missing [3]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `pkgconf` and `libmicrohttpd` with `pacman` when missing [4]. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

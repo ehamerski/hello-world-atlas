@@ -67,10 +67,15 @@ esac
 # makes the linker search MSYS2's library folder first.
 # https://github.com/luarocks/luarocks/wiki/Download
 # https://github.com/luarocks/luarocks/blob/main/src/luarocks/core/cfg.lua   (MINGW_PREFIX, LDFLAGS)
+# The Windows runner also has its own MinGW in C:\mingw64\bin, ahead of MSYS2 on
+# PATH, so "cc" found that older gcc and linked MSYS2's Lua DLL (UCRT runtime)
+# with its msvcrt start-up files: "dllcrt2.o ... undefined reference" while
+# building luasocket's mime\core.dll. Putting MSYS2's own gcc first, for the
+# luarocks call only, makes compiler, linker and Lua DLL come from one toolchain.
 lr() {
     case "$TF_OS" in
         linux) luarocks --lua-version "$("$TOOL" -e 'print(_VERSION:match("%d+%.%d+"))')" "$@" ;;
-        windows) MINGW_PREFIX=C:/msys64/ucrt64 LDFLAGS="-LC:/msys64/ucrt64/lib${LDFLAGS:+ $LDFLAGS}" luarocks "$@" ;;
+        windows) PATH="/c/msys64/ucrt64/bin:$PATH" MINGW_PREFIX=C:/msys64/ucrt64 LDFLAGS="-LC:/msys64/ucrt64/lib${LDFLAGS:+ $LDFLAGS}" luarocks "$@" ;;
         *)     luarocks "$@" ;;
     esac
 }

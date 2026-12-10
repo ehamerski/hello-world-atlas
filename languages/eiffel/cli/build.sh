@@ -10,9 +10,9 @@
 #       build/, which git ignores, and the source folder stays clean.
 # HOW:  ./build.sh         (after ./install.sh; run again after editing hello.e)
 #
-# Platforms: macOS Intel (verified on the development machine). macOS Apple
-# Silicon, Linux and Windows (Git Bash / WSL) are documented but NOT verified
-# for this implementation.
+# Platforms: macOS Intel (verified on the development machine). Linux x86_64 and
+# Windows x86_64 (Git Bash) use the Gobo release archive (see install.sh); macOS Apple
+# Silicon and WSL are documented but NOT verified for this implementation.
 # Source for gec's behaviour: the Gobo Eiffel 26.03 documentation installed by
 # the Homebrew formula (https://www.gobosoft.com/).
 
@@ -24,6 +24,9 @@ cd -- "$(dirname -- "$0")"
 # Shared helpers: step/explain/ok/fail, require_cmd, fix_developer_dir.
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+# PATH with the Gobo bin folder first, and GOBO_EXE (.exe on Windows); see eiffel-env.sh.
+# shellcheck source=eiffel-env.sh
+. ./eiffel-env.sh
 
 # On macOS, make sure the Apple compiler tools are usable (see common.sh).
 fix_developer_dir
@@ -42,5 +45,5 @@ mkdir -p build
     gec ../hello.e
 )
 
-[ -x build/hello ] || fail "gec did not produce build/hello. See the messages above."
-ok "Build finished: build/hello. Next: ./run.sh"
+[ -x "build/hello$GOBO_EXE" ] || fail "gec did not produce build/hello$GOBO_EXE. See the messages above."
+ok "Build finished: build/hello$GOBO_EXE. Next: ./run.sh"

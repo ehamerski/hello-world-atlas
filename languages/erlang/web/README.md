@@ -148,8 +148,8 @@ Open [`hello_httpd.erl`](hello_httpd.erl) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Erlang/OTP 29.1.2, `inets` 9.8.1 from Homebrew. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Homebrew installs a bottle [2]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` with apt when `erl`, `erlc` or the `inets` application is missing, as in [../cli](../cli/README.md#platform-notes). |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` unpacks the official 64-bit Erlang/OTP zip into `~/.local/otp-29.1.2` when it is missing, as in [../cli](../cli/README.md#platform-notes). The zip includes `inets`. WSL not verified; it behaves like Linux. By hand, use the Windows installer or the 64-bit zip from the Erlang downloads page [11]. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` with apt when `erl`, `erlc` or the `inets` application is missing, as in [../cli](../cli/README.md#platform-notes). |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` unpacks the official 64-bit Erlang/OTP zip into `~/.local/otp-29.1.2` when it is missing, as in [../cli](../cli/README.md#platform-notes). The zip includes `inets`. WSL not verified; it behaves like Linux. By hand, use the Windows installer or the 64-bit zip from the Erlang downloads page [11]. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C):

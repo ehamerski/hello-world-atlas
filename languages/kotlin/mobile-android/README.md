@@ -20,7 +20,7 @@ and UI library on a different platform.
 | Gradle | 9.8.0 (9.6.0 or newer is required) | the build tool; the Android Gradle plugin 9.5.3 needs Gradle 9.6.0 or newer [2] |
 | Android Gradle plugin (AGP) | 9.5.3 (pinned in `build.gradle.kts`) | compiles the app and makes the APK; Gradle downloads it [2] |
 | Kotlin | built into AGP 9, not installed by hand | AGP 9 has built-in Kotlin support, so the Kotlin Android plugin must not be applied [2] |
-| Jetpack Compose | BOM 2026.11.01 (pinned) | the UI library; the bill of materials sets the versions of its libraries [3] |
+| Jetpack Compose | BOM 2026.12.00 (pinned) | the UI library; the bill of materials sets the versions of its libraries [3] |
 | Android SDK command-line tools | build 15859902 | `sdkmanager` installs the SDK packages and `avdmanager` creates the emulator device [4] |
 | Android SDK Platform, Build-Tools | Android 37.1 (`android-37.1`), build-tools 37.0.0 | the Android APIs that the app compiles against, and the tools that package it; the Compose libraries need `compileSdk` 37.1, so the app compiles against 37.1 (see below) [3][4][9][10] |
 | Android Emulator | 37.2.13 | runs the virtual device on the computer [5] |
@@ -157,10 +157,10 @@ next to this list.
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-12-07) | macOS 26.7.2, Temurin 21.0.8, Gradle 9.8.0, AGP 9.5.3, Compose BOM 2026.11.01, Android 36 emulator image (compiled against 37.1). The emulator uses Hypervisor.Framework [5]. |
+| macOS Intel | ✅ verified (2026-12-08) | macOS 26.7.2, Temurin 21.0.8, Gradle 9.8.0, AGP 9.5.3, Compose BOM 2026.12.00, Android 36 emulator image (compiled against 37.1). The emulator uses Hypervisor.Framework [5]. |
 | macOS Apple Silicon | ⚠️ not verified | The scripts download the arm64 command-line tools zip, and the system image must be the arm64 one. The image name in `android-env.sh` is for Intel and must change. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | No runner was used for this check, so the scripts are not run there. Hardware acceleration on Linux uses KVM, which must be enabled [5]. `install.sh` installs the JDK with `sudo apt-get install -y openjdk-21-jdk` when you answer `y`. It does not install Gradle: if Gradle 9.6 or newer is missing it prints the SDKMAN! and Gradle installation steps and stops. It also does not download the Android command-line tools (it does that on macOS only): it prints the download address and the folder to unpack them into, then stops. Follow those steps, run `./install.sh` again, then run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops before download and prints the steps. The Windows emulator needs a hypervisor [5]. WSL is not verified. Install the JDK with `winget install --id EclipseAdoptium.Temurin.21.JDK -e` and Gradle with `winget install --id Gradle.Gradle -e`; then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs the JDK with apt, unpacks the official Gradle 9.9.3 distribution into `~/.local` (digest checked), downloads the Linux command-line tools zip (digest checked), and installs the SDK packages and creates the emulator device. `run.sh` starts the emulator without a window and with software drawing (`-gpu swiftshader_indirect`), after `ensure_kvm` (`scripts/common.sh`) opens `/dev/kvm` with GitHub's KVM permission rule [5]. |
+| Windows (Git Bash / WSL) | ⚠️ not verified | Not run in CI on Windows: GitHub documents hardware-accelerated Android virtualization for its Linux runners only, and the x86_64 emulator needs hardware acceleration (`ci/skip.yml`). On a Windows computer with the Windows Hypervisor Platform turned on, install the JDK and Gradle with `winget`, then run `./run.sh` in Git Bash. |
 
 This folder is not verified in continuous integration (CI): the Linux and
 Windows CI workflow has no Android emulator. The checks are the ones on the
@@ -197,7 +197,7 @@ The last line comes from the script, and the command ends with exit code 0.
 ## Sources
 1. Jetpack Compose. Android Developers. <https://developer.android.com/jetpack/compose> (accessed 2026-11-11)
 2. Android Gradle plugin release notes and built-in Kotlin. Android Developers. <https://developer.android.com/build/releases/gradle-plugin> and <https://developer.android.com/build/releases/past-releases/agp-9-0-0-release-notes> (accessed 2026-11-11). Maven metadata for the version: <https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml> (accessed 2026-12-07)
-3. Set up Compose: dependencies, the Compose compiler plugin and the BOM. Android Developers. <https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler> (accessed 2026-11-11). The BOM version: <https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml> (accessed 2026-12-07)
+3. Set up Compose: dependencies, the Compose compiler plugin and the BOM. Android Developers. <https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler> (accessed 2026-11-11). The BOM version: <https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml> (accessed 2026-12-08)
 4. Android Studio downloads, command-line tools only. Android Developers. <https://developer.android.com/studio#command-line-tools-only> (accessed 2026-11-11). sdkmanager. <https://developer.android.com/tools/sdkmanager> (accessed 2026-11-11). avdmanager. <https://developer.android.com/tools/avdmanager> (accessed 2026-11-11)
 5. Run Android Emulator on the command line. Android Developers. <https://developer.android.com/studio/run/emulator-commandline> (accessed 2026-11-11)
 6. App manifest overview and the activity element. Android Developers. <https://developer.android.com/guide/topics/manifest/manifest-intro> (accessed 2026-11-11)

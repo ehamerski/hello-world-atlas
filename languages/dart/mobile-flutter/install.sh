@@ -78,6 +78,9 @@ CACHE_DIR="$HOME/.cache/hello-flutter"
 # ------------------------------------------------------------------ Java ---
 step "1/5 Check Java (needed by Android's sdkmanager and Gradle)"
 explain "WHY: sdkmanager, avdmanager and Gradle are Java programs, so they need a Java runtime."
+if ! has_cmd java && [ "$TF_OS" = linux ]; then
+    install_pkg "OpenJDK 21" sudo apt-get install -y openjdk-21-jdk || exit 1
+fi
 require_cmd java "Install a JDK 17 or newer, for example Temurin 21 from https://adoptium.net."
 ok "Java found: $(java -version 2>&1 | head -n 1)"
 explain "The generated Gradle files target JVM 17 (android/app/build.gradle.kts), so a JDK 17 or newer is enough."
@@ -88,17 +91,26 @@ explain "WHY: the Flutter SDK contains the 'flutter' tool and the Dart SDK. buil
 if [ -x "$FLUTTER_HOME/bin/flutter" ] && "$FLUTTER_HOME/bin/flutter" --version 2>/dev/null | grep -q "Flutter $FLUTTER_VERSION "; then
     ok "Flutter $FLUTTER_VERSION found in $FLUTTER_HOME"
 else
-    if [ "$TF_OS" != macos-intel ]; then
-        fail "Automatic install is verified only on macOS Intel. Install Flutter $FLUTTER_VERSION by hand (see the header of this script), then re-run."
-    fi
+    case "$TF_OS" in
+        macos-intel) ;;
+        linux) [ "$(uname -m)" = x86_64 ] || fail "The pinned Flutter archive is for x86_64 Linux only." ;;
+        *) fail "Automatic install covers macOS Intel and Linux x86_64. Install Flutter $FLUTTER_VERSION by hand (see the header of this script), then re-run." ;;
+    esac
     warn "Flutter $FLUTTER_VERSION is not installed in $FLUTTER_HOME."
     if confirm "Download Flutter $FLUTTER_VERSION (about 2.3 GB) and unpack it into $HOME/.local?"; then
         fetch_verified "$FLUTTER_URL" "$FLUTTER_SHA256" "$CACHE_DIR/$FLUTTER_ARCHIVE"
-        require_cmd unzip "unzip unpacks the Flutter archive (it ships with macOS)."
         # The archive has one top-level folder, flutter/, so unpacking into
         # ~/.local creates ~/.local/flutter.
         mkdir -p "$HOME/.local"
-        unzip -q "$CACHE_DIR/$FLUTTER_ARCHIVE" -d "$HOME/.local"
+        case "$FLUTTER_ARCHIVE" in
+            # The Linux archive is a .tar.xz, which unzip cannot open; tar can.
+            *.tar.xz)
+                require_cmd tar "tar unpacks the Flutter archive (package: tar; xz-utils for .xz)."
+                tar -xJf "$CACHE_DIR/$FLUTTER_ARCHIVE" -C "$HOME/.local" ;;
+            *)
+                require_cmd unzip "unzip unpacks the Flutter archive (it ships with macOS)."
+                unzip -q "$CACHE_DIR/$FLUTTER_ARCHIVE" -d "$HOME/.local" ;;
+        esac
         ok "Flutter unpacked to $FLUTTER_HOME"
     else
         warn "Skipped. Install Flutter $FLUTTER_VERSION yourself, then re-run this script."
@@ -122,6 +134,7 @@ else
         # expects it under cmdline-tools/latest/, so move it there.
         rm -rf "$ANDROID_HOME/cmdline-tools"
         mkdir -p "$ANDROID_HOME/cmdline-tools"
+        require_cmd unzip "unzip unpacks the command-line tools. On Linux: sudo apt-get install unzip"
         unzip -q "$CACHE_DIR/$CMDLINE_TOOLS_ARCHIVE" -d "$ANDROID_HOME/cmdline-tools"
         mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
         ok "Android command-line tools unpacked to $ANDROID_HOME/cmdline-tools/latest"

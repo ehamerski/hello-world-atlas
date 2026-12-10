@@ -122,7 +122,7 @@ Open [`main.lua`](main.lua) and [`conf.lua`](conf.lua) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | LÖVE 11.5 from the official zip, unpacked into `vendor/`.  `run.sh` starts the program inside the app bundle directly. |
 | macOS Apple Silicon | ⚠️ not verified | The official zip is a universal app, so the same commands should apply. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `love` with apt when it is missing [9]. The window opens on a virtual X display (Xvfb). |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `love` with apt when it is missing [9]. The window opens on a virtual X display (Xvfb). |
 | Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` downloads the official LÖVE 11.5 64-bit zip [5] into `vendor/` and checks its SHA-256 checksum. CI does not run it: the GitHub `windows-latest` runner has no GPU, and LÖVE needs OpenGL 2.1 or later [10]. WSL needs a graphical (WSLg) session. After `./install.sh`, run `./run.sh` in Git Bash or WSL. |
 
 ## Expected output

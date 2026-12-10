@@ -120,8 +120,8 @@ Open [`app.pl`](app.pl) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | System Perl 5.34.1, Mojolicious 9.53. Nothing was compiled. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `perl` with apt when it is missing [12]. Then it downloads Mojolicious from CPAN, checks its SHA-256 checksum, and installs it into `local/`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The Perl of Git Bash cannot build modules (it has no `ExtUtils::MakeMaker`), so `install.sh` installs the MSYS2 packages for Perl, GCC and `mingw32-make` with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and puts `C:\msys64\ucrt64\bin` first on PATH. Then it builds Mojolicious into `local/`. Mojolicious says that "Windows is not officially supported" [3]; it works in this check. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `perl` with apt when it is missing [12]. Then it downloads Mojolicious from CPAN, checks its SHA-256 checksum, and installs it into `local/`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The Perl of Git Bash cannot build modules (it has no `ExtUtils::MakeMaker`), so `install.sh` installs the MSYS2 packages for Perl, GCC and `mingw32-make` with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and puts `C:\msys64\ucrt64\bin` first on PATH. Then it builds Mojolicious into `local/`. Mojolicious says that "Windows is not officially supported" [3]; it works in this check. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C):

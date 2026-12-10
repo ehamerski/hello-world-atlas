@@ -16,15 +16,17 @@ builds and runs it. For the same task with Java toolkits, see
 |---|---|---|
 | JDK (Java Development Kit) 21 or newer | Eclipse Temurin 21.0.8 | Gradle and the program run on the JVM |
 | Gradle | 9.8.0 | the build tool: reads `build.gradle.kts`, downloads the dependencies, compiles and starts the program |
-| Kotlin Gradle plugin | 2.4.21 (pinned in `build.gradle.kts`) | compiles the Kotlin code; **not installed by hand**: Gradle downloads it during `./build.sh` |
-| Compose Multiplatform | 1.12.2 (pinned in `build.gradle.kts`) | the UI libraries and the `run` task; downloaded by Gradle |
-| Kotlin Compose compiler plugin | 2.4.21 (pinned) | rewrites the `@Composable` functions; downloaded by Gradle |
+| Kotlin Gradle plugin | 2.5.0 (pinned in `build.gradle.kts`) | compiles the Kotlin code; **not installed by hand**: Gradle downloads it during `./build.sh` |
+| Compose Multiplatform | 1.13.0 (pinned in `build.gradle.kts`) | the UI libraries and the `run` task; downloaded by Gradle |
+| Kotlin Compose compiler plugin | 2.5.0 (pinned) | rewrites the `@Composable` functions; downloaded by Gradle |
 
 Gradle "requires Java Development Kit (JDK) version 17 or higher to run"
-[3]. Kotlin Gradle plugin 2.4.21 supports Gradle 7.6.3 to 9.7.0 fully, and
-the same page says that newer Gradle versions work but "you might encounter
-deprecation warnings" [4]. Gradle 9.8.0 is newer than 9.7.0, and the build
-prints one such warning (about Gradle 10). It still builds and runs.
+[3]. Kotlin Gradle plugin 2.5.0 supports Gradle 8.14 to 9.8.1 fully [4], so
+Gradle 9.8.0 is inside the supported range. The build prints one warning:
+Compose Multiplatform 1.13.0 marks `compose.desktop.currentOs` as
+deprecated and suggests explicit `ui`, `foundation` and `material`
+dependencies. The build script keeps `currentOs`, the shortest form. It
+still builds and runs.
 
 ## Quick start
 ```sh
@@ -102,19 +104,18 @@ Open [`Main.kt`](src/main/kotlin/Main.kt) next to this list.
   with Jetpack Compose" [1], Google's UI framework for Android, so a
   reader who learns one learns the other. The [language overview](../README.md)
   explains why Android matters for Kotlin.
-- **Version 1.12.2** is the newest release without a pre-release tag on the
-  Gradle plugin portal on 2026-11-04. The portal also lists 1.13.0-beta02,
-  which this folder does not use [6].
+- **Version 1.13.0** is the newest release without a pre-release tag on the
+  Gradle plugin portal on 2026-12-08 [6].
 - **Gradle** is the build tool that the Compose Multiplatform plugin is made
   for: its `run` task is a Gradle task [5].
 
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-11-04) | macOS 26, Temurin 21.0.8, Gradle 9.8.0, Kotlin 2.4.21, Compose Multiplatform 1.12.2. First build downloads the dependencies (37 s for `./build.sh` on the verification machine). |
+| macOS Intel | ✅ verified (2026-12-08) | macOS 26, Temurin 21.0.8, Gradle 9.8.0, Kotlin 2.5.0, Compose Multiplatform 1.13.0. First build downloads the dependencies (37 s for `./build.sh` on the verification machine). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. `compose.desktop.currentOs` picks the Apple Silicon libraries by itself. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` with apt when no Java 21 is found. It does not install Gradle: if it is missing it prints how to get a current one [3] and stops. The window opens on a virtual X display (Xvfb). |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK: if Java 21 is missing it prints the `winget` Temurin 21 command and stops. It does not install Gradle either: if it is missing it prints `winget install --id Gradle.Gradle -e` [3] and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` with apt when no Java 21 is found. It does not install Gradle: if it is missing it prints how to get a current one [3] and stops. The window opens on a virtual X display (Xvfb). |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK: if Java 21 is missing it prints the `winget` Temurin 21 command and stops. It does not install Gradle either: if it is missing it prints `winget install --id Gradle.Gradle -e` [3] and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` opens a window titled "Hello, World!" with the text in its
@@ -139,6 +140,6 @@ The last line comes from the program and the command ends with exit code 0.
 1. Compose Multiplatform. JetBrains. <https://kotlinlang.org/compose-multiplatform/> (accessed 2026-11-04)
 2. Kotlin FAQ (Java interoperability). JetBrains. <https://kotlinlang.org/docs/faq.html> (accessed 2026-11-04)
 3. Installing Gradle. Gradle. <https://docs.gradle.org/current/userguide/installation.html> (accessed 2026-11-04)
-4. Configure a Gradle project (Kotlin Gradle plugin, compatibility, `kotlin("jvm")`). JetBrains. <https://kotlinlang.org/docs/gradle-configure-project.html> (accessed 2026-11-04)
+4. Configure a Gradle project (Kotlin Gradle plugin, compatibility, `kotlin("jvm")`). JetBrains. <https://kotlinlang.org/docs/gradle-configure-project.html> (accessed 2026-12-08)
 5. Compose Multiplatform desktop template (README and `build.gradle.kts`; archived 2025-07-14). JetBrains. <https://github.com/JetBrains/compose-multiplatform-desktop-template> (accessed 2026-11-04)
-6. org.jetbrains.compose Gradle plugin, version list. Gradle Plugin Portal. <https://plugins.gradle.org/m2/org/jetbrains/compose/org.jetbrains.compose.gradle.plugin/maven-metadata.xml> (accessed 2026-11-04)
+6. org.jetbrains.compose Gradle plugin, version list. Gradle Plugin Portal. <https://plugins.gradle.org/m2/org/jetbrains/compose/org.jetbrains.compose.gradle.plugin/maven-metadata.xml> (accessed 2026-12-08)

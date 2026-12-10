@@ -88,8 +88,8 @@ before `run.sh` can start it.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Homebrew `ruby` 4.0.7. |
 | macOS Apple Silicon | ⚠️ not verified | Same command as Intel (`brew install ruby`). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `ruby-full` with apt when `ruby` is missing [1]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` uses the Ruby already on PATH. If `ruby` is missing, it installs the MSYS2 Ruby 4.0 package with `pacman` (MSYS2 is pre-installed in `C:\msys64`). WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `ruby-full` with apt when `ruby` is missing [1]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` uses the Ruby already on PATH. If `ruby` is missing, it installs the MSYS2 Ruby 4.0 package with `pacman` (MSYS2 is pre-installed in `C:\msys64`). WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

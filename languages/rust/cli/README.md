@@ -114,8 +114,8 @@ Open [`src/main.rs`](src/main.rs) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Rust 1.98.1 from Homebrew (rustup also works, see above). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. The executable is then built for arm64 (`aarch64-apple-darwin`). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads the rustup installer script from `https://sh.rustup.rs` [10] and runs it when Rust 1.85 or newer is missing. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Rust: if Rust 1.85 or newer is missing it prints `winget install --id Rustlang.Rustup -e` [13] and stops. rustup needs the Visual Studio C++ Build Tools [14]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads the rustup installer script from `https://sh.rustup.rs` [10] and runs it when Rust 1.85 or newer is missing. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Rust: if Rust 1.85 or newer is missing it prints `winget install --id Rustlang.Rustup -e` [13] and stops. rustup needs the Visual Studio C++ Build Tools [14]. WSL not verified; it behaves like Linux. |
 
 **The rustup script is not digest-checked.** rustup publishes SHA-256
 files for the `rustup-init` programs, but not for the `rustup-init.sh`

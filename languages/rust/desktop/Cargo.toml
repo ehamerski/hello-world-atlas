@@ -9,7 +9,7 @@ name = "hello-desktop"
 version = "0.1.0"
 # The edition picks the language rules for this crate (see ../cli).
 edition = "2024"
-# The oldest Rust this package builds with: eframe 0.37 declares 1.95.
+# The oldest Rust this package builds with: eframe 0.38 declares 1.95.
 rust-version = "1.95"
 publish = false
 
@@ -26,4 +26,4 @@ publish = false
 # release. Without them Linux uses X11 (also under Wayland through
 # XWayland) and has no AT-SPI screen-reader support; macOS and Windows are
 # unaffected.
-eframe = { version = "0.37", default-features = false, features = ["clipboard", "default_fonts", "links", "system_fonts", "wgpu", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "links", "system_fonts", "wgpu", "x11"] }

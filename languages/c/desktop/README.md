@@ -195,8 +195,8 @@ at the top of each block.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | GTK 4.24.1 built from source by `install.sh` (no Intel bottle; see Prerequisites), Homebrew dependencies, Apple clang 21.0.0. |
 | macOS Apple Silicon | ⚠️ not verified | `brew install gtk4` installs a bottle [2]; `install.sh` does that. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential`, `pkg-config` and `libgtk-4-dev` with apt when missing [14]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `pkgconf` and `gtk4` with `pacman` when missing [16]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential`, `pkg-config` and `libgtk-4-dev` with apt when missing [14]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `pkgconf` and `gtk4` with `pacman` when missing [16]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
 
 ## Expected output
 `./run.sh` opens this window:

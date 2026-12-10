@@ -12,8 +12,9 @@
 #
 # Platforms: macOS Intel (verified on the development machine: Lazarus 4.8 built
 # from source with Free Pascal 3.2.2, Cocoa widgetset). Linux (Debian/Ubuntu
-# apt packages, GTK 2) and Windows (links to the download pages) are documented and NOT verified
-# for this implementation. macOS Apple Silicon and WSL are not verified.
+# apt packages, GTK 2) and Windows (Chocolatey's "lazarus" package, Lazarus 4.0 with Free
+# Pascal 3.2.2; runs only on the CI runner) are supported by this script.
+# macOS Apple Silicon and WSL are not verified.
 # Sources: the Lazarus 4.8 source archive on SourceForge (checksum in
 # lazarus-env.sh) and the Free Pascal macOS installer (checksum in lazarus-env.sh).
 
@@ -82,6 +83,18 @@ build_lazbuild_from_source() {
     make -C "$LAZARUS_DIR" lazbuild FPC="$(command -v "$FPC")"
 }
 
+# install_lazarus_windows - Windows: the official Lazarus installer includes Free Pascal, so
+# one package is enough. Chocolatey's "lazarus" package runs that installer (Lazarus 4.0 with
+# Free Pascal 3.2.2) silently and checks the SHA-256 of the download:
+# https://community.chocolatey.org/packages/lazarus
+# Chocolatey needs an administrator terminal, which a CI runner is.
+install_lazarus_windows() {
+    has_cmd choco || fail "Chocolatey (choco) is missing. Install it from https://chocolatey.org/install or download Lazarus from https://www.lazarus-ide.org/index.php?page=downloads"
+    install_pkg "Lazarus 4.0 with Free Pascal 3.2.2" choco install -y --no-progress lazarus --version=4.0.0 || exit 1
+    # Read the env file again: it now finds C:\lazarus.
+    . ./lazarus-env.sh
+}
+
 step "1/2 Check Free Pascal (fpc $FPC_VERSION)"
 explain "WHY: Lazarus is written in Pascal, and every project is compiled by fpc."
 fix_developer_dir
@@ -92,6 +105,7 @@ else
     case "$TF_OS" in
         macos-*) install_fpc_official_macos ;;
         linux)   install_pkg "Free Pascal" sudo apt-get install -y fpc || exit 1 ;;
+        windows) install_lazarus_windows ;;
         *)       fail "Install Free Pascal from https://sourceforge.net/projects/freepascal/files/" ;;
     esac
     has_cmd "$FPC" || fail "'$FPC' is still not on PATH. Open a new terminal and retry."
@@ -106,6 +120,7 @@ else
     case "$TF_OS" in
         macos-*) build_lazbuild_from_source ;;
         linux)   install_pkg "Lazarus" sudo apt-get install -y lazarus || exit 1 ;;
+        windows) install_lazarus_windows ;;
         *)       fail "Install Lazarus from https://www.lazarus-ide.org/index.php?page=downloads" ;;
     esac
     . ./lazarus-env.sh

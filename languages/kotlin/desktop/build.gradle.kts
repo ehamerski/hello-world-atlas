@@ -4,12 +4,12 @@
 
 plugins {
     // Compiles Kotlin code for the JVM.
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     // The Compose compiler plugin: it rewrites @Composable functions. Its
     // version must equal the Kotlin version.
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
     // Compose Multiplatform: libraries, the `run` task and packaging.
-    id("org.jetbrains.compose") version "1.12.2"
+    id("org.jetbrains.compose") version "1.13.0"
 }
 
 dependencies {

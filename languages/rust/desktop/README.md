@@ -20,10 +20,10 @@ close the window.
 | Tool | Version used (macOS Intel) | Why it is needed |
 |---|---|---|
 | Rust 1.95 or newer (`rustc` + `cargo`) | Rust 1.98.1 (Homebrew) | builds the program; downloads eframe |
-| eframe (with egui) | 0.37.0 (published 2026-10-15) [6] | the GUI framework; downloaded by `cargo build`, not by `install.sh` |
+| eframe (with egui) | 0.38.0 (published 2026-12-01) [6] | the GUI framework; downloaded by `cargo build`, not by `install.sh` |
 | Linux only: window-system libraries | not verified | X11/Wayland development packages (see Platform notes). |
 
-The minimum is higher than in [../cli](../cli/) (1.85): eframe 0.37.0
+The minimum is higher than in [../cli](../cli/) (1.85): eframe 0.38.0
 declares `rust_version` 1.95 [6], and `Cargo.toml` repeats it. Rust 1.95.0
 was released on 2026-04-16 [7]. On macOS nothing else is needed: no Xcode
 and no C compiler beyond the linker Rust already uses (compare
@@ -40,7 +40,7 @@ and no C compiler beyond the linker Rust already uses (compare
 | Script | What it does | Why it is needed |
 |---|---|---|
 | `install.sh` | Same check as [../cli](../cli/README.md#scripts-explained), with minimum Rust 1.95. On Linux it also prints the `apt-get` command for the window libraries (not run: it needs `sudo`). | eframe is a dependency of this project, not a tool on your computer, so Cargo downloads it during the build, as Maven downloads JavaFX in [../../java/desktop](../../java/desktop/). |
-| `build.sh` | Runs `cargo build --release --locked` [2] | The first build downloads and compiles eframe, egui, and the crates they use: 176 on macOS (the `Compiling` lines of the build log). `Cargo.lock` lists 348, because it also records crates used only on other systems (Windows, Linux, Android, the web). On the test machine, the first clean build took 9 min 10 s (while other builds ran); later builds recompile only `main.rs`. |
+| `build.sh` | Runs `cargo build --release --locked` [2] | The first build downloads and compiles eframe, egui, and the crates they use: 177 on macOS (the `Compiling` lines of the build log). `Cargo.lock` lists 349, because it also records crates used only on other systems (Windows, Linux, Android, the web). On the test machine, the first clean build took 9 min 10 s (while other builds ran); later builds recompile only `main.rs`. |
 | `run.sh` | Runs `./target/release/hello-desktop`. `--verify` sets `TF_VERIFY=1`: the app prints the label's text on its first frame and closes itself after about 2 seconds. | The executable already contains eframe and egui. Only the operating system's own libraries are loaded at run time: on macOS, `otool -L` lists AppKit, Metal, QuartzCore, and CoreText, among others. |
 
 ## Folder structure
@@ -61,12 +61,12 @@ desktop/
 ```
 - The same Cargo layout as [../cli](../cli/README.md#folder-structure):
   "The default executable file is src/main.rs" [3].
-- **`eframe = "0.37"`** accepts any 0.37.x release but not 0.38: for
+- **`eframe = "0.38"`** accepts any 0.38.x release but not 0.39: for
   versions below 1.0, "0.2.3 := >=0.2.3, <0.3.0" [4]. egui is still at 0.x
-  and its API changes between minor releases (in 0.37 the app is written
+  and its API changes between minor releases (in 0.38 the app is written
   as a `ui` function), so this matters.
 - **`Cargo.lock`** is committed, as in [../web](../web/README.md#folder-structure),
-  so every student builds the same 348-entry dependency tree.
+  so every student builds the same 349-entry dependency tree.
 - eframe is used with its default features minus `accesskit`, `wayland`, `winit/default` and the web-only `web_screen_reader`: the first three pull the crates `zbus`, `zvariant` and `ttf-parser`, which have open RustSec advisories with no patched release ([RUSTSEC-2026-0192](https://rustsec.org/advisories/RUSTSEC-2026-0192.html), [0370](https://rustsec.org/advisories/RUSTSEC-2026-0370.html), [0371](https://rustsec.org/advisories/RUSTSEC-2026-0371.html), [0372](https://rustsec.org/advisories/RUSTSEC-2026-0372.html)). The price: on Linux the window uses X11 (through the X11 compatibility layer on Wayland desktops) and the screen-reader bridge is off. Its default renderer is
   **wgpu**: "Switching from `wgpu (the default)` to `glow` can
   significantly reduce your binary size" [5]. wgpu "runs natively on
@@ -128,17 +128,17 @@ Open [`src/main.rs`](src/main.rs) next to this list.
 - **Cross-platform:** eframe targets "Web, Linux, Mac, Windows, and
   Android" [1].
 - **Maintained:** egui's "first release on crates.io (0.1.0)" was on
-  2020-05-30 [12]; eframe 0.37.0 was published on 2026-10-15 [6].
+  2020-05-30 [12]; eframe 0.38.0 was published on 2026-12-01 [6].
 - **Rust only:** eframe/egui keeps the Hello World in Rust, with no C/C++
   toolkit and no browser engine.
 
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-10-31) | Rust 1.98.1, eframe 0.37.0, rendered with Metal through wgpu. |
+| macOS Intel | ✅ verified (2026-12-08) | Rust 1.98.1, eframe 0.38.0, rendered with Metal through wgpu. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` with apt when any is missing, then runs the rustup installer when Rust 1.95 or newer is missing. To install Rust by hand, run `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` [20]; install the libraries above with `sudo apt-get install`; then run `./run.sh`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the `rustup` step failed because it needs `-y` when run without a terminal. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Rust: if Rust 1.95 or newer is missing it prints `winget install --id Rustlang.Rustup -e` [13] and stops. rustup needs the Visual Studio C++ Build Tools [14]. wgpu uses D3D12 or Vulkan [8]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libxkbcommon-x11-0 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1` with apt when any is missing, then runs the rustup installer when Rust 1.95 or newer is missing. To install Rust by hand, run `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` [20]; install the libraries above with `sudo apt-get install`; then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Rust: if Rust 1.95 or newer is missing it prints `winget install --id Rustlang.Rustup -e` [13] and stops. rustup needs the Visual Studio C++ Build Tools [14]. wgpu uses D3D12 or Vulkan [8]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
 
 **The rustup script is not digest-checked.** rustup publishes SHA-256
 files for the `rustup-init` programs, but not for the `rustup-init.sh`
@@ -169,8 +169,8 @@ Hello, World!
 2. The Cargo Book: `cargo build`. The Rust Project. <https://doc.rust-lang.org/cargo/commands/cargo-build.html> (accessed 2026-10-31)
 3. The Cargo Book: Package Layout. The Rust Project. <https://doc.rust-lang.org/cargo/guide/project-layout.html> (accessed 2026-10-31)
 4. The Cargo Book: Specifying Dependencies (caret requirements). The Rust Project. <https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html> (accessed 2026-10-31)
-5. eframe 0.37.0: README, `Cargo.toml` features and API (`run_ui_native`). docs.rs and GitHub. <https://docs.rs/eframe/0.37.0/eframe/> and <https://github.com/emilk/egui/blob/0.37.0/crates/eframe/Cargo.toml> (accessed 2026-10-31; also read from the downloaded crate)
-6. crates.io API: eframe 0.37.0 (publish date, `rust_version`). crates.io. <https://crates.io/api/v1/crates/eframe/0.37.0> (accessed 2026-10-31)
+5. eframe 0.38.0: README, `Cargo.toml` features and API (`run_ui_native`). docs.rs and GitHub. <https://docs.rs/eframe/0.38.0/eframe/> and <https://github.com/emilk/egui/blob/0.38.0/crates/eframe/Cargo.toml> (accessed 2026-12-08; also read from the downloaded crate)
+6. crates.io API: eframe 0.38.0 (publish date, `rust_version`). crates.io. <https://crates.io/api/v1/crates/eframe/0.38.0> (accessed 2026-12-08)
 7. Announcing Rust 1.95.0. The Rust Release Team, 2026-04-16. <https://blog.rust-lang.org/2026/04/16/Rust-1.95.0/> (accessed 2026-10-31)
 8. gfx-rs/wgpu (README: supported backends). GitHub. <https://github.com/gfx-rs/wgpu> (accessed 2026-10-31; also read from the downloaded crate wgpu 30.0.1)
 9. The Rust Programming Language, ch. 9.2 "Recoverable Errors with Result". The Rust Project. <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html> (accessed 2026-10-31)

@@ -112,8 +112,8 @@ Open [`src/hello.ts`](src/hello.ts) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | Node.js 26.8.2 (nvm), npm 12.2.1, TypeScript 7.0.2, `@types/node` 26.6.6. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. The `typescript` package lists a separate native package for `darwin-arm64` [3]. |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` does not install Node.js: if version 24 or newer is missing it prints the nodejs.org steps [14] and stops. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` does not install Node.js 24. Then run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no Node.js 24 or newer and stopped. It prints `winget install --id OpenJS.NodeJS.LTS -e` [15]. Then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). If Node.js 24 or newer is missing, `install.sh` downloads `node-v24.23.0-linux-x64.tar.xz` from nodejs.org [14], checks its SHA-256 digest and unpacks it into `~/.local/node-v24.23.0-linux-x64`. Then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `node-v24.23.0-win-x64.zip` from nodejs.org [15], checks its SHA-256 digest, unpacks it with PowerShell `Expand-Archive` into `~/.local/node-v24.23.0-win-x64` and puts that folder first on `PATH`. Run `./run.sh` in Git Bash after `./install.sh` and `./build.sh`. |
 
 On macOS, if Node.js is missing, `install.sh` offers `brew install node`
 [16].

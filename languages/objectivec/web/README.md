@@ -113,8 +113,8 @@ source compiles with different linker flags. Source: [GNUstep](https://www.gnust
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | Clang 21.0.0, Foundation via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; universal binary |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | GNUstep (`apt-get install gnustep-devel`). Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Then run `./build.sh` and `./run.sh`; see [6] for the package. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL. Install WSL with `wsl --install` in an administrator PowerShell [7], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). Same install as the cli folder (apt: `clang`, `libgnustep-base-dev`). Run `./install.sh`, then `./run.sh`. By hand: `sudo apt-get install -y clang libgnustep-base-dev`, then `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. Same MSYS2 `clang64` install as the cli folder. `server.m` uses Winsock on Windows (`winsock2.h`, `closesocket`, `send`, `WSAStartup`) where POSIX has `sys/socket.h`, and `build.sh` links `-lws2_32`. Run `./install.sh`, then `./run.sh`. By hand: `pacman -S mingw-w64-clang-x86_64-gnustep-base` in an MSYS2 shell, then `./build.sh` and `./run.sh`. |
 
 ## Expected output
 

@@ -11,9 +11,10 @@
 #       and that is all this program needs.
 # HOW:  ./install.sh       (run once; safe to run again)
 #
-# Platforms: macOS Intel (verified on the development machine). The tarball is for
-# macOS x86_64; macOS Apple Silicon, Linux and Windows (Git Bash / WSL) are documented
-# but NOT verified and need another file from the same download page.
+# Platforms: macOS Intel (verified on the development machine). Archives for Linux x86_64
+# and Windows x86_64 (Git Bash) are pinned too (Linux tested in an Ubuntu container; Windows
+# runs only on the CI runner). macOS Apple Silicon and WSL are documented but NOT verified
+# and need another file from the same download page.
 # The project publishes a SHA-256 digest on its release page and no signature.
 # Source: https://download.racket-lang.org/releases/9.3/ (digest and URL in racket-env.sh)
 
@@ -32,17 +33,18 @@ cd -- "$(dirname -- "$0")"
 # install_racket - download the tarball, check it, and unpack it into $RACKET_PREFIX (no sudo).
 install_racket() {
     racket_cache=${XDG_CACHE_HOME:-$HOME/.cache}/hello-world-racket
-    explain "Download $RACKET_FILE (about 46 MB) from download.racket-lang.org into"
+    explain "Download $RACKET_FILE (about 40 MB) from download.racket-lang.org into"
     explain "$racket_cache, check its SHA-256 digest, and unpack it into $RACKET_PREFIX."
     confirm "Install Racket $RACKET_VERSION now?" \
         || { warn "Skipped. Run ./install.sh again when you are ready."; exit 1; }
 
     has_cmd curl || fail "curl is missing. Install it, then run this script again."
-    has_cmd shasum || fail "shasum is missing; it checks the download."
+    # Git Bash ships sha256sum but not shasum; macOS ships shasum but not sha256sum.
+    if has_cmd sha256sum; then racket_sum="sha256sum -c -"; elif has_cmd shasum; then racket_sum="shasum -a 256 -c -"; else fail "sha256sum or shasum is missing; it checks the download."; fi
     mkdir -p "$racket_cache"
     [ -f "$racket_cache/$RACKET_FILE" ] || curl -fL -o "$racket_cache/$RACKET_FILE" "$RACKET_URL"
     # The checksum proves the file is exactly the Racket 9.3 tarball from the release page.
-    echo "$RACKET_SHA256  $racket_cache/$RACKET_FILE" | shasum -a 256 -c - \
+    echo "$RACKET_SHA256  $racket_cache/$RACKET_FILE" | $racket_sum \
         || fail "Checksum mismatch: delete $racket_cache/$RACKET_FILE and retry."
 
     # Unpack to a temporary folder first, so a failed unpack never leaves a half-installed prefix.
@@ -59,7 +61,7 @@ install_racket() {
 
 step "1/2 Check whether Racket is installed"
 explain "WHY: hello.rkt is run by the racket program ($RACKET_BIN/racket)."
-if [ -x "$RACKET_BIN/racket" ]; then
+if [ -x "$RACKET_BIN/racket$RACKET_EXE" ]; then
     ok "Racket found: $("$RACKET_BIN/racket" --version 2>&1 | head -n 1)"
     exit 0
 fi
@@ -67,14 +69,11 @@ warn "Racket is not installed in $RACKET_PREFIX."
 
 step "2/2 Install Racket $RACKET_VERSION"
 explain "WHY: the project distributes Racket as a tarball, so it is unpacked in your home folder (see racket-env.sh)."
-case "$TF_OS" in
-    macos-intel)
-        install_racket ;;
-    macos-arm|linux)
-        fail "This script has the macOS Intel tarball only. Pick the file for your system at https://download.racket-lang.org/releases/$RACKET_VERSION/ and unpack it into $RACKET_PREFIX." ;;
-    *)
-        fail "This operating system is not verified. See https://download.racket-lang.org/releases/$RACKET_VERSION/" ;;
-esac
+if [ -n "$RACKET_FILE" ]; then
+    install_racket
+else
+    fail "No Racket archive is pinned for this system. Pick the file for it at https://download.racket-lang.org/releases/$RACKET_VERSION/ and unpack it into $RACKET_PREFIX."
+fi
 
-[ -x "$RACKET_BIN/racket" ] || fail "'$RACKET_BIN/racket' was not found after unpacking. See the messages above."
+[ -x "$RACKET_BIN/racket$RACKET_EXE" ] || fail "'$RACKET_BIN/racket' was not found after unpacking. See the messages above."
 ok "Racket $RACKET_VERSION is ready in $RACKET_PREFIX. Next: ./run.sh"

@@ -52,7 +52,7 @@ wait_for_boot() {
         tf_tries=$((tf_tries - 1))
         sleep 2
     done
-    fail "The emulator did not finish booting. Read $EMU_LOG."
+    { tail -n 30 "$EMU_LOG" >&2; fail "The emulator did not finish booting. Read $EMU_LOG."; }
 }
 
 # boot_emulator - reuse a running emulator, or start $AVD_NAME and wait.
@@ -68,15 +68,23 @@ boot_emulator() {
     explain "Flags: -no-window keeps the emulator in the background, -no-snapshot boots clean,"
     explain "-gpu swiftshader_indirect uses software rendering (the only GPU mode that worked on this Mac)."
     mkdir -p "$(dirname "$EMU_LOG")"
+    ensure_kvm     # Linux only: lets the emulator open /dev/kvm (see scripts/common.sh)
     # nohup keeps the emulator alive after this script exits; its log goes to EMU_LOG.
+    # On Linux the emulator refuses to start ("not enough disk space") when the free space
+    # on the disk is smaller than the default data partition. A hello-world app needs far
+    # less, so -partition-size (in MB, see the emulator command-line reference) shrinks it.
+    EMU_EXTRA=""
+    [ "$TF_OS" = linux ] && EMU_EXTRA="-partition-size 2048"
+    # EMU_EXTRA is intentionally unquoted so that it splits into the flag and its value.
+    # shellcheck disable=SC2086
     nohup emulator -avd "$AVD_NAME" -no-window -no-audio -no-snapshot -no-boot-anim \
-        -gpu swiftshader_indirect >"$EMU_LOG" 2>&1 &
+        -gpu swiftshader_indirect $EMU_EXTRA >"$EMU_LOG" 2>&1 &
     STARTED_EMULATOR=1
     # Wait until the new device appears in `adb devices`, then until it has booted.
     tf_tries=60
     while [ -z "$(adb devices | awk '/^emulator-/ && $2 == "device" { print $1 }')" ]; do
         tf_tries=$((tf_tries - 1))
-        [ "$tf_tries" -gt 0 ] || fail "The emulator did not appear in adb devices. Read $EMU_LOG."
+        [ "$tf_tries" -gt 0 ] || { tail -n 30 "$EMU_LOG" >&2; df -h "$HOME" >&2 || true; fail "The emulator did not appear in adb devices. Read $EMU_LOG."; }
         sleep 2
     done
     SERIAL=$(adb devices | awk '/^emulator-/ && $2 == "device" { print $1; exit }')

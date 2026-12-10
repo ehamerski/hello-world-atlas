@@ -95,8 +95,8 @@ need them.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Homebrew `lua` 5.5.1. |
 | macOS Apple Silicon | ⚠️ not verified | Same command as Intel (`brew install lua`). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `lua5.4` with apt when it is missing [6]. The scripts call `lua5.4`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. Lua.org distributes source code only [1]. If `lua` is missing, `install.sh` installs the MSYS2 Lua package (Lua 5.5) with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and adds `C:\msys64\ucrt64\bin` to the end of PATH. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `lua5.4` with apt when it is missing [6]. The scripts call `lua5.4`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. Lua.org distributes source code only [1]. If `lua` is missing, `install.sh` installs the MSYS2 Lua package (Lua 5.5) with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and adds `C:\msys64\ucrt64\bin` to the end of PATH. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

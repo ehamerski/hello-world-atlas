@@ -25,10 +25,13 @@ cd -- "$(dirname -- "$0")"
 
 step "Open the Hello World window"
 explain "WHY: the LCL draws the window with the native toolkit (Cocoa on macOS)."
-[ -x build/hello ] || fail "build/hello was not found. Run ./build.sh first."
+# Windows programs end in .exe.
+OUT=build/hello
+[ "$TF_OS" = windows ] && OUT=build/hello.exe
+[ -x "$OUT" ] || fail "$OUT was not found. Run ./build.sh first."
 if is_verify "$@"; then
     # TF_VERIFY=1 makes hello.lpr print the line and close the window after 2 seconds.
-    TF_VERIFY=1 ./build/hello
+    TF_VERIFY=1 "./$OUT"
 else
-    ./build/hello
+    "./$OUT"
 fi

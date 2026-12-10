@@ -19,8 +19,13 @@ cd -- "$(dirname -- "$0")"
 # Shared helpers: step/explain/fail.
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ./cim-env.sh
 
 step "Run the program"
 explain "WHY: build/hello is the native program that build.sh made from hello.sim."
 [ -x build/hello ] || fail "build/hello was not found. Run ./build.sh first."
+# On Linux the program loads libcim.so from the folder where install.sh put it, and the
+# loader only searches system folders unless told (macOS stores the full path in the file).
+LD_LIBRARY_PATH="$CIM_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
 ./build/hello

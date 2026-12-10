@@ -131,8 +131,8 @@ Open [`Program.cs`](Program.cs) and [`hello-desktop.csproj`](hello-desktop.cspro
 |---|---|---|
 | macOS Intel | ✅ verified (2026-12-07) | .NET SDK 10.0.404, Avalonia 12.2.1. The window follows the system appearance: "By default, Avalonia inherits the theme variant set by the system-wide user preference" [11], so it is dark on the development machine. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. The native libraries in `runtimes/osx/native` are universal binaries (`file` reports `x86_64` and `arm64`). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs Microsoft's `dotnet-install.sh` (channel 10.0) into `~/.dotnet` when no .NET 10 SDK is found [2]. It then runs `dotnet restore`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install the SDK: if no .NET 10 SDK is found it prints `winget install --id Microsoft.DotNet.SDK.10 -e` and stops. It then runs `dotnet restore`. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs Microsoft's `dotnet-install.sh` (channel 10.0) into `~/.dotnet` when no .NET 10 SDK is found [2]. It then runs `dotnet restore`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install the SDK: if no .NET 10 SDK is found it prints `winget install --id Microsoft.DotNet.SDK.10 -e` and stops. It then runs `dotnet restore`. |
 
 ## Expected output
 `./run.sh --verify`:

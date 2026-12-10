@@ -88,6 +88,10 @@ install_cmdline_tools() {
     if [ "$TF_OS" = macos-arm ]; then
         zip_name="commandlinetools-mac_arm64-${CMDLINE_TOOLS_BUILD}_latest.zip"
         expected=$CMDLINE_TOOLS_SHA256_MAC_ARM64
+    elif [ "$TF_OS" = linux ]; then
+        [ "$(uname -m)" = x86_64 ] || fail "The pinned Linux tools are for x86_64 only. See https://developer.android.com/studio#command-line-tools-only"
+        zip_name="commandlinetools-linux-${CMDLINE_TOOLS_BUILD}_latest.zip"
+        expected=$CMDLINE_TOOLS_SHA256_LINUX_X86_64
     else
         zip_name="commandlinetools-mac_x86_64-${CMDLINE_TOOLS_BUILD}_latest.zip"
         expected=$CMDLINE_TOOLS_SHA256_MAC_X86_64
@@ -157,11 +161,22 @@ else
                 install_pkg "Gradle" brew install gradle || exit 1
             fi ;;
         linux)
-            explain "Debian and Ubuntu package an old Gradle. Install a current one with SDKMAN!"
-            explain "(https://sdkman.io/) or as described at"
-            explain "    https://docs.gradle.org/current/userguide/installation.html"
-            explain "For example, after installing SDKMAN!:  sdk install gradle"
-            exit 1 ;;
+            explain "Debian and Ubuntu package an old Gradle, so this script unpacks the official"
+            explain "Gradle $GRADLE_VERSION distribution into $GRADLE_HOME (no sudo)."
+            confirm "Download Gradle $GRADLE_VERSION (about 130 MB) and unpack it now?" || {
+                warn "Skipped. Run this script again when you are ready."
+                exit 1
+            }
+            has_cmd unzip || install_pkg "unzip" sudo apt-get install -y unzip || exit 1
+            gradle_tmp=$(mktemp -d)
+            curl -fL -o "$gradle_tmp/gradle.zip" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+            [ "$(sha256_of "$gradle_tmp/gradle.zip")" = "$GRADLE_SHA256" ] \
+                || { rm -rf "$gradle_tmp"; fail "The checksum of the Gradle download does not match. Nothing was unpacked."; }
+            unzip -q "$gradle_tmp/gradle.zip" -d "$gradle_tmp"
+            mkdir -p "$HOME/.local"
+            rm -rf "$GRADLE_HOME"
+            mv "$gradle_tmp/gradle-$GRADLE_VERSION" "$GRADLE_HOME"
+            rm -rf "$gradle_tmp" ;;
         windows)
             explain "On Windows run this in PowerShell, then reopen Git Bash:"
             explain "    winget install --id Gradle.Gradle -e"
@@ -182,8 +197,8 @@ if [ -x "$SDKMANAGER" ]; then
 else
     warn "The command-line tools are not in $ANDROID_HOME/cmdline-tools/latest."
     case "$TF_OS" in
-        macos-intel|macos-arm) install_cmdline_tools ;;
-        *) fail "This script downloads the tools on macOS only. Download the command-line tools from https://developer.android.com/studio#command-line-tools-only, unpack them into $ANDROID_HOME/cmdline-tools/latest, and run this script again." ;;
+        macos-intel|macos-arm|linux) install_cmdline_tools ;;
+        *) fail "This script downloads the tools on macOS and Linux only. Download the command-line tools from https://developer.android.com/studio#command-line-tools-only, unpack them into $ANDROID_HOME/cmdline-tools/latest, and run this script again." ;;
     esac
 fi
 
@@ -232,7 +247,8 @@ else
 fi
 
 step "5/6 Check that the emulator can use hardware acceleration"
-explain "WHY: without an accelerator the emulator runs the Android system in software, which is very slow. On macOS the accelerator is Hypervisor.Framework (HVF) [3]."
+explain "WHY: without an accelerator the emulator runs the Android system in software, which is very slow. On macOS the accelerator is Hypervisor.Framework (HVF) and on Linux it is KVM [3]."
+ensure_kvm
 if emulator -accel-check; then
     ok "Hardware acceleration is available."
 else

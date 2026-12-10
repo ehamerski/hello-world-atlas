@@ -88,8 +88,8 @@ like C needs a separate `build.sh` that produces an executable before
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | The system `/usr/bin/perl`, version 5.34.1 (`perl -v`). |
 | macOS Apple Silicon | ⚠️ not verified | Same: macOS includes Perl [2]. `brew install perl` for a newer one [7]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `perl` with apt when it is missing [8]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. Git Bash comes with a Perl, so `install.sh` finds it. If `perl` is missing, it prints the Strawberry Perl steps [2] and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `perl` with apt when it is missing [8]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. Git Bash comes with a Perl, so `install.sh` finds it. If `perl` is missing, it prints the Strawberry Perl steps [2] and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

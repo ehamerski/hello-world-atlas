@@ -10,5 +10,5 @@ plugins {
 
     // The Compose compiler plugin: it rewrites the @Composable functions. Its
     // version must match the Kotlin version that the build uses.
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
 }

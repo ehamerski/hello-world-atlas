@@ -26,7 +26,8 @@ Open <http://localhost:8080/> in your browser.
 
 | Script | What it does | Why it is needed |
 |---|---|---|
-| `install.sh` | Checks for the `dart` command; installs via Homebrew or APT if missing, asking before each step | The Dart VM is needed to run server.dart |
+| `install.sh` | Checks for the `dart` command; installs via Homebrew, APT or (Windows) the official zip if missing, asking before each step | The Dart VM is needed to run server.dart |
+| `dart-env.sh` | Sourced by `install.sh` and `run.sh`. On Windows it pins the SDK zip and its SHA-256 digest, and puts the unpacked SDK `bin` folder on `PATH` for the running script only. | One place holds the version and the digest. Your shell `PATH` stays unchanged. |
 | `run.sh` | Runs `dart server.dart`; `--verify` starts the server, curls it, then stops | Serves the HTML page on localhost:8080 |
 
 ## Folder structure
@@ -66,8 +67,8 @@ Layout reference: [HttpServer class](https://api.dart.dev/dart-io/HttpServer-cla
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Dart SDK 3.13.7, Homebrew `dart-sdk` |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew `dart-sdk` provides arm64 builds |
-| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | Dart is installed from the APT repository from Google. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. Add Google's repository [11], then run `sudo apt-get install dart` [12]. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no Dart SDK and stopped. Install it with `winget install --id Google.DartSDK`, the command on the Dart page [12], then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). Dart is installed from the APT repository from Google. Add Google's repository [11], then run `sudo apt-get install dart` [12]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `dartsdk-windows-x64-release.zip` (3.13.7) from the Dart archive on `storage.googleapis.com` [12], checks the SHA-256 digest that the Dart team publishes next to it and unpacks it with PowerShell `Expand-Archive` into `~/.local/dart-sdk-3.13.7`. Run `./run.sh` in Git Bash after `./install.sh`. |
 
 **Google's signing key is checked by fingerprint, not by digest.** On Linux,
 `install.sh` saves the key for Google's APT repository to

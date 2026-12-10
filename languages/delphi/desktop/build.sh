@@ -48,5 +48,8 @@ set -x
 "$LAZBUILD" $LAZBUILD_OPTS --bm=Default hello.lpi
 { set +x; } 2>/dev/null
 
-[ -x build/hello ] || fail "build/hello was not produced. See the messages above."
-ok "Built build/hello. Next: ./run.sh"
+# Windows programs end in .exe.
+OUT=build/hello
+[ "$TF_OS" = windows ] && OUT=build/hello.exe
+[ -x "$OUT" ] || fail "$OUT was not produced. See the messages above."
+ok "Built $OUT. Next: ./run.sh"

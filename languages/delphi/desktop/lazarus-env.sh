@@ -28,6 +28,14 @@ FPC_DIR=${FPC_DIR:-$HOME/.local/fpc-$FPC_VERSION}
 if [ -x "$FPC_DIR/bin/fpc" ]; then
     PATH=$FPC_DIR/bin:$PATH
 fi
+# Windows: install.sh installs Lazarus with Chocolatey, which brings Free Pascal 3.2.2 in
+# C:\lazarus\fpc\3.2.2\bin\x86_64-win64 (not on PATH). Source: the package's install
+# script, https://community.chocolatey.org/packages/lazarus
+# ("lazarus-4.0-fpc-3.2.2-win64.exe", default folder C:\lazarus).
+FPC_WIN_BIN=/c/lazarus/fpc/$FPC_VERSION/bin/x86_64-win64
+if [ -f "$FPC_WIN_BIN/fpc.exe" ]; then
+    PATH=$FPC_WIN_BIN:$PATH
+fi
 FPC=fpc
 
 LAZARUS_VERSION=4.8
@@ -37,6 +45,12 @@ LAZARUS_DIR=${LAZARUS_DIR:-$HOME/.local/lazarus-$LAZARUS_VERSION}
 if [ -x "$LAZARUS_DIR/lazbuild" ]; then
     LAZBUILD=$LAZARUS_DIR/lazbuild
     LAZBUILD_OPTS="--lazarusdir=$LAZARUS_DIR --pcp=$LAZARUS_DIR/config"
+elif [ -x /c/lazarus/lazbuild.exe ]; then
+    # Windows: the Chocolatey package installs Lazarus in C:\lazarus. lazbuild is told where
+    # Lazarus is, and keeps its settings in ~/.lazarus. cygpath -m turns a Git Bash path into
+    # the C:/... form a Windows program understands.
+    LAZBUILD=/c/lazarus/lazbuild.exe
+    LAZBUILD_OPTS="--lazarusdir=$(cygpath -m /c/lazarus) --pcp=$(cygpath -m "$HOME/.lazarus")"
 else
     LAZBUILD=lazbuild
     LAZBUILD_OPTS=

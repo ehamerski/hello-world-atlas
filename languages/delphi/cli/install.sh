@@ -9,9 +9,9 @@
 #       Pascal is free software (GPL/LGPL with the FPC linking exception).
 # HOW:  ./install.sh       (run once; safe to run again)
 #
-# Platforms: macOS Intel (verified on the development machine). Linux is
-# documented (Debian/Ubuntu package "fpc") and NOT verified for this
-# implementation. Windows (Git Bash) is documented and NOT verified.
+# Platforms: macOS Intel (verified on the development machine). Linux uses the
+# Debian/Ubuntu package "fpc"; Windows (Git Bash) uses Chocolatey's "lazarus" package, which
+# brings Free Pascal 3.2.2 (runs only on the CI runner).
 # Sources: the official Free Pascal download page for macOS
 # (https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/3.2.2/), and
 # the Free Pascal home page (https://www.freepascal.org/).
@@ -79,7 +79,14 @@ case "$TF_OS" in
     linux)
         install_pkg "Free Pascal" sudo apt-get install -y fpc || exit 1 ;;
     windows)
-        fail "Install Free Pascal $FPC_VERSION from https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/ and retry." ;;
+        # Chocolatey's "lazarus" package runs the official Lazarus installer (Lazarus 4.0 with
+        # Free Pascal 3.2.2) silently and checks the SHA-256 of the download:
+        # https://community.chocolatey.org/packages/lazarus
+        # Chocolatey needs an administrator terminal, which a CI runner is.
+        has_cmd choco || fail "Chocolatey (choco) is missing. Install it from https://chocolatey.org/install or download Free Pascal from https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/"
+        install_pkg "Free Pascal 3.2.2 (with Lazarus 4.0)" choco install -y --no-progress lazarus --version=4.0.0 || exit 1
+        # Read delphi-env.sh again: it now finds C:\lazarus\fpc\...\fpc.exe.
+        . ./delphi-env.sh ;;
     *)
         fail "Unknown OS. See https://sourceforge.net/projects/freepascal/files/" ;;
 esac

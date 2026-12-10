@@ -21,8 +21,11 @@ cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
 
-[ -x build/hello ] || fail "build/hello was not found. Run ./build.sh first."
+# On Windows the compiled program is build/hello.exe (see ZIG_EXE in zig-env.sh).
+HELLO=build/hello
+[ -f build/hello.exe ] && HELLO=build/hello.exe
+[ -x "$HELLO" ] || fail "$HELLO was not found. Run ./build.sh first."
 
 step "Run the program"
-explain "WHY: build/hello is the native program that build.sh made from hello.zig."
-./build/hello
+explain "WHY: $HELLO is the native program that build.sh made from hello.zig."
+"./$HELLO"

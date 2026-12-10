@@ -28,3 +28,23 @@ for tf_brew_bin in /usr/local/bin /opt/homebrew/bin /home/linuxbrew/.linuxbrew/b
         break
     fi
 done
+# Windows: install.sh installs OCaml from MSYS2 (pre-installed on GitHub's Windows images in
+# C:\msys64; https://www.msys2.org/). Its UCRT64 packages put ocamlopt and the gcc that it
+# calls in C:\msys64\ucrt64\bin, which is not on PATH, so it goes first here. The package
+# "mingw-w64-ucrt-x86_64-ocaml" carries OCaml 5.4.1 (https://packages.msys2.org/), not the
+# 5.5.2 that Homebrew builds.
+OCAML_EXE=
+if [ "${TF_OS:-}" = windows ]; then
+    OCAML_EXE=.exe
+    MSYS2_ROOT=${MSYS2_ROOT:-/c/msys64}
+    PATH=$MSYS2_ROOT/ucrt64/bin:$PATH
+    # The MSYS2 package bakes the standard library folder into ocamlopt.exe as
+    # "/ucrt64/lib/ocaml", a path only MSYS2's own tools understand. A native
+    # Windows program reads it as \ucrt64\lib\ocaml on the current drive, finds
+    # no stdlib.cmi and stops with "Unbound module Stdlib". OCAMLLIB names the
+    # standard library folder explicitly; without it the folder given when
+    # OCaml was built is used (https://ocaml.org/manual/5.4/runtime.html, "OCAMLLIB").
+    # cygpath -m gives the C:/msys64/... form that the compiler can open.
+    OCAMLLIB=$(cygpath -m "$MSYS2_ROOT/ucrt64/lib/ocaml")
+    export MSYS2_ROOT PATH OCAMLLIB
+fi

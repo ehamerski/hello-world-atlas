@@ -130,8 +130,8 @@ this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, JavaFX 21.0.13.1 (`mac` JAR files). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Maven picks the `mac-aarch64` JavaFX JAR files [7]. Use an arm64 JDK (the `temurin@21` cask installs one on Apple Silicon). |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. Maven picks the `linux` JAR files [7]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. Maven picks the `win` JAR files [7]. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. Maven picks the `linux` JAR files [7]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. Maven picks the `win` JAR files [7]. |
 
 ## Expected output
 `./run.sh` opens a small window titled "Hello, World!" with the text

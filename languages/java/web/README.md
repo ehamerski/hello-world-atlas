@@ -117,8 +117,8 @@ application" [2].
 |---|---|---|
 | macOS Intel | ✅ verified (2026-12-07) | Temurin 21.0.8, Maven 3.9.16, Spring Boot 4.2.0, Tomcat 11.0.27. Starts in about 2–3 s. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. Spring Boot is pure Java, so the same JAR file runs on any JVM for Java 21 or newer. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [10]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [10]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C):

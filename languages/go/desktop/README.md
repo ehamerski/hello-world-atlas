@@ -19,13 +19,13 @@ close the window.
 |---|---|---|
 | Go 1.25 or newer | Go 1.27.3 (Homebrew) | compiles the program; downloads Fyne |
 | A C compiler | Apple clang 21.0.0 (Command Line Tools 26.6) | Fyne contains C code that `go build` compiles through **cgo** |
-| Fyne | v2.8.3 (pinned in `go.mod`) | the GUI toolkit; downloaded by `go build`, not by `install.sh` |
+| Fyne | v2.8.4 (pinned in `go.mod`) | the GUI toolkit; downloaded by `go build`, not by `install.sh` |
 | Linux only: graphics headers | not verified | OpenGL, X11, and Wayland development packages (see Platform notes). |
 
 Fyne's README says: "you will need Go version 1.22 or later, a C compiler
 and your system's development tools" [1]. Its Quick Start explains why the
 C compiler is there: it is needed "to connect with system graphics
-drivers" [2]. Fyne v2.8.3 was published on 2026-11-20 [3]. Fyne itself
+drivers" [2]. Fyne v2.8.4 was published on 2026-12-01 [3]. Fyne itself
 needs Go 1.22, but `go.mod` here says `go 1.25.0` because it pins
 `golang.org/x/image` v0.43.0, a patched version of an indirect dependency
 that needs Go 1.25 (its own `go.mod` says `go 1.25.0`). v0.43.0 is the
@@ -74,9 +74,9 @@ desktop/
 - The same "basic command" layout as [../cli](../cli/README.md#folder-structure):
   one `main.go` at the module root [4].
 - **`go.mod`** now has `require` lines. The first, `fyne.io/fyne/v2
-  v2.8.2`, is the one this program imports. The second block is marked
+  v2.8.4`, is the one this program imports. The second block is marked
   `// indirect`: modules Fyne itself needs. They were written by
-  `go get fyne.io/fyne/v2@v2.8.3` and `go mod tidy`, the commands Fyne's
+  `go get fyne.io/fyne/v2@v2.8.4` and `go mod tidy`, the commands Fyne's
   README shows for adding it to a project [1].
 - **`go.sum`** holds a checksum for every module version. "After
   downloading a .mod or .zip file, the go command computes a cryptographic
@@ -135,7 +135,7 @@ Open [`main.go`](main.go) next to this list.
   designed to build applications that run on desktop and mobile devices
   with a single codebase" [1].
 - **Open source and maintained:** Fyne uses the BSD-3-Clause license [1],
-  and its project published several releases in 2026, including v2.8.3 [3].
+  and its project published several releases in 2026, including v2.8.4 [3].
 - **Plain `go build`** is enough to build and run. Fyne also has an optional
   `fyne` tool whose `package` command makes an application bundle
   (`.app` or `.exe`) with an icon; Fyne's documentation adds: "Of course you can still run your
@@ -145,10 +145,10 @@ Open [`main.go`](main.go) next to this list.
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-12-07) | Go 1.27.4, Fyne v2.8.3, Apple clang 21.0.0 (Command Line Tools only, no Xcode app). |
+| macOS Intel | ✅ verified (2026-12-08) | Go 1.27.4, Fyne v2.8.4, Apple clang 21.0.0 (Command Line Tools only, no Xcode app). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands: `brew install go` and `xcode-select --install` [2]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does not install Go: if Go 1.25 or newer is missing it prints the go.dev archive steps [6] and stops. It installs `gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev` with apt when `gcc` or the graphics headers are missing [2]. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` does not install Go 1.25. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Go or a C compiler: when Go 1.25 or newer or `gcc` is missing it prints the `winget` Go command or the MSYS2 steps [2] and stops. Fyne's README warns: "The first compilation of Fyne on Windows can take up to 10 minutes" [1]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does not install Go: if Go 1.25 or newer is missing it prints the go.dev archive steps [6] and stops. It installs `gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev` with apt when `gcc` or the graphics headers are missing [2]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Go or a C compiler: when Go 1.25 or newer or `gcc` is missing it prints the `winget` Go command or the MSYS2 steps [2] and stops. Fyne's README warns: "The first compilation of Fyne on Windows can take up to 10 minutes" [1]. WSL not verified; it behaves like Linux, and a window needs WSLg or an X server. |
 
 ## Expected output
 `./run.sh` opens this window (on the test machine, macOS was in dark mode,
@@ -170,12 +170,12 @@ Hello, World!
 ## Sources
 1. `fyne-io/fyne` (README, license). GitHub. <https://github.com/fyne-io/fyne> (accessed 2026-10-31)
 2. Getting Started (Quick Start: prerequisites per OS, first build). Fyne. <https://docs.fyne.io/started/quick/> (accessed 2026-10-31)
-3. Fyne v2.8.3 (version history and publish date). pkg.go.dev.
- <https://pkg.go.dev/fyne.io/fyne/v2@v2.8.3> (accessed 2026-12-07)
+3. Fyne v2.8.4 (version history and publish date). pkg.go.dev.
+ <https://pkg.go.dev/fyne.io/fyne/v2@v2.8.4> (accessed 2026-12-08)
 4. Organizing a Go module. The Go Authors. <https://go.dev/doc/modules/layout> (accessed 2026-10-31)
 5. Go Modules Reference (major version suffixes, go.sum). The Go Authors. <https://go.dev/ref/mod> (accessed 2026-10-31)
 6. The Go Programming Language Specification (Short variable declarations, Go statements). The Go Authors. <https://go.dev/ref/spec> (accessed 2026-10-31)
-7. Fyne v2.8.3 API: app.New, App, Window, Lifecycle, widget.NewLabel. pkg.go.dev. <https://pkg.go.dev/fyne.io/fyne/v2@v2.8.3> (accessed 2026-10-31; also read with `go doc` from the downloaded module)
+7. Fyne v2.8.4 API: app.New, App, Window, Lifecycle, widget.NewLabel. pkg.go.dev. <https://pkg.go.dev/fyne.io/fyne/v2@v2.8.4> (accessed 2026-10-31; also read with `go doc` from the downloaded module)
 8. Goroutines and threading. Fyne. <https://docs.fyne.io/started/goroutines/> (accessed 2026-10-31)
 9. Fyne home page. Fyne. <https://fyne.io/> (accessed 2026-10-31)
 10. Packaging for desktop. Fyne. <https://docs.fyne.io/started/packaging/> (accessed 2026-10-31)

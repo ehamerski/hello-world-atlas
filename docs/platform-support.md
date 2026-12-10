@@ -10,8 +10,8 @@ own machine, see [Run it on Linux](#run-it-on-linux) and
 |---|---|
 | macOS on Intel (x86-64) | ✅ verified on the development machine (each README's Platform notes give the date) |
 | macOS on Apple Silicon | ⚠️ not verified, except the [Swift iOS app](../languages/swift/mobile-ios/README.md) on a CI runner |
-| Linux (Ubuntu, x86-64) | ✅ verified in CI on 2026-11-06: the 67 implementations in that run. ⚠️ Not verified in CI: the implementations added after it |
-| Windows (Git Bash) | ✅ verified in CI on 2026-11-06: the 66 implementations in that run (the [Lua desktop app](../languages/lua/desktop/README.md) was skipped). ⚠️ Not verified in CI: the implementations added after it |
+| Linux (Ubuntu, x86-64) | ✅ verified in CI (2026-12-08 to 2026-12-10): 99 implementations. 4 have a documented limit |
+| Windows (Git Bash) | ✅ verified in CI (2026-12-08 to 2026-12-10): 95 implementations. 8 have a documented limit |
 | Windows (WSL) | ⚠️ not verified |
 
 **Verified** means that the implementation was installed, built and run
@@ -50,10 +50,9 @@ each folder leaves running, also when you press Ctrl+C.
 
 ## Run it on Linux
 These steps follow the official documentation of each tool (see
-[Sources](#sources)). They are not a test result. The Linux commands were
-run only where this page says so: in an Ubuntu 24.04 container, by
-`scripts/linux-container/run.sh`, for the implementations whose Linux row
-in the README says so.
+[Sources](#sources)). They are not a test result. The test results are in
+each README's Platform notes table and in
+[Linux and Windows in CI](#linux-and-windows-in-ci).
 
 1. Install Git. The Pro Git book gives this command for Debian-based
    systems such as Ubuntu [1]:
@@ -119,7 +118,7 @@ You have two routes. Both run the same `.sh` files.
 | What you get | A Bash emulation that comes with Git for Windows [3] | A Linux distribution, Ubuntu by default [4] |
 | Install | Download Git for Windows [3] | `wsl --install` in an administrator PowerShell, then restart [4] |
 | Toolchains | Windows installers, for example with `winget` [5] | Linux packages with `apt-get`, as in the Linux steps |
-| Verified here | Yes, in CI on 2026-11-06 for the implementations in that run | No |
+| Verified here | Yes, in CI (2026-12-08 to 2026-12-10) for 95 implementations | No |
 | Choose it when | You want the Windows versions of the tools | You want the Linux steps and the Linux package names |
 
 **Git Bash.** Download Git for Windows from the official page, or install
@@ -211,41 +210,36 @@ the version it finds; on a machine without them it prints the install
 steps and stops, as each README's Platform notes say.
 Folders that cannot run on one system are listed, with the reason and a
 source, in [`ci/skip.yml`](../ci/skip.yml), and `verify-all.sh` prints
-them as skipped. There is one: the Lua desktop app on Windows. The
-runner has no GPU, and LÖVE needs OpenGL 2.1 or later.
+them as skipped. Those are the documented limits below.
 
-The last run that passed was on 2026-11-06, on the `develop` branch; it
-ran every implementation that existed on that day. Of the later runs, one
-checked some implementations and is described below the table; the others
-stopped before any implementation ran, so they verify nothing:
+The workflow ran on the `develop` branch on 2026-12-08 (every
+implementation), on 2026-12-09 (the languages that had failed) and on
+2026-12-10 (the last fixes). For each implementation, the date in its
+README is the day of the latest run in which it passed, and no program
+file of it has changed since. Totals:
 
-| Runner label | Image | Result |
-|---|---|---|
-| `ubuntu-latest` | Ubuntu 26.04, x86-64 | 67 passed, 0 failed, 1 documented only |
-| `windows-latest` | Windows Server 2025, Git Bash | 66 passed, 0 failed, 1 skipped, 1 documented only |
+| Runner label | Image | Verified | Documented limit |
+|---|---|---|---|
+| `ubuntu-latest` | Ubuntu 26.04, x86-64 | 99 | 4 |
+| `windows-latest` | Windows Server 2025, Git Bash | 95 | 8 |
 
-Two smaller checks ran on 2026-11-25:
+The documented limits are:
 
-- **Windows, in CI.** One manual run of the same workflow, on a branch of the
-  repository, ran 13 language jobs on `windows-latest`. Four passed:
-  `bash`, `fsharp`, `r` and `visual-basic`, which cover Bash cli, F# cli
-  and web, R cli, and Visual Basic cli and web. The other nine failed, and
-  the README of each affected implementation says why (for example, that
-  `install.sh` found a missing toolchain). Those implementations are **not
-  verified** on Windows.
-- **Linux, in a container.** `scripts/linux-container/run.sh` ran
-  `verify-all.sh --install` in an Ubuntu 24.04 container (x86-64) for
-  32 implementations. Eleven passed; the Linux row of each of the others
-  says what stopped it.
+- **Linux, 4.** `dart/desktop` (only a macOS Flutter project),
+  `objectivec/desktop` (AppKit exists only on macOS), `swift/desktop`
+  (SwiftUI exists only on Apple platforms) and `swift/mobile-ios` (the iOS
+  Simulator ships only in Xcode on macOS).
+- **Windows, 8.** The same four, plus `dart/mobile-flutter` and
+  `kotlin/mobile-android` (the x86-64 Android emulator needs hardware
+  acceleration, which GitHub documents for its Linux runners only),
+  `lua/desktop` (the runner has no GPU, and LÖVE needs OpenGL 2.1 or
+  later) and `swift/web` (Vapor 4 does not build on Windows).
 
-The implementations added after 2026-11-06 and not covered by either check
-(for example the Dart, Swift,
-Objective-C and Smalltalk folders) are **not verified in CI**: their
-Linux and Windows rows say **not verified**, and their macOS Intel row
-gives the result on the development machine. An implementation that
-passed on 2026-11-06 may have changed since; its macOS Intel row gives
-the date of its latest check. Each README's Platform notes table says
-which case applies.
+On Linux, the `dart` job deletes the preinstalled .NET, GHC, Android and
+CodeQL folders before it runs, to leave disk space for the Flutter and
+Android downloads. No other language job does this.
+
+WSL is not part of the CI runs. Run it as the Linux steps say.
 
 The runner labels and the software on each image are listed in the
 [GitHub Actions runner images](https://github.com/actions/runner-images)
@@ -256,8 +250,8 @@ with the image
 ## Known limits
 - **Three verified platforms.** macOS on Intel is verified on the
   development machine; Linux (Ubuntu on x86-64) and Windows (Git Bash)
-  were verified in CI on 2026-11-06, for the implementations that existed
-  then. macOS on Apple Silicon, other Linux distributions,
+  were verified in CI from 2026-12-08 to 2026-12-10, except for the
+  documented limits. macOS on Apple Silicon, other Linux distributions,
   Linux on ARM and WSL are documented, not tested.
 - **The machine already had the toolchains.** The clean clone ran on a
   computer that already had the compilers installed. `install.sh` did

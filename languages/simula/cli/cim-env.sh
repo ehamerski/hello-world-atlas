@@ -23,3 +23,16 @@ CIM_URL=https://ftp.gnu.org/gnu/cim/cim-$CIM_VERSION.tar.gz
 CIM_PREFIX=${CIM_PREFIX:-$HOME/.local/cim-$CIM_VERSION}
 CIM=$CIM_PREFIX/bin/cim
 export CIM_PREFIX
+# On Windows, Cim is built with MSYS2's compiler and needs MSYS2's runtime DLL
+# (msys-2.0.dll) and gcc, which cim calls to compile the generated C. Git Bash's own
+# tools stay first on PATH; the MSYS2 folder goes last.
+if [ "${TF_OS:-}" = windows ]; then
+    PATH="$PATH:/c/msys64/usr/bin"
+    export PATH
+    # cim writes the absolute path of cim.h into every generated hello.c, and the gcc that
+    # compiles it is a native Windows program that cannot open "/c/Users/..." (an MSYS-style
+    # path). cygpath -m gives the C:/Users/... form that Git Bash, MSYS2 and native gcc all open.
+    CIM_PREFIX=$(cygpath -m "$CIM_PREFIX")
+    CIM=$CIM_PREFIX/bin/cim
+    export CIM_PREFIX
+fi

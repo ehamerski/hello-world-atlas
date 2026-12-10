@@ -20,6 +20,7 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../use-swift-windows.sh
 
 PORT=${PORT:-8080}
 

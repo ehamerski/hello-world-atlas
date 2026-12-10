@@ -166,8 +166,8 @@ Open [`hello_wx.erl`](hello_wx.erl) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Erlang/OTP 29.1.2, `wx` 2.7, `wxWidgets` 3.2.12 from Homebrew. The window title bar is gray in the screenshot because the window was not the active one. |
 | macOS Apple Silicon | ⚠️ not verified | `brew install erlang` installs a bottle [3]. Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` and `erlang-wx` with apt when `erl`, `erlc` or the `wx` application is missing [4]. The window opens on a virtual X display (Xvfb). |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` unpacks the official 64-bit Erlang/OTP zip into `~/.local/otp-29.1.2` when it is missing, as in [../cli](../cli/README.md#platform-notes). The zip includes `wx` [5]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` and `erlang-wx` with apt when `erl`, `erlc` or the `wx` application is missing [4]. The window opens on a virtual X display (Xvfb). |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` unpacks the official 64-bit Erlang/OTP zip into `~/.local/otp-29.1.2` when it is missing, as in [../cli](../cli/README.md#platform-notes). The zip includes `wx` [5]. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` opens this window:

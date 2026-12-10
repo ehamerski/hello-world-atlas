@@ -65,8 +65,8 @@ Differences from other languages in this repository: blocks end with words
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | `install.sh` (SDK already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the .NET SDK supports it; not run |
-| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `install.sh` is the same script as on macOS. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. To install the SDK by hand, run `sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0` [4]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed with the .NET 10 SDK of the runner image. `install.sh` does not install the SDK: if it is missing, it points to `winget install Microsoft.DotNet.SDK.10`. WSL not verified. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` is the same script as on macOS. To install the SDK by hand, run `sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0` [4]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The runner image has the .NET 10 SDK. `install.sh` does not install the SDK: if it is missing, it points to `winget install Microsoft.DotNet.SDK.10`. WSL not verified. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

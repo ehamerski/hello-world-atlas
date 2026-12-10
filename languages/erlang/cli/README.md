@@ -133,8 +133,8 @@ versions do that, and `erlc` writes the files, so they have a `build.sh`.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Erlang/OTP 29.1.2 from Homebrew, built from source (no Intel bottle) [4]. |
 | macOS Apple Silicon | ⚠️ not verified | `brew install erlang` installs a pre-built bottle [4]. Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` with apt when `erl`, `erlc` or `escript` is missing [5]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not use a package manager. If Erlang/OTP is missing, it downloads the official 64-bit zip (`otp_win64_29.1.2.zip`), checks its SHA-256 checksum, and unpacks it into `~/.local/otp-29.1.2` (with 7-Zip when Git Bash has no `unzip`) [5]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `erlang` with apt when `erl`, `erlc` or `escript` is missing [5]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not use a package manager. If Erlang/OTP is missing, it downloads the official 64-bit zip (`otp_win64_29.1.2.zip`), checks its SHA-256 checksum, and unpacks it into `~/.local/otp-29.1.2` (with 7-Zip when Git Bash has no `unzip`) [5]. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

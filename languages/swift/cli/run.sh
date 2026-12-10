@@ -17,6 +17,7 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../use-swift-windows.sh
 
 [ -x ./hello ] || {
     explain "Compiling first (hello is missing)."

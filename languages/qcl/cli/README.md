@@ -75,8 +75,8 @@ examples but not here). The output format (`: ` prefix) is the interpreter's own
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `build.sh` and `run.sh`; QCL built from the archive with Homebrew readline. The plot command is not built |
 | macOS Apple Silicon | ⚠️ not verified | `install.sh` takes the readline folder from `brew --prefix readline`; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` builds the same archive against the system readline (`libreadline-dev`, with `flex`, `bison` and a C++ compiler) and prints `apt-get` hints. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the check stopped because `flex` was missing, although `install.sh` lists it. Run `./build.sh` and `./run.sh` after the install. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and points to WSL. Install WSL with `wsl --install` in an administrator PowerShell [5], open the Ubuntu shell, run `sudo apt-get install build-essential flex bison libreadline-dev`, then `./install.sh`, `./build.sh` and `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs the build tools with `sudo apt-get install -y build-essential flex bison libreadline-dev` (only the ones that are missing; it shows the command and asks first), then builds the archive from [1]. Then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` installs `make gcc flex bison libreadline-devel ncurses-devel` with `pacman` in MSYS2 (pre-installed on GitHub's Windows image in `C:\msys64`) and builds QCL in MSYS2's POSIX environment; `qcl.exe` needs MSYS2's `usr/bin` on `PATH`, which `qcl-env.sh` sets. Run `./build.sh` and `./run.sh` in Git Bash after `./install.sh`. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

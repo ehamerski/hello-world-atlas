@@ -55,8 +55,8 @@ GNU Smalltalk (gst) is the free implementation of the Smalltalk language, part o
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-06) | GNU Smalltalk 3.2.5, Homebrew `gnu-smalltalk` |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew `gnu-smalltalk` provides arm64 builds |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | APT package `gnu-smalltalk`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `gnu-smalltalk` is not in the Ubuntu 24.04 package lists. On releases that lack the package, build from source (see the GNU Smalltalk page [2]). Run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Use WSL or build from source. Install WSL with `wsl --install` in an administrator PowerShell [4], then follow the Linux steps in the Ubuntu shell and run `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). Ubuntu 24.04 has no `gnu-smalltalk` package, so `install.sh` builds the official 3.2.5 source release (`gst-env.sh` pins the URL and SHA-256 digest) into `~/.local/gst-3.2.5`; the build tools come from apt (`sudo apt-get install -y build-essential`). Run `./install.sh`, then `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` builds the same 3.2.5 source release in MSYS2's shell after installing `make`, `gcc` and the libraries with `pacman`; `gst-env.sh` adds the MSYS2 runtime folder to PATH. Run `./install.sh`, then `./run.sh`. |
 
 ## Expected output
 

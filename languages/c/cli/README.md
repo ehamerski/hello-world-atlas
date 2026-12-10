@@ -140,8 +140,8 @@ Open [`hello.c`](hello.c) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Apple clang 21.0.0 from the Command Line Tools (no Xcode app). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. The executable is built for arm64. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential` with apt when `cc` is missing [8]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install a compiler: if `cc` is missing it prints the MSYS2 steps (`pacman -S mingw-w64-ucrt-x86_64-gcc`) [7] and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential` with apt when `cc` is missing [8]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install a compiler: if `cc` is missing it prints the MSYS2 steps (`pacman -S mingw-w64-ucrt-x86_64-gcc`) [7] and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

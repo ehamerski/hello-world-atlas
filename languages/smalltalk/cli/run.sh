@@ -16,6 +16,8 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+# shellcheck source=./gst-env.sh
+. ./gst-env.sh
 
 require_cmd gst "GNU Smalltalk runs this program."
 

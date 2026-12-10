@@ -109,8 +109,8 @@ source into an executable before `run.sh` can start it.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Homebrew `php` 8.5.11. |
 | macOS Apple Silicon | ⚠️ not verified | Same command as Intel (`brew install php`); Homebrew builds `php` for Apple Silicon [8]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `php-cli` with apt when `php` is missing [14]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install PHP: if `php` is missing it prints the steps for the "VS17 x64 Non Thread Safe" ZIP from windows.php.net [11] and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `php-cli` with apt when `php` is missing [14]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install PHP: if `php` is missing it prints the steps for the "VS17 x64 Non Thread Safe" ZIP from windows.php.net [11] and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

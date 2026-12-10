@@ -124,7 +124,7 @@ Every number below has its date and source. They change every year.
 | | [`cli`](cli/) | [`desktop`](desktop/) | [`web`](web/) | [`web-vue`](web-vue/) |
 |---|---|---|---|---|
 | Lines of Go (no comments, no blank lines) | 5 | 27 (9 are the self-check) | 23 | 25 (+ 26 lines of Vue/JavaScript) |
-| Library | `fmt` (standard library) | Fyne v2.8.3 (downloaded) | `net/http`, `html/template` (standard library) | `net/http`, `encoding/json` + Vue 3.5, Vite 8 |
+| Library | `fmt` (standard library) | Fyne v2.8.4 (downloaded) | `net/http`, `html/template` (standard library) | `net/http`, `encoding/json` + Vue 3.5, Vite 8 |
 | Needs a C compiler (cgo) | no | **yes** | no | no |
 | Downloaded Go modules (`go.sum`) | none | Fyne and its dependencies | none | none (npm installs the front end's packages) |
 | Build output (`build.sh`) | `bin/hello-cli` (2.5 MB) | `bin/hello-desktop` (34.2 MB) | `bin/hello-web` (13.6 MB) | `backend/bin/hello-api` (10.0 MB) + `frontend/dist/` |

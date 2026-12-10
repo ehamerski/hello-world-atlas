@@ -116,8 +116,8 @@ form is used here.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Temurin 21.0.8, Maven 3.9.16. The Homebrew `maven` formula depends on Homebrew's `openjdk` [7]; on the verification machine, its `mvn` wrapper script uses `JAVA_HOME` when it is set and that `openjdk` otherwise (check with `mvn -v`). |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. `brew install --cask temurin@21` installs the arm64 JDK [16]. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [18]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` and `maven` with apt when missing. By hand: `sudo apt-get install -y openjdk-21-jdk maven` [18]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK or Maven: if one is missing it prints the `winget` Temurin 21 command or the Maven zip steps and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

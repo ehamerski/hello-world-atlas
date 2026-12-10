@@ -26,6 +26,7 @@ cd -- "$(dirname -- "$0")"
 # fix_developer_dir.
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../use-swift-windows.sh
 
 step "1/2 Check whether the Swift compiler is installed"
 explain "WHY: 'swiftc' compiles hello.swift into a program for your computer."
@@ -44,9 +45,7 @@ if ! has_cmd swiftc; then
             explain "    https://www.swift.org/install/linux/"
             exit 1 ;;
         windows)
-            explain "Install Swift with the steps on https://www.swift.org/install/windows/"
-            explain "and reopen Git Bash."
-            exit 1 ;;
+            install_swift_windows || exit 1 ;;
         *)
             fail "Unknown OS. Install Swift from https://www.swift.org/install/" ;;
     esac

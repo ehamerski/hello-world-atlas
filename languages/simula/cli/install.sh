@@ -46,8 +46,18 @@ build_cim() {
     confirm "Build GNU Cim $CIM_VERSION now (a few minutes)?" \
         || { warn "Skipped. Run ./install.sh again when you are ready."; exit 1; }
 
-    has_cmd make || fail "make is missing. Run: xcode-select --install (macOS) or sudo apt-get install build-essential (Linux)."
-    has_cmd cc || has_cmd gcc || fail "A C compiler is missing. Run: xcode-select --install (macOS) or install gcc."
+    if [ "$TF_OS" = windows ]; then
+        # Git Bash has neither make nor a C compiler. MSYS2 is pre-installed on the
+        # GitHub windows-latest image (C:\msys64) and has both as packages. The build
+        # runs inside MSYS2's own shell, because Cim's make files and the compiler
+        # it calls expect a Unix-like environment (MSYS2 maps C:\ to /c/).
+        [ -x /c/msys64/usr/bin/bash.exe ] \
+            || fail "MSYS2 was not found in C:\\msys64. Install it from https://www.msys2.org/ first."
+        install_pkg "build tools (MSYS2 packages)" /c/msys64/usr/bin/bash.exe -lc \
+            "pacman -Sy --noconfirm --needed make gcc libtool" || exit 1
+    fi
+    has_cmd make || [ "$TF_OS" = windows ] || fail "make is missing. Run: xcode-select --install (macOS) or sudo apt-get install build-essential (Linux)."
+    has_cmd cc || has_cmd gcc || [ "$TF_OS" = windows ] || fail "A C compiler is missing. Run: xcode-select --install (macOS) or install gcc."
 
     mkdir -p "$cim_cache"
     [ -f "$cim_cache/$cim_tar" ] || curl -fL -o "$cim_cache/$cim_tar" "$CIM_URL"
@@ -63,18 +73,34 @@ build_cim() {
     # path only exists if the folder above the source tree has a lib/ too.
     # A symbolic link does that without changing any source file (the same
     # link was used in the development machine's build, 2026-11-02).
-    rm -f "$cim_cache/lib"
-    ln -s "cim-$CIM_VERSION/lib" "$cim_cache/lib"
+    rm -rf "${cim_cache:?}/lib"
+    if [ "$TF_OS" = windows ]; then
+        cp -R "$cim_cache/cim-$CIM_VERSION/lib" "$cim_cache/lib"   # Git Bash symlinks are unreliable
+    else
+        ln -s "cim-$CIM_VERSION/lib" "$cim_cache/lib"
+    fi
     # The flags are passed to the C compiler that Cim calls: they switch
     # off the warnings that old C code (which Cim generates) causes with
     # current gcc and clang. --prefix puts the result in $CIM_PREFIX.
+    cim_flags="-O2 -std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion -Wno-return-mismatch -Wno-incompatible-pointer-types"
+    if [ "$TF_OS" = windows ]; then
+        # Same three commands as below, run by MSYS2's bash (-l: login shell, puts gcc and make on PATH).
+        # libtool writes a small C wrapper program for cim.exe. Its source calls
+        # _spawnv (_P_WAIT, ...), the Microsoft C library names. MSYS2's gcc builds for
+        # the MSYS runtime, whose headers do not declare _P_WAIT, so the build stopped
+        # with "'_P_WAIT' undeclared". These two definitions map the names to the MSYS
+        # runtime's spawnv and to 0, the value of the wait-for-the-child mode.
+        cim_flags="$cim_flags -D_P_WAIT=0 -D_spawnv=spawnv"
+        /c/msys64/usr/bin/bash.exe -lc "cd '$cim_cache/cim-$CIM_VERSION' && ./configure --prefix='$CIM_PREFIX' CFLAGS='$cim_flags' && make && make install" \
+            || fail "Building GNU Cim failed. See the messages above."
+    else
     (
         cd "$cim_cache/cim-$CIM_VERSION"
-        ./configure --prefix="$CIM_PREFIX" \
-            CFLAGS="-O2 -std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion -Wno-return-mismatch -Wno-incompatible-pointer-types"
+        ./configure --prefix="$CIM_PREFIX" CFLAGS="$cim_flags"
         make
         make install
     ) || fail "Building GNU Cim failed. See the messages above."
+    fi
 }
 
 step "1/2 Check whether the GNU Cim compiler is installed"

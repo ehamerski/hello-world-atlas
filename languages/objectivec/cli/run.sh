@@ -15,6 +15,7 @@ set -eu
 
 cd -- "$(dirname -- "$0")"
 . ../../../scripts/common.sh
+. ../gnustep-env.sh
 
 [ -x ./hello ] || {
     explain "Compiling first (hello is missing)."
@@ -23,4 +24,4 @@ cd -- "$(dirname -- "$0")"
 
 step "Run the program"
 explain "WHY: hello is machine code; the operating system runs it directly."
-./hello
+PATH="$OBJC_RUNPATH$PATH" ./hello

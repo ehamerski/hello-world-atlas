@@ -87,8 +87,8 @@ Source: [SwiftUI — developer.apple.com](https://developer.apple.com/xcode/swif
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Swift 6.3.2, SwiftUI via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; SwiftUI is native on Apple Silicon |
-| Linux (Debian/Ubuntu) | ❌ not available | SwiftUI requires Apple platform SDKs |
-| Windows (Git Bash / WSL) | ❌ not available | SwiftUI requires Apple platform SDKs |
+| Linux (Debian/Ubuntu) | ❌ not available | Apple documents SwiftUI for its own platforms only [1] |
+| Windows (Git Bash / WSL) | ❌ not available | Apple documents SwiftUI for its own platforms only [1] |
 
 ## Expected output
 A macOS window titled "hello" (the name of the executable) showing
@@ -103,6 +103,6 @@ Recording permission in System Settings → Privacy & Security. The window is gr
 top because it is not the active window while the screenshot is taken.)
 
 ## Sources
-1. SwiftUI documentation. Apple Inc. [developer.apple.com/xcode/swiftui](https://developer.apple.com/xcode/swiftui/) (accessed 2026-11-06)
+1. SwiftUI documentation. Apple Inc. [developer.apple.com/documentation/swiftui](https://developer.apple.com/documentation/swiftui) (accessed 2026-12-09)
 2. The Swift Programming Language (Swift 6). Apple Inc. [docs.swift.org/latest/documentation/the-swift-programming-language](https://docs.swift.org/latest/documentation/the-swift-programming-language/) (accessed 2026-11-06)
 3. @main attribute. Swift documentation. [docs.swift.org/latest/documentation/the-swift-programming-language/attributes](https://docs.swift.org/latest/documentation/the-swift-programming-language/attributes/) (accessed 2026-11-06)

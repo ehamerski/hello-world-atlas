@@ -28,6 +28,7 @@ cd -- "$(dirname -- "$0")"
 # Shared helpers: step/explain/ok/fail, require_cmd, fix_developer_dir.
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../use-swift-windows.sh
 
 step "1/2 Check the compiler"
 explain "WHY: building needs the Swift compiler; ./install.sh checks for it."

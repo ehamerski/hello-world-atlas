@@ -19,6 +19,7 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../gnustep-env.sh
 
 [ -x ./server ] || {
     explain "server binary missing; compiling first."
@@ -33,11 +34,11 @@ explain "WHY: ./server listens on 127.0.0.1 and answers every GET request."
 if is_verify "$@"; then
     # Start in the background, curl once to verify, then stop.
     # trap ensures the server is stopped even if the curl check fails.
-    ./server &
+    PATH="$OBJC_RUNPATH$PATH" ./server &
     SERVER_PID=$!
     trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT INT TERM
     wait_for_http "http://localhost:$PORT/" 10
 else
     explain "Open http://localhost:$PORT/ in your browser. Press Ctrl+C to stop."
-    exec ./server
+    PATH="$OBJC_RUNPATH$PATH" exec ./server
 fi

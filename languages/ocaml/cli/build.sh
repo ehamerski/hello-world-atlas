@@ -40,9 +40,9 @@ mkdir -p build
 cp hello.ml build/hello.ml
 (
     cd build
-    ocamlopt -o hello hello.ml
+    ocamlopt -o "hello$OCAML_EXE" hello.ml
 )
 rm -f build/hello.ml
 
-[ -x build/hello ] || fail "ocamlopt did not produce build/hello. See the messages above."
-ok "Build finished: build/hello. Next: ./run.sh"
+[ -x "build/hello$OCAML_EXE" ] || fail "ocamlopt did not produce build/hello$OCAML_EXE. See the messages above."
+ok "Build finished: build/hello$OCAML_EXE. Next: ./run.sh"

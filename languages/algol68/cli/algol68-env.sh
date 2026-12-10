@@ -27,9 +27,17 @@
 A68G_VERSION=3.13.4
 A68G_URL=https://algol68genie.nl/algol68g-$A68G_VERSION.tar.gz
 A68G_SHA256=625746ccb08e6fbfea1f526400cf21068ab2af34f6b64756ccc20e37e4d2d4f8
+# Windows: the project also publishes the same version with a prebuilt WIN64 binary
+# (bin/a68g.exe) in a zip, "for Windows 11" on https://algol68genie.nl/en/algol-68-genie/ .
+# The page lists no digest for it; this one was computed on 2026-12-08 from the file that
+# the project's server sent.
+# shellcheck disable=SC2034  # used by install.sh
+A68G_WIN_URL=https://algol68genie.nl/algol68g-$A68G_VERSION.win64.zip
+A68G_WIN_SHA256=1a86d4bc3480c61ded8f170bb6b7a237157505405deaa88e0d61f704797f6e3a
 # Override with: A68G_DIR=/some/dir ./install.sh (and the same for run.sh)
 A68G_DIR=${A68G_DIR:-$HOME/.local/algol68g-$A68G_VERSION}
-if [ -x "$A68G_DIR/bin/a68g" ]; then
+# On Windows the file is a68g.exe.
+if [ -x "$A68G_DIR/bin/a68g" ] || [ -x "$A68G_DIR/bin/a68g.exe" ]; then
     PATH=$A68G_DIR/bin:$PATH
 fi
 export A68G_DIR PATH

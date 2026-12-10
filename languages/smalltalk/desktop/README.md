@@ -97,15 +97,17 @@ inside it. Source: [Pharo by Example](https://books.pharo.org/updated-pharo-by-e
 | Platform | Status | Notes |
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Pharo 14.0, downloaded by install.sh |
-| macOS Apple Silicon | ⚠️ not verified | `install.sh` downloads `pharo-vm-Darwin-arm64-stable.zip` |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` downloads `pharo-vm-Linux-x86_64-stable.zip` (x86_64 only); Xvfb provides display. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the Pharo download did not match the checksum in `pharo-env.sh`. The VM ZIP is listed on the Pharo files page [5]. Run `./install.sh` and `./run.sh`. |
-| Windows (Git Bash) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` needs `shasum` to check the download, and Git Bash on the runner has none. `install.sh` downloads `pharo-vm-Windows-x86_64-stable.zip` and starts `PharoConsole.exe`; the ZIP is listed on the Pharo files page [5]. Run `./run.sh` in Git Bash. |
+| macOS Apple Silicon | ⚠️ not verified | `install.sh` downloads the Pharo VM 10.3.13 zip for Apple Silicon from the VM archive on files.pharo.org. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads the pinned Pharo VM 10.3.13 zip for Linux x86_64 (`bin/pharo`) and the Pharo 14 image from files.pharo.org and checks both digests (x86_64 only). Xvfb provides the display. Run `./install.sh`, then `./run.sh`. The files come from https://files.pharo.org/vm/pharo-spur64-headless/ and https://files.pharo.org/image/140/. |
+| Windows (Git Bash) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads the pinned Pharo VM 10.3.13 zip for Windows (`PharoConsole.exe`), checks the digest with `sha256sum` (Git Bash has no `shasum`) and unpacks the ZIP files with PowerShell's `Expand-Archive` (Git Bash has no `unzip`). Run `./install.sh`, then `./run.sh`. The files come from https://files.pharo.org/vm/pharo-spur64-headless/ and https://files.pharo.org/image/140/; then run `./run.sh`. |
 
 **Download digests.** Pharo publishes no checksums, so the SHA-256 digests in
-`pharo-env.sh` were computed with `shasum -a 256` on files downloaded from
-files.pharo.org on 2026-11-19. The image is a fixed build (build 789, commit
-`e649a7f87c`). The VM ZIPs are the `stable` files that get.pharo.org itself
-downloads, so their names stay the same when Pharo publishes a new VM. If a
+`pharo-env.sh` were computed with `sha256sum` or `shasum -a 256` on files downloaded from
+files.pharo.org on 2026-12-09. The image is a fixed build (build 789, commit
+`e649a7f87c`). The VM ZIPs are versioned files (Pharo VM v10.3.13) from the VM archive,
+whose names never change. The `stable` files that get.pharo.org downloads keep their
+names but change content when Pharo publishes a new VM, so a digest pinned to them
+stopped matching. If a
 download no longer matches its digest, `install.sh` stops before unpacking
 anything; check the new file, then update the digest in `pharo-env.sh`.
 

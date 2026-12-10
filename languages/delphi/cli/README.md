@@ -69,8 +69,8 @@ with `begin ... end.`, not a function called `main`.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh` (Free Pascal already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the same installer covers both Macs (the file name says `intelarm64`); not run |
-| Linux (Debian/Ubuntu) | ✅ verified in a container (2026-11-25) | `install.sh` uses `apt-get install fpc`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`; passed. Not run in CI. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and links to the Free Pascal download page; not run. Delphi itself is not verified. Download Free Pascal 3.2.2 for Windows from https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/ (see [2]), then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` uses `apt-get install fpc`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` runs `choco install -y lazarus --version=4.0.0`, the same package as `pascal/cli` (Lazarus 4.0 with Free Pascal 3.2.2; see [2]). Delphi itself is not verified. Run `./run.sh` in Git Bash after `./install.sh` and `./build.sh`. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

@@ -13,6 +13,24 @@ entries stay below as a record of how the repository grew.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
+### Changed
+
+- **Every implementation is verified in CI on Linux and Windows.** Each README's Platform notes table gives the date (2026-12-08 to 2026-12-10) of the latest passing GitHub Actions run, except for the documented limits: 99 of 103 on Linux and 95 of 103 on Windows. The notes describe what each `install.sh` does on those systems, and [Platform support](docs/platform-support.md) lists the limits.
+- **Library updates.** Newer releases of Fyne 2.8.4 (Go desktop), eframe 0.38.0 (Rust desktop), Puma 8.1.4 (Ruby web and Rails), Kotlin 2.5.0 with Compose Multiplatform 1.13.0 and the Compose BOM 2026.12.00 (Kotlin desktop, web and Android, and the Flutter Android module), and Astro 7.4.14 with Playwright 1.65.2 (the website). The pages name the new versions.
+- The workflows that build and deploy the website use `actions/setup-node` 7.2.0.
+
+### Fixed
+
+- **GNU Smalltalk build on Windows.** GNU Smalltalk on Windows is configured for the host `x86_64-pc-cygwin`, which matches the MSYS2 `gcc` that builds it. `configure` guessed a `mingw` host, so `libtool` wrote its `gst` wrapper with `_spawnv (_P_WAIT, …)`, which the MSYS2 headers do not declare.
+- **Disk space, linkers and Vapor on Linux and Windows.** The Flutter Android build on Linux frees disk space on the runner before it downloads the SDK and NDK, because it stopped with "No space left on device". GNU Cim (Simula) on Windows links with MSYS2's `gcc`, the compiler that built its library, instead of the runner's MinGW `gcc`. GNU Smalltalk on Windows calls `cygwin_conv_path`, which replaces `cygwin_conv_to_posix_path`, a function current MSYS2 runtimes no longer export. The Swift Vapor example is skipped on Windows: Vapor 4 depends on AsyncHTTPClient, which does not build there (it calls `strptime`).
+- **More CI fixes for Linux and Windows.** OCaml on Windows now installs MSYS2's `flexdll` package, which provides the `flexlink` linker that `ocamlopt` calls. QCL on Windows extracts its source into a fixed folder instead of `mktemp -d`, whose path differs between Git Bash and MSYS2. GNU Cim (Simula) on Windows uses a `C:/…` install path, because the generated C files include `cim.h` by absolute path and the Windows compiler cannot open an MSYS-style `/c/…` path. GNU Smalltalk on Windows includes `<windows.h>` before the `snprintfv` header, which fixes the `BOOLEAN` type conflict. The Swift Vapor build on Windows defines `_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH` so that the MSVC STL accepts the Clang 21 that Swift 6.4.3 ships. The Flutter Android emulator on Linux starts with a 2 GB data partition because it stopped with "not enough disk space" on the CI runner.
+- **Build and runtime fixes for Linux and Windows.** Objective-C (cli, web) uses GNUstep's Foundation on Linux (apt) and MSYS2's clang64 packages on Windows, and the web server uses Winsock on Windows. GNU Cim (Simula) finds `libcim.so` when it runs on Linux and builds with MSYS2 on Windows. GNU Smalltalk 3.2.5 is built from the official source on Linux and Windows, and the Pharo VM downloads (Smalltalk desktop and web) are pinned to versioned files whose digests do not change. Swift installs the official 6.4.3 toolchain on Windows. The Lua web example builds `luasocket` with MSYS2's compiler on Windows. The Android apps (Kotlin and Flutter) install Gradle, Flutter and the Android tools on Linux and open `/dev/kvm` for the emulator; they are not run on Windows runners, which GitHub does not offer hardware-accelerated Android virtualization for.
+- **Install scripts for Linux and Windows.** `install.sh` now installs the toolchain on Linux and Windows (Git Bash) where it used to stop with a "not verified" message: Racket, Eiffel (Gobo), Julia, Zig and TypeScript (Node.js 24) download the official archive and check its SHA-256 digest; QCL installs its build tools with apt on Linux and MSYS2 on Windows; Dart, Algol 68 Genie, Scala and Harbour (dBASE) use the project's Windows archive; Free Pascal and Lazarus (Delphi) use Chocolatey; OCaml uses MSYS2 on Windows and apt on Linux without Homebrew.
+- **More Linux and Windows build fixes.** The Flutter installer unpacks the Linux `.tar.xz` archive with `tar`. The Android emulator and `avdmanager` (Flutter and Kotlin Android) share one AVD folder through `ANDROID_AVD_HOME`. Objective-C finds GNUstep's headers in the per-architecture folder that Ubuntu 26.04 uses, runs its Windows programs with the MSYS2 libraries first on `PATH`, and passes the Winsock-typed option value to `setsockopt`. OCaml on Windows sets `OCAMLLIB` so `ocamlopt` finds its standard library. QCL on Windows downloads its source with MSYS2's curl. GNU Cim and GNU Smalltalk build on Windows with small compiler-flag and one-line source fixes, and the Swift Vapor build passes `-Xcc -DCNIOEXTRAS_Z_SOLO` on Windows.
+- **Operating-system limits are documented.** The Objective-C and Swift desktop apps (AppKit and SwiftUI) are Apple frameworks, so their READMEs say they are not available on Linux and Windows, and `ci/skip.yml` lists them with Apple's documentation as the source.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
@@ -345,5 +363,6 @@ First pre-release of the first candidate.
 - `scripts/verify-all.sh` to check every implementation and
   `scripts/check-links.sh` to check every relative link.
 
-[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ehamerski/hello-world-atlas/releases/tag/v1.0.0

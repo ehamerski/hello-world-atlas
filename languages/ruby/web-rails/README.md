@@ -58,7 +58,7 @@ once. The file says so in its comments.
 | Bundler (`bundle`) | 4.0.20 (installed with Ruby) | installs the pinned gems into `vendor/bundle` and runs Ruby with them |
 | Railties | 8.1.4.1 (pinned in `Gemfile`) | the core of Rails: `Rails::Application` and the start-up sequence |
 | Action Pack | 8.1.4.1 (pinned in `Gemfile`) | the router (Action Dispatch) and controllers (Action Controller) |
-| Puma | 8.1.3 (pinned in `Gemfile`) | the web server |
+| Puma | 8.1.4 (pinned in `Gemfile`) | the web server |
 | Rackup | 2.3.1 (pinned in `Gemfile`) | the `rackup` command, which reads `config.ru` and starts Puma |
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 
@@ -182,10 +182,10 @@ Open [`config.ru`](config.ru) next to this list.
 ## Platform notes
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Intel | ✅ verified (2026-12-07) | Ruby 4.0.7, Rails 8.1.4.1 (railties, actionpack), Puma 8.1.3. Puma and nio4r have a C part, which `bundle install` compiled on this machine. Nokogiri came as a precompiled gem for `x86_64-darwin`. |
+| macOS Intel | ✅ verified (2026-12-08) | Ruby 4.0.7, Rails 8.1.4.1 (railties, actionpack), Puma 8.1.4. Puma and nio4r have a C part, which `bundle install` compiled on this machine. Nokogiri came as a precompiled gem for `x86_64-darwin`. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `ruby-full` and `build-essential` with apt when `ruby` is missing [17], and `bundler` when `bundle` is missing. Then it installs the gems into `vendor/bundle`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The Ruby of the runner image has no Bundler, so `install.sh` installs the MSYS2 packages for Ruby 4.0 (with Bundler), GCC and `make` with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and puts `C:\msys64\ucrt64\bin` first on PATH. A small `bundle` wrapper in `languages/ruby/msys2-bin` lets Git Bash start Bundler, and gems with a C part are built with MSYS2's `make`. On Windows, the Gemfile adds the `tzinfo-data` gem. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `ruby-full` and `build-essential` with apt when `ruby` is missing [17], and `bundler` when `bundle` is missing. Then it installs the gems into `vendor/bundle`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The Ruby of the runner image has no Bundler, so `install.sh` installs the MSYS2 packages for Ruby 4.0 (with Bundler), GCC and `make` with `pacman` (MSYS2 is pre-installed in `C:\msys64`) and puts `C:\msys64\ucrt64\bin` first on PATH. A small `bundle` wrapper in `languages/ruby/msys2-bin` lets Git Bash start Bundler, and gems with a C part are built with MSYS2's `make`. On Windows, the Gemfile adds the `tzinfo-data` gem. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C). The `INFO` and `DEBUG`
@@ -195,7 +195,7 @@ lines appear when a request arrives:
     WHY: 'rackup' loads config.ru and serves the Rails app with Puma on 127.0.0.1 (this computer only).
     Open http://localhost:8080/ in your browser. Stop with Ctrl+C.
 Puma starting in single mode...
-* Puma version: 8.1.3 ("Puma Psychosis")
+* Puma version: 8.1.4 ("Puma Psychosis")
 * Ruby version: ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-darwin23]
 *  Min threads: 0
 *  Max threads: 5

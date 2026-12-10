@@ -117,8 +117,8 @@ version is a Mix project: Mix compiles it and keeps the result in
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Elixir 1.20.5 on Erlang/OTP 29.1.2 from Homebrew, built from source (no Intel bottle) [3][4]. |
 | macOS Apple Silicon | ⚠️ not verified | `brew install elixir` installs pre-built bottles [3][4]. Same commands. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does not use apt, because Ubuntu's package has Elixir 1.18 and `mix.exs` needs 1.20 or newer. If `elixir` is missing, it downloads the official install script from elixir-lang.org, checks its SHA-256 checksum, and runs it. The script puts Elixir 1.20.5 and Erlang/OTP 29.1 into `~/.elixir-install/installs` without sudo [2]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. If `elixir` is missing, `install.sh` runs the official install script from elixir-lang.org after checking its SHA-256 checksum, as on Linux [2]. Git Bash has no `unzip`, so `install.sh` puts a small `unzip` on PATH for itself that calls 7-Zip. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does not use apt, because Ubuntu's package has Elixir 1.18 and `mix.exs` needs 1.20 or newer. If `elixir` is missing, it downloads the official install script from elixir-lang.org, checks its SHA-256 checksum, and runs it. The script puts Elixir 1.20.5 and Erlang/OTP 29.1 into `~/.elixir-install/installs` without sudo [2]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. If `elixir` is missing, `install.sh` runs the official install script from elixir-lang.org after checking its SHA-256 checksum, as on Linux [2]. Git Bash has no `unzip`, so `install.sh` puts a small `unzip` on PATH for itself that calls 7-Zip. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

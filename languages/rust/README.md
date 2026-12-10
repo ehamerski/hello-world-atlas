@@ -127,7 +127,7 @@ Every number below has its date and source. They change every year.
 | Lines of Rust (no comments, no blank lines) | 3 | 28 (13 are the self-check) | 15 |
 | Dependencies in `Cargo.toml` | none (standard library) | `eframe` | `axum`, `tokio` |
 | Crates compiled on macOS (`cargo tree`) | 1 | 179 | 48 |
-| Minimum Rust (`rust-version`) | 1.85 (edition 2024) | 1.95 (eframe 0.37) | 1.85 (edition 2024, Tokio) |
+| Minimum Rust (`rust-version`) | 1.85 (edition 2024) | 1.95 (eframe 0.38) | 1.85 (edition 2024, Tokio) |
 | First build on the test machine (macOS Intel) | about 1 s | 4 min 18 s | about 40 s |
 | Executable (`target/release/`) | `hello-cli`, 418 KB | `hello-desktop`, 15.1 MB | `hello-web`, 1.6 MB |
 | Who owns the loop | nobody: `main` prints and returns | eframe's event loop (`run_ui_native`) | Tokio's runtime (`#[tokio::main]`, `axum::serve`) |

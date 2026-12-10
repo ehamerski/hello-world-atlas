@@ -21,11 +21,24 @@
 //   HTTP/1.1 response format:
 //     https://www.rfc-editor.org/rfc/rfc9110
 
+// On Windows the sockets API is Winsock, not POSIX. winsock2.h must come before
+// anything that includes windows.h, so it is first. Winsock has closesocket()
+// and send() where POSIX uses close() and write(), and it must be started once
+// with WSAStartup(). The #defines below let the code after them stay the same.
+// Reference: https://learn.microsoft.com/en-us/windows/win32/winsock/getting-started-with-winsock
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#define close closesocket
+#define write(fd, buf, len) send((fd), (buf), (int)(len), 0)
+#endif
 #import <Foundation/Foundation.h>
+#ifndef _WIN32
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
+#endif
 #include <signal.h>
 #include <string.h>
 #include <errno.h>
@@ -48,6 +61,13 @@ static void handle_signal(int sig) {
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
+#ifdef _WIN32
+        WSADATA wsa;
+        if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) {
+            NSLog(@"WSAStartup() failed");
+            return 1;
+        }
+#endif
         signal(SIGINT,  handle_signal);
         signal(SIGTERM, handle_signal);
 
@@ -70,7 +90,9 @@ int main(int argc, const char *argv[]) {
         // server restarts, without waiting for TIME_WAIT to expire.
         // Reference: https://pubs.opengroup.org/onlinepubs/9799919799/functions/setsockopt.html
         int yes = 1;
-        setsockopt(g_server_fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
+        // Winsock declares the option value as const char *; POSIX takes const void *,
+        // so the cast is valid on both.
+        setsockopt(g_server_fd, SOL_SOCKET, SO_REUSEADDR, (const char *)&yes, sizeof(yes));
 
         // Bind to 127.0.0.1 (loopback only — no external access for a demo).
         struct sockaddr_in addr;

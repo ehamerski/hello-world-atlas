@@ -111,8 +111,8 @@ Open [`app.py`](app.py) next to this list.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-10-31) | Python 3.14.10 (Homebrew), Flask 3.1.3. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands as Intel. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `python3` and `python3-venv` with apt when missing [14]. It creates `.venv` and installs Flask from `requirements.txt` with pip. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Python: if the interpreter (`PYTHON`, default `python3`) is missing it prints the `winget` and `py install 3.14` steps and stops. [11] It creates `.venv` (it finds `.venv/Scripts/` automatically) and installs Flask from `requirements.txt` with pip. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `python3` and `python3-venv` with apt when missing [14]. It creates `.venv` and installs Flask from `requirements.txt` with pip. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install Python: if the interpreter (`PYTHON`, default `python3`) is missing it prints the `winget` and `py install 3.14` steps and stops. [11] It creates `.venv` (it finds `.venv/Scripts/` automatically) and installs Flask from `requirements.txt` with pip. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` (the server keeps running until Ctrl+C):

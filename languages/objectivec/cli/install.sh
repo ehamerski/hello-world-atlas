@@ -1,29 +1,38 @@
 #!/bin/sh
-# install.sh - Objective-C cli: check the toolchain
+# install.sh - Objective-C cli: check (and install) the toolchain
 #
-# WHAT: checks that clang is available and can compile Objective-C.
-# WHY:  Objective-C requires the Clang compiler and the Foundation framework.
-#       On macOS, both come with Xcode Command Line Tools. On Linux, GNUstep
-#       provides the Foundation framework, but it is NOT verified on this
-#       machine.
+# WHAT: checks that clang and a Foundation library are available and, on Linux and
+#       Windows, offers to install them.
+# WHY:  hello.m uses Foundation (NSString, NSLog). On macOS, clang and Foundation
+#       come with the Xcode Command Line Tools. On Linux, apt installs clang and
+#       GNUstep's Foundation (libgnustep-base-dev). On Windows, MSYS2's clang64
+#       packages (clang, libobjc2, gnustep-base) provide both. See ../gnustep-env.sh.
 #
-# Platforms: macOS Intel (verified on the dev machine); Linux (GNUstep) and
-# Windows are documented but NOT verified.
+# Platforms: macOS Intel (verified on the dev machine); Linux (apt) and Windows
+# (Git Bash with MSYS2) install the packages named above.
 
 set -eu
 
 cd -- "$(dirname -- "$0")"
 . ../../../scripts/common.sh
+. ../gnustep-env.sh
 
-step "Check the Objective-C compiler"
-explain "WHY: clang compiles hello.m; on macOS it comes with the Xcode Command Line Tools."
-require_cmd clang "Clang compiles Objective-C. On macOS: xcode-select --install"
-
-# Check an empty Objective-C class: proves clang has its Objective-C front end.
-if ! printf '@interface A @end\n@implementation A @end\n' \
-        | clang -x objective-c -fsyntax-only - 2>/dev/null; then
-    explain "Install Xcode Command Line Tools: xcode-select --install"
-    fail "clang cannot compile Objective-C."
+step "1/2 Check the compiler and Foundation"
+explain "WHY: hello.m is compiled by clang and needs Foundation's headers and library."
+if objc_have_foundation; then
+    ok "clang and Foundation are available."
+else
+    warn "clang or Foundation is missing."
+    install_objc_toolchain || exit 1
 fi
 
-ok "clang with Objective-C support is available."
+step "2/2 Check that the compiler accepts Objective-C"
+explain "WHY: a one-line class proves the Objective-C front end and Foundation headers work."
+printf '#import <Foundation/Foundation.h>\n@interface A : NSObject @end\n@implementation A @end\n' > "${TMPDIR:-/tmp}/objc-check.$$.m"
+# shellcheck disable=SC2086  # the flag lists are meant to split into arguments
+if ! "$OBJC_CC" $OBJC_CFLAGS -fsyntax-only "${TMPDIR:-/tmp}/objc-check.$$.m"; then
+    rm -f "${TMPDIR:-/tmp}/objc-check.$$.m"
+    fail "clang cannot compile Objective-C with Foundation. See the messages above."
+fi
+rm -f "${TMPDIR:-/tmp}/objc-check.$$.m"
+ok "Objective-C with Foundation works. Next: ./build.sh"

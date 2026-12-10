@@ -83,8 +83,8 @@ statements are separated by semicolons.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh`, `build.sh`, `run.sh --verify` (install run once from a fresh prefix) |
 | macOS Apple Silicon | ⚠️ not verified | the build flags in `install.sh` were tested only on Intel |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the same recipe should apply. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, building GNU Cim failed with a compiler error. Install the build tools with `sudo apt-get install build-essential`, build GNU Cim from the source archive `cim-5.1.tar.gz` [5], and run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` builds GNU Cim 5.1 from the source archive with the build tools from `build-essential`. Cim's compiled programs load `libcim.so` from the install folder, so `run.sh` puts that folder on `LD_LIBRARY_PATH`. By hand: `sudo apt-get install -y build-essential`, then `./install.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` installs `make`, `gcc` and `libtool` with MSYS2's `pacman` (MSYS2 is pre-installed in `C:\msys64` on the GitHub runner) and builds Cim in MSYS2's shell; `cim-env.sh` adds `C:\msys64\usr\bin` to the end of PATH so the program finds `gcc` and the MSYS2 runtime. By hand: `pacman -S make gcc libtool` in an MSYS2 shell, then `./build.sh` and `./run.sh`. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

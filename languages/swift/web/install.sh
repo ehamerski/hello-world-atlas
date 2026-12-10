@@ -14,9 +14,14 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+. ../use-swift-windows.sh
 
 step "1/2 Check the Swift toolchain"
 explain "WHY: 'swift' compiles Vapor and the app."
+# On Windows, install the official toolchain when it is missing (see ../use-swift-windows.sh).
+if ! has_cmd swift && [ "$TF_OS" = windows ]; then
+    install_swift_windows || exit 1
+fi
 require_cmd swift "Swift 6 compiles Vapor and runs the server. Install it from https://www.swift.org/install/."
 ok "$(swift --version 2>&1 | head -n 1)"
 

@@ -20,9 +20,13 @@ set -eu
 
 cd -- "$(dirname -- "$0")"
 . ../../../scripts/common.sh
+. ../gnustep-env.sh
 
 step "Compile hello.m"
-explain "WHY: clang compiles Objective-C source to a native Mach-O executable."
-clang hello.m -o hello -framework Foundation
+explain "WHY: clang compiles Objective-C source to a native executable (Foundation comes from Apple or from GNUstep)."
+# OBJC_CC, OBJC_CFLAGS and OBJC_LIBS come from ../gnustep-env.sh. The lists are meant
+# to split into separate arguments.
+# shellcheck disable=SC2086
+"$OBJC_CC" $OBJC_CFLAGS hello.m -o hello $OBJC_LIBS
 
 ok "Built → hello"

@@ -23,7 +23,7 @@ in bold text. Built with AppKit, the traditional macOS GUI framework.
 ## Scripts explained
 | Script | What it does | Why it is needed |
 |---|---|---|
-| `install.sh` | Checks `clang` with Objective-C support and that macOS is available | AppKit requires Apple platform SDKs; it does not run on Linux or Windows |
+| `install.sh` | Checks `clang` with Objective-C support and that macOS is available | AppKit is available only on macOS; there is nothing to install on Linux or Windows |
 | `build.sh` | Runs `clang hello.m -o hello -framework Cocoa` | Compiles the AppKit app into a Mach-O executable linked against Cocoa |
 | `run.sh` | Runs `./hello` (opens window); `--verify` sets `TF_VERIFY=1`, so the app also prints the label text and closes after about 2 seconds | The self-check runs the same window code and ends on its own |
 
@@ -91,8 +91,9 @@ macOS applications. While SwiftUI is Apple's modern alternative, AppKit
 remains the foundation for macOS development and is used extensively in
 existing codebases.
 
-On Linux, [GNUstep] provides a compatible AppKit implementation (GNUstep
-GUI), but it is not verified on this machine.
+On Linux, GNUstep provides a separate, Cocoa-compatible implementation of
+AppKit (GNUstep GUI) [4]. This program is written for Apple's AppKit, so it
+runs on macOS only.
 
 Source: [AppKit — developer.apple.com](https://developer.apple.com/documentation/appkit)
 
@@ -101,8 +102,8 @@ Source: [AppKit — developer.apple.com](https://developer.apple.com/documentati
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Clang 21.0.0, AppKit via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; AppKit is native on Apple Silicon |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep; `sudo apt install gnustep-devel`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Then run `./build.sh` and `./run.sh`; see [5] for the package. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Requires GNUstep through WSL. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ❌ not available | AppKit is an Apple framework that Apple documents for macOS only [1]. GNUstep re-implements parts of it [4], but it is a separate framework that this program is not written for. |
+| Windows (Git Bash / WSL) | ❌ not available | Same reason: AppKit is available only on macOS [1]. |
 
 ## Expected output
 A macOS window (600×400) titled "Hello, World!" showing "Hello, World!" in
@@ -116,9 +117,7 @@ which captures only that window. It needs the Screen & System Audio
 Recording permission in System Settings → Privacy & Security.)
 
 ## Sources
-1. AppKit documentation. Apple Inc. [developer.apple.com/documentation/appkit](https://developer.apple.com/documentation/appkit) (accessed 2026-11-06)
+1. AppKit documentation. Apple Inc. [developer.apple.com/documentation/appkit](https://developer.apple.com/documentation/appkit) (accessed 2026-12-09)
 2. What Is Cocoa? Apple Inc. [developer.apple.com/library/archive](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaFundamentals/WhatIsCocoa/WhatIsCocoa.html) (accessed 2026-11-17)
 3. Objective-C Programming Language. Apple Inc. [developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) (accessed 2026-11-06)
 4. GNUstep — Open-source Cocoa. [GNUstep](https://www.gnustep.org/) (accessed 2026-11-06)
-5. Package `gnustep-devel` (trixie). Debian. <https://packages.debian.org/stable/gnustep-devel> (accessed 2026-11-25)
-6. Windows Subsystem for Linux: Install WSL. Microsoft Learn. <https://learn.microsoft.com/windows/wsl/install> (accessed 2026-11-25)

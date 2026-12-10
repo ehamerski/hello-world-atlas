@@ -36,6 +36,15 @@ mkdir -p build
 cp hello.sim build/
 (
     cd build
+    # On Windows, libcim.a was built by MSYS2's gcc, so it calls the MSYS runtime
+    # (__getreent, times). The runner also has a native MinGW gcc (C:\mingw64), and
+    # cim calls plain "gcc" from PATH to link, so that gcc stopped with "undefined
+    # reference to __getreent". Putting MSYS2's folder first, for this command only,
+    # makes cim link with the same compiler that built the library.
+    if [ "${TF_OS:-}" = windows ]; then
+        PATH="/c/msys64/usr/bin:$PATH"
+        export PATH
+    fi
     "$CIM" -o hello hello.sim
 )
 

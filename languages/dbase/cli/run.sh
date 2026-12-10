@@ -25,5 +25,8 @@ cd -- "$(dirname -- "$0")"
 
 step "Run the program"
 explain "WHY: build/hello is the native program that build.sh made from hello.prg."
-[ -x build/hello ] || fail "build/hello was not found. Run ./build.sh first."
-./build/hello
+# hbmk2 adds ".exe" on Windows, so the program is build/hello.exe there.
+BIN=build/hello
+[ "$TF_OS" = windows ] && BIN=build/hello.exe
+[ -x "$BIN" ] || fail "$BIN was not found. Run ./build.sh first."
+"./$BIN"

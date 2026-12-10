@@ -32,6 +32,13 @@ skips:
     os: windows
     reason: "the iOS SDK and the iOS Simulator ship only inside Xcode, which runs only on macOS"
     source: "https://developer.apple.com/xcode/"
+  # Vapor 4 depends on AsyncHTTPClient, whose C target calls strptime and strptime_l.
+  # The Windows C library does not declare them, so the build stops with "call to
+  # undeclared function 'strptime'" (the maintainers' open issue 926 describes the same errors).
+  - folder: languages/swift/web
+    os: windows
+    reason: "Vapor 4 depends on AsyncHTTPClient, whose C code calls strptime, which the Windows C library does not provide"
+    source: "https://github.com/swift-server/async-http-client/issues/926"
   - folder: languages/lua/desktop
     os: windows
     reason: "no GPU on the runner; LÖVE needs OpenGL 2.1+, and with Mesa software OpenGL it exits with code 87 after drawing"
@@ -48,3 +55,38 @@ skips:
     os: windows
     reason: "the folder has only a macOS Flutter project and its scripts call xcodebuild"
     source: "https://docs.flutter.dev/platform-integration/desktop"
+  # The Android emulator runs an x86_64 system image only with hardware
+  # acceleration, which inside a virtual machine means nested virtualization.
+  # GitHub documents that acceleration for its Linux runners only (with the KVM
+  # permission rule that scripts/common.sh ensure_kvm applies). It documents none
+  # for windows-latest, and Android's emulator page lists the Windows
+  # accelerators (WHPX, AEHD) with the CPU virtualization they need.
+  - folder: languages/kotlin/mobile-android
+    os: windows
+    reason: "GitHub offers hardware-accelerated Android virtualization on Linux runners only; the x86_64 emulator needs hardware acceleration"
+    source: "https://github.blog/changelog/2024-04-02-github-actions-hardware-accelerated-android-virtualization-now-available/"
+  - folder: languages/dart/mobile-flutter
+    os: windows
+    reason: "GitHub offers hardware-accelerated Android virtualization on Linux runners only; the x86_64 emulator needs hardware acceleration"
+    source: "https://github.blog/changelog/2024-04-02-github-actions-hardware-accelerated-android-virtualization-now-available/"
+  # AppKit and SwiftUI are Apple frameworks. Apple's documentation lists the
+  # platforms each one is available on: AppKit only macOS (and Mac Catalyst),
+  # SwiftUI only Apple platforms. Neither exists on Linux or Windows, so there
+  # is no toolchain to install there. (GNUstep re-implements parts of AppKit,
+  # but it is a different framework, so it does not run this AppKit program.)
+  - folder: languages/objectivec/desktop
+    os: linux
+    reason: "AppKit is an Apple framework that is available only on macOS"
+    source: "https://developer.apple.com/documentation/appkit"
+  - folder: languages/objectivec/desktop
+    os: windows
+    reason: "AppKit is an Apple framework that is available only on macOS"
+    source: "https://developer.apple.com/documentation/appkit"
+  - folder: languages/swift/desktop
+    os: linux
+    reason: "SwiftUI is available only on Apple platforms (iOS, iPadOS, macOS, tvOS, visionOS, watchOS)"
+    source: "https://developer.apple.com/documentation/swiftui"
+  - folder: languages/swift/desktop
+    os: windows
+    reason: "SwiftUI is available only on Apple platforms (iOS, iPadOS, macOS, tvOS, visionOS, watchOS)"
+    source: "https://developer.apple.com/documentation/swiftui"

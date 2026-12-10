@@ -30,7 +30,8 @@ an empty line, with no assertion violation.
 ## Scripts explained
 | Script | What it does | Why it is needed |
 |---|---|---|
-| `install.sh` | Checks that `gec` is on PATH. If not, offers `brew install gobo` | Eiffel needs a compiler; the Homebrew bottle is ready-built |
+| `install.sh` | Checks that `gec` is on PATH. If not, offers `brew install gobo` on macOS, or downloads the Gobo release archive on Linux and Windows | Eiffel needs a compiler; the Homebrew bottle and the release archives are ready-built |
+| `eiffel-env.sh` | Sourced by the other scripts. It pins the Linux and Windows archive and its SHA-256 digest, and puts the Gobo `bin` folder on `PATH` for the running script only. | One place holds the version and the digest. Your shell `PATH` stays unchanged. |
 | `build.sh` | Runs `gec ../hello.e` inside `build/` | `gec` names the program after the root class (`hello`) and writes its own files in the current folder, so the work stays in `build/` |
 | `run.sh` | Runs `build/hello`. `--verify` runs the same check and exits by itself | `verify-all.sh` needs a command that prints `Hello, World!` and exits |
 
@@ -87,8 +88,8 @@ assignment. Compare [Java](../../java/README.md) and
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh` (gec already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the Gobo bottle exists for other systems; not run here |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` stops and points to gobosoft.com. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Install Gobo Eiffel by hand from [2], then run `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | not run; the scripts target POSIX sh. Install Gobo Eiffel by hand from [2] (release files: [5]), then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads `gobo-linux-x86_64-26.11.30+348401b.tar.xz` from the Gobo releases [5], checks its SHA-256 digest and unpacks it into `~/.local/gobo-26.11`; the archive holds its own C compiler (Zig, Gobo's default). Then run `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `gobo-windows-x86_64-26.11.30+348401b.7z` from the Gobo releases [5], checks its SHA-256 digest and unpacks it with 7-Zip (or Windows `tar.exe`) into `~/.local/gobo-26.11`; the archive holds its own C compiler. Run `./run.sh` in Git Bash after `./install.sh` and `./build.sh`. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

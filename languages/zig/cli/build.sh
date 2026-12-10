@@ -31,8 +31,8 @@ explain "WHY: building needs zig; ./install.sh installs it."
 require_cmd "$ZIG" "Zig is needed to compile."
 
 step "2/2 Compile hello.zig"
-explain "WHY: zig build-exe compiles one file into a program; -femit-bin names the output file."
+explain "WHY: zig build-exe compiles one file into a program; -femit-bin names the output file (with .exe on Windows)."
 mkdir -p build
-"$ZIG" build-exe hello.zig -femit-bin=build/hello --cache-dir build/cache
+"$ZIG" build-exe hello.zig -femit-bin=build/hello$ZIG_EXE --cache-dir build/cache
 
-ok "Build finished: build/hello. Next: ./run.sh"
+ok "Build finished: build/hello$ZIG_EXE. Next: ./run.sh"

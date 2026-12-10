@@ -93,8 +93,8 @@ guide shows the same program: `fun main() { println("Hello, World!") }` [2].
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-04) | Temurin 21.0.8, `kotlinc` 2.4.21 (JRE 21.0.8). The compiler zip is downloaded once and cached in `~/.cache/hello-world-kotlin`. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; the compiler and the jar are pure Java bytecode. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` with apt when no Java 21 is found. If `kotlinc` is missing, it downloads the official Kotlin compiler zip, checks its SHA-256 checksum, and unpacks it into `~/.local/kotlinc-2.4.21` [2]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK: if Java 21 is missing it prints the `winget` Temurin 21 command and stops. If `kotlinc` is missing, it downloads the same zip, checks its SHA-256 checksum, and unpacks it with 7-Zip when Git Bash has no `unzip` [2]. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `openjdk-21-jdk` with apt when no Java 21 is found. If `kotlinc` is missing, it downloads the official Kotlin compiler zip, checks its SHA-256 checksum, and unpacks it into `~/.local/kotlinc-2.4.21` [2]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` puts the JDK from `JAVA_HOME_21_X64` on PATH when that variable is set. It does not install a JDK: if Java 21 is missing it prints the `winget` Temurin 21 command and stops. If `kotlinc` is missing, it downloads the same zip, checks its SHA-256 checksum, and unpacks it with 7-Zip when Git Bash has no `unzip` [2]. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 `./run.sh` and `./run.sh --verify` print:

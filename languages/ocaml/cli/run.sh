@@ -20,8 +20,11 @@ cd -- "$(dirname -- "$0")"
 # Shared helpers: step/explain/fail.
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+# OCAML_EXE: the program is build/hello.exe on Windows (see ocaml-env.sh).
+# shellcheck source=ocaml-env.sh
+. ./ocaml-env.sh
 
 step "Run the program"
 explain "WHY: build/hello is the native program that build.sh made from hello.ml."
-[ -x build/hello ] || fail "build/hello was not found. Run ./build.sh first."
-./build/hello
+[ -x "build/hello$OCAML_EXE" ] || fail "build/hello$OCAML_EXE was not found. Run ./build.sh first."
+"./build/hello$OCAML_EXE"

@@ -94,8 +94,8 @@ Sources: [Clang user manual](https://clang.llvm.org/docs/UsersManual.html),
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-06) | Clang 21.0.0 via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; Clang is native on Apple Silicon |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Requires GNUstep for Foundation; `sudo apt install gnustep-devel`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, no `clang` was installed. Install by hand with `sudo apt-get install gnustep-devel` [5], then run `./build.sh` and `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | Run through WSL with GNUstep. Install WSL with `wsl --install` in an administrator PowerShell [6], open the Ubuntu shell, follow the Linux steps, then run `./build.sh` and `./run.sh` there. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `clang` and `libgnustep-base-dev` (GNUstep Foundation) with apt. `../gnustep-env.sh` picks the compile flags: clang's `-fobjc-runtime=gcc` for the GCC Objective-C runtime that the Ubuntu package is built for (no ARC, which the program does not need). |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` installs MSYS2's `clang64` packages (`clang`, `libobjc2`, `gnustep-base`) with `pacman`; MSYS2 is pre-installed in `C:\msys64` on the GitHub runner. `build.sh` compiles with `-fobjc-runtime=gnustep-2.0 -fobjc-arc`. Run `./install.sh`, then `./run.sh`. |
 
 ## Expected output
 ```text

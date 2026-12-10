@@ -7,7 +7,7 @@
 #       you answer "y". Nothing is installed silently and sudo is never used.
 # WHY:  Rust is compiled. cargo drives everything: it reads Cargo.toml,
 #       downloads the dependencies (eframe, egui and the crates they use) and
-#       calls rustc. eframe 0.37 needs Rust 1.95 or newer (its
+#       calls rustc. eframe 0.38 needs Rust 1.95 or newer (its
 #       rust-version, copied into this folder's Cargo.toml).
 # HOW:  ./install.sh       (run once; safe to run again)
 #

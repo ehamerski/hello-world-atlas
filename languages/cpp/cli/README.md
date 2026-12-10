@@ -135,8 +135,8 @@ Open [`hello.cpp`](hello.cpp) next to this list and
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-01) | Apple clang 21.0.0 (Command Line Tools, no Xcode app), CMake 4.4.5 from Homebrew. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands. The executable is built for arm64. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential` (when `c++` is missing) and `cmake` (when missing) with apt [14][15]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `cmake` and `ninja` with `pacman` when missing [16]. CMake uses the Ninja generator. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` installs `build-essential` (when `c++` is missing) and `cmake` (when missing) with apt [14][15]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` needs MSYS2 in `C:\msys64` and installs the UCRT64 packages `gcc`, `cmake` and `ninja` with `pacman` when missing [16]. CMake uses the Ninja generator. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

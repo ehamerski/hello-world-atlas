@@ -16,6 +16,9 @@ set -eu
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+# PATH with the downloaded Dart SDK first, if install.sh put one there (see dart-env.sh).
+# shellcheck source=dart-env.sh
+. ./dart-env.sh
 
 require_cmd dart "The Dart SDK runs this program."
 

@@ -78,8 +78,8 @@ a function call (`print`).
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-10) | `install.sh` (Harbour already present), `build.sh`, `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the source build should be the same; not run |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | `install.sh` builds from source with `make` and `build-essential`. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, the build did not finish within the 300 s step limit. Install the build tools with `sudo apt-get install build-essential`, then run `./install.sh` and `./run.sh`; the Harbour source comes from [4]. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | `install.sh` stops and points to the official Harbour Windows build; the original dBASE III Plus is DOS software. Harbour publishes its source and release files at [4]. In WSL, follow the Linux row; then run `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` builds from source with `make` and `build-essential`. Install the build tools with `sudo apt-get install build-essential`, then run `./install.sh` and `./run.sh`; the Harbour source comes from [4]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `harbour-3.2.0-win-mingw64.7z` from the Harbour releases [4], checks its SHA-256 digest and unpacks it with 7-Zip into `~/.local/harbour-3.2.0`, as `clipper/cli` does; the MinGW-w64 `gcc` of the runner image links the program (`build/hello.exe`). The original dBASE III Plus is DOS software. Run `./run.sh` in Git Bash after `./install.sh` and `./build.sh`. |
 
 ## Expected output
 `./run.sh` (after `./build.sh`) prints one line and exits with status 0:

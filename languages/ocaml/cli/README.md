@@ -92,8 +92,8 @@ The difference between the three commands:
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | OCaml 5.5.2 from the Homebrew formula; `install.sh`, `build.sh`, `run.sh`, and `run.sh --verify` run from a clean shell (`env -i`) |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew lists a bottle for Apple Silicon [3]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` needs Homebrew, which Ubuntu does not have. To install OCaml by hand, run `sudo apt-get install opam` and then `opam init` [9]; then run `./build.sh` and `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no `ocamlopt` and stopped; it installs OCaml only with Homebrew. To install OCaml, run `winget install Git.Git OCaml.opam` [9] (see also the OCaml install page [7]). Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). Without Homebrew, `install.sh` runs `sudo apt-get install -y ocaml-nox gcc` (it shows the command and asks first); Ubuntu 24.04 carries OCaml 4.14.1, not the 5.5.2 that Homebrew builds. Then run `./build.sh` and `./run.sh`. See [9] for other routes. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-10) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` runs `pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-ocaml mingw-w64-ucrt-x86_64-gcc` in MSYS2 (pre-installed on GitHub's Windows image in `C:\msys64`) [9]. That package carries OCaml 5.4.1, not the 5.5.2 that Homebrew builds. Run `./build.sh` and `./run.sh` in Git Bash after `./install.sh`. |
 
 ## Expected output
 Run these commands in this folder:

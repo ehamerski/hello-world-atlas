@@ -29,17 +29,26 @@ PHARO_UI="$PHARO_CACHE/pharo-ui"
 PHARO_IMAGE="$PHARO_CACHE/Pharo.image"
 
 # The files install.sh downloads from files.pharo.org, and their SHA-256 digests.
-# The image is a fixed build (789, commit e649a7f87c). The VM ZIPs are the "stable"
-# files that get.pharo.org itself downloads; their names stay the same when Pharo
-# publishes a new VM. Each digest was computed with "shasum -a 256" on the file
-# downloaded from the URL below on 2026-11-19 (Pharo publishes no checksums).
-# If a download no longer matches, install.sh stops; check the new file, then
-# update its value here.
-# Sources: https://files.pharo.org/image/140/ and https://files.pharo.org/get-files/140/
+# The image is a fixed build (789, commit e649a7f87c). The VM ZIPs are fixed builds too:
+# Pharo VM v10.3.13 (commit b3d41c1) from the VM archive, whose file names carry the
+# version and commit and never change. (The "stable" ZIPs that get.pharo.org downloads
+# keep their names but change content when Pharo publishes a new VM, so a digest
+# pinned to them stops matching.) Each digest was computed with "sha256sum" or
+# "shasum -a 256" on the file downloaded from the URL below on 2026-12-09 (Pharo
+# publishes no checksums). If a download no longer matches, install.sh stops;
+# check the new file, then update its value here.
+# Sources: https://files.pharo.org/image/140/ and
+#          https://files.pharo.org/vm/pharo-spur64-headless/
+# "%2B" is the "+" of the version name, written as URL escape.
 PHARO_FILES=https://files.pharo.org
 PHARO_IMAGE_ZIP=image/140/Pharo14.0-SNAPSHOT.build.789.sha.e649a7f87c.arch.64bit.zip
 PHARO_IMAGE_SHA256=b01b0fb445cef02ab091d254514ae65402b2efd46e5111cf7b839a1efff9a0dc
-PHARO_VM_SHA256_DARWIN_X86_64=0dfc2f877ec25b2fe4c497c43388d445e11b966a3348811946c3c2a3c9fcb0e9
-PHARO_VM_SHA256_DARWIN_ARM64=a642a83ec7bbd74bf021db3d0350e280449b98d72ed630afe7537529cbb90a11
-PHARO_VM_SHA256_LINUX_X86_64=3ba284b46faf14af59b32f6bc936d7d69da4e0fe0aef5b0474952a366c80a514
-PHARO_VM_SHA256_WINDOWS_X86_64=af912994eab9b82fc4835c8516d11a848f518c269db8c795699f1b2616640ae1
+PHARO_VM_ARCHIVE=vm/pharo-spur64-headless
+PHARO_VM_ZIP_DARWIN_X86_64=Darwin-x86_64/PharoVM-v10.3.13%2B0.b3d41c1ad-Darwin-x86_64-bin.zip
+PHARO_VM_SHA256_DARWIN_X86_64=ee553abbd50d4de0cf8b4530e23661e1dd27d7cdc385276bd44a590533b34c60
+PHARO_VM_ZIP_DARWIN_ARM64=Darwin-arm64/PharoVM-v10.3.13%2B0.b3d41c1ad-Darwin-arm64-bin.zip
+PHARO_VM_SHA256_DARWIN_ARM64=0f4105b013af6cbf022287538ac9e55ad8bd3930ba1cc06fc5f94957de03c1d3
+PHARO_VM_ZIP_LINUX_X86_64=Linux-x86_64/PharoVM-v10.3.13%2B0.b3d41c1-Linux-x86_64-bin.zip
+PHARO_VM_SHA256_LINUX_X86_64=71d5ee39d749a44908fd52f8491a3829484c7049e3fc0e5120547bf003f208bc
+PHARO_VM_ZIP_WINDOWS_X86_64=Windows-x86_64/PharoVM-v10.3.13%2B0.b3d41c1ad-Windows-x86_64-bin.zip
+PHARO_VM_SHA256_WINDOWS_X86_64=bb2a54e281d795d760c38ccf7af20f34c0d9c3c4bd85901a9e72bb914be35c47

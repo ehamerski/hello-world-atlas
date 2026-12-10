@@ -40,7 +40,7 @@ explain "WHY: hbmk2 runs the Harbour compiler, then the C compiler, and links bu
 mkdir -p build
 # set -x prints the exact command, so you can copy it.
 set -x
-hbmk2 -obuild/hello -gtstd hello.prg
+hbmk2 -obuild/hello -gtstd hello.prg   # hbmk2 adds ".exe" on Windows
 { set +x; } 2>/dev/null
 
 ok "Built build/hello. Next: ./run.sh"

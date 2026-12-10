@@ -110,8 +110,8 @@ about 26,000 stars.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-19) | Swift 6.3.2 via Xcode CLI tools |
 | macOS Apple Silicon | ⚠️ not verified | Swift is native on Apple Silicon; same commands apply |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | Install Swift from swift.org; Vapor runs on Ubuntu. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` only prints the install steps and does not install Swift. On Ubuntu, install Swiftly with `curl -O https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz`, `tar zxf swiftly-$(uname -m).tar.gz` and `./swiftly init` [6]. Then run `./build.sh` and `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` found no `swift` and stopped. Run through WSL (Linux Swift). Native route: `winget install --id Swift.Toolchain -e --source winget` [7], after the Visual Studio components listed there. Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-10) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` does not install Swift on Linux: when `swift` is missing it prints the install steps and stops, and CI ran with the Swift that was already on the runner. By hand on Ubuntu, install Swiftly with `curl -O https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz`, `tar zxf swiftly-$(uname -m).tar.gz` and `./swiftly init` [6]. Then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ❌ not supported by Vapor 4 today | Vapor 4 depends on AsyncHTTPClient, whose C target (`CAsyncHTTPClient.c`) calls `strptime` and `strptime_l`, which the Windows C library does not declare. With Swift 6.4.3 on Windows the build stops with `call to undeclared function 'strptime'` [8]. Use macOS, Linux or WSL; the [Swift cli](../cli/README.md) program does not use Vapor and runs on Windows. |
 
 ## Expected output
 ```text
@@ -133,3 +133,4 @@ The server sends plain text, so the browser shows the line as it is:
 5. Server. Vapor documentation. [docs.vapor.codes/advanced/server](https://docs.vapor.codes/advanced/server/) (accessed 2026-11-19)
 6. Swift on Linux. Swift.org. <https://www.swift.org/install/linux/> (accessed 2026-11-25)
 7. Install Swift on Windows. Swift.org. <https://www.swift.org/install/windows/> (accessed 2026-11-25)
+8. Windows version (issue 926). swift-server/async-http-client on GitHub. <https://github.com/swift-server/async-http-client/issues/926> (accessed 2026-12-10)

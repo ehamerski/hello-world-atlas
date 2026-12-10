@@ -160,8 +160,8 @@ Open [`Program.cs`](Program.cs) and [`hello-cli.csproj`](hello-cli.csproj).
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-20) | .NET SDK 10.0.404 (x64) from `dotnet-install.sh` into `~/.dotnet`. The supported macOS versions for .NET 10 are 14, 15, and 26 [14]. |
 | macOS Apple Silicon | ⚠️ not verified | Same commands; the script picks the Arm64 SDK. |
-| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-11-06) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs Microsoft's `dotnet-install.sh` (channel 10.0) into `~/.dotnet` when no .NET 10 SDK is found [2]. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-06) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install the SDK: if no .NET 10 SDK is found it prints `winget install --id Microsoft.DotNet.SDK.10 -e` and stops. WSL not verified; it behaves like Linux. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` runs Microsoft's `dotnet-install.sh` (channel 10.0) into `~/.dotnet` when no .NET 10 SDK is found [2]. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` does not install the SDK: if no .NET 10 SDK is found it prints `winget install --id Microsoft.DotNet.SDK.10 -e` and stops. WSL not verified; it behaves like Linux. |
 
 ## Expected output
 ```text

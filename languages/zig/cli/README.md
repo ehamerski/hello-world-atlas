@@ -13,7 +13,7 @@ output (stdout), so a pipe such as `./run.sh | cat` receives the line.
 | Tool | Version used (macOS Intel) | Why it is needed |
 |---|---|---|
 | Zig | 0.17.0 (official tarball from ziglang.org) | compiles `hello.zig` to a native program; the tarball also holds the standard library |
-| `curl`, `shasum`, `tar` | from macOS | `install.sh` downloads the tarball, checks its SHA-256 digest, and unpacks it (only if Zig is missing) |
+| `curl`, `shasum` or `sha256sum`, `tar` | from macOS, Linux and Git Bash (Windows unpacks the zip with PowerShell) | `install.sh` downloads the archive, checks its SHA-256 digest, and unpacks it (only if Zig is missing) |
 
 The Zig project publishes the URL and SHA-256 digest of every tarball in its
 download index. For `0.17.0` / `x86_64-macos` the index lists
@@ -91,8 +91,8 @@ projects use `build.zig`; this program does not need it.
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-12) | Zig 0.17.0 from the official tarball; `install.sh`, `build.sh`, `run.sh`, and `run.sh --verify` |
 | macOS Apple Silicon | ⚠️ not verified | the pinned tarball is for Intel; the download index lists other tarballs [3]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | same: `install.sh` stops with a message. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` has no Linux path. Download the x86_64 Linux `tar.xz` from the download page [4], then run `./build.sh` and `./run.sh`. |
-| Windows (Git Bash / WSL) | ⚠️ not verified | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25: failed, `install.sh` downloads Zig only for macOS and Linux and stops on Windows. See the download page [4], or use the native route `winget install -e --id zig.zig` [6]. Then run `./build.sh` and `./run.sh` in Git Bash or WSL. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-09) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` downloads `zig-x86_64-linux-0.17.0.tar.xz` from the download page [4], checks its SHA-256 digest and unpacks it into `~/.local/zig-x86_64-linux-0.17.0`. Then run `./build.sh` and `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-09) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. `install.sh` downloads `zig-x86_64-windows-0.17.0.zip` from the download page [4], checks its SHA-256 digest and unpacks it with PowerShell `Expand-Archive` into `~/.local/zig-x86_64-windows-0.17.0`; `build.sh` and `run.sh` use `build/hello.exe`. Run `./build.sh` and `./run.sh` in Git Bash after `./install.sh`. |
 
 ## Expected output
 Run these commands in this folder:

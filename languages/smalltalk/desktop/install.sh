@@ -29,13 +29,26 @@ cd -- "$(dirname -- "$0")"
 
 # fetch URL SHA256 FILE - download URL to FILE, then check its SHA-256 digest.
 fetch() {
-    curl -fsSL "$1" -o "$3"
-    echo "$2  $3" | shasum -a 256 -c - >/dev/null \
+    curl -fsSL --retry 3 "$1" -o "$3" || fail "Downloading $1 failed."
+    # Git Bash has sha256sum but no shasum; macOS has shasum but no sha256sum.
+    if has_cmd sha256sum; then pharo_sum="sha256sum -c -"; else pharo_sum="shasum -a 256 -c -"; fi
+    echo "$2  $3" | $pharo_sum >/dev/null \
         || fail "Checksum mismatch for $1: see the note in pharo-env.sh."
 }
 
 # write_launcher FILE [OPTION] - write a small sh script that starts the VM
 # with OPTION and passes on its own arguments. It finds the VM next to itself.
+# unpack ZIP DIR - unzip ZIP into DIR. Git for Windows has no unzip, but
+# PowerShell is always there; cygpath -w gives it Windows-style paths.
+unpack() {
+    if [ "$TF_OS" = windows ]; then
+        powershell -NoProfile -Command \
+            "Expand-Archive -LiteralPath '$(cygpath -w "$1")' -DestinationPath '$(cygpath -w "$2")'"
+    else
+        unzip -q "$1" -d "$2"
+    fi
+}
+
 write_launcher() {
     # shellcheck disable=SC2016  # $0 and $@ belong in the launcher, unexpanded
     printf '%s\n' '#!/bin/sh' \
@@ -51,9 +64,9 @@ install_pharo() {
     rm -rf "$dl" "$PHARO_CACHE/pharo-vm"
     mkdir -p "$dl"
     fetch "$PHARO_FILES/$PHARO_IMAGE_ZIP" "$PHARO_IMAGE_SHA256" "$dl/image.zip"
-    fetch "$PHARO_FILES/get-files/$PHARO_VERSION/$vm_zip" "$vm_sha256" "$dl/vm.zip"
-    unzip -q "$dl/image.zip" -d "$dl/image"
-    unzip -q "$dl/vm.zip" -d "$PHARO_CACHE/pharo-vm"
+    fetch "$PHARO_FILES/$PHARO_VM_ARCHIVE/$vm_zip" "$vm_sha256" "$dl/vm.zip"
+    unpack "$dl/image.zip" "$dl/image"
+    unpack "$dl/vm.zip" "$PHARO_CACHE/pharo-vm"
     mv -f "$dl"/image/*.image "$PHARO_IMAGE"
     mv -f "$dl"/image/*.changes "$PHARO_CACHE/Pharo.changes"
     mv -f "$dl"/image/*.sources "$PHARO_CACHE/"
@@ -73,18 +86,18 @@ warn "Pharo 14 not in cache."
 step "2/3 Pick the Pharo VM for this system"
 explain "WHY: the image runs everywhere, but the VM is a native program per OS and CPU."
 case "$TF_OS" in
-    macos-intel) vm_zip=pharo-vm-Darwin-x86_64-stable.zip
+    macos-intel) vm_zip=$PHARO_VM_ZIP_DARWIN_X86_64
                  vm_sha256=$PHARO_VM_SHA256_DARWIN_X86_64
                  vm_bin=pharo-vm/Pharo.app/Contents/MacOS/Pharo ;;
-    macos-arm)   vm_zip=pharo-vm-Darwin-arm64-stable.zip
+    macos-arm)   vm_zip=$PHARO_VM_ZIP_DARWIN_ARM64
                  vm_sha256=$PHARO_VM_SHA256_DARWIN_ARM64
                  vm_bin=pharo-vm/Pharo.app/Contents/MacOS/Pharo ;;
     linux)       [ "$(uname -m)" = x86_64 ] \
                      || fail "No pinned Pharo VM for Linux on $(uname -m). See https://pharo.org/download"
-                 vm_zip=pharo-vm-Linux-x86_64-stable.zip
+                 vm_zip=$PHARO_VM_ZIP_LINUX_X86_64
                  vm_sha256=$PHARO_VM_SHA256_LINUX_X86_64
-                 vm_bin=pharo-vm/pharo ;;
-    windows)     vm_zip=pharo-vm-Windows-x86_64-stable.zip
+                 vm_bin=pharo-vm/bin/pharo ;;
+    windows)     vm_zip=$PHARO_VM_ZIP_WINDOWS_X86_64
                  vm_sha256=$PHARO_VM_SHA256_WINDOWS_X86_64
                  vm_bin=pharo-vm/PharoConsole.exe ;;
     *)           fail "Unknown OS. Download Pharo by hand: https://pharo.org/download" ;;
@@ -95,8 +108,9 @@ step "3/3 Download Pharo 14 (image + VM, about 45 MB) into $PHARO_CACHE"
 explain "WHY: Pharo is not in a package manager; the Pharo project publishes ZIPs."
 explain "     Each file's SHA-256 digest is checked against pharo-env.sh first."
 explain "     Image: $PHARO_FILES/$PHARO_IMAGE_ZIP"
-explain "     VM:    $PHARO_FILES/get-files/$PHARO_VERSION/$vm_zip"
+explain "     VM:    $PHARO_FILES/$PHARO_VM_ARCHIVE/$vm_zip"
 require_cmd curl "curl downloads Pharo from files.pharo.org. Install it from your package manager."
-require_cmd shasum "shasum checks the digests. It comes with Perl; install it from your package manager."
-require_cmd unzip "unzip unpacks the Pharo ZIPs. Install it from your package manager."
+has_cmd sha256sum || has_cmd shasum \
+    || fail "sha256sum or shasum checks the digests. Install one from your package manager."
+[ "$TF_OS" = windows ] || require_cmd unzip "unzip unpacks the Pharo ZIPs. Install it from your package manager."
 install_pkg "Pharo 14 (image and VM)" install_pharo || exit 1

@@ -10,17 +10,54 @@
 #       needs nothing else.
 # HOW:  ./install.sh       (run once; safe to run again)
 #
-# Platforms: macOS Intel (verified on the dev machine); macOS Apple Silicon,
-# Linux and Windows (Git Bash) are documented but NOT verified.
+# Platforms: macOS Intel (verified on the dev machine). Linux (APT repository) and Windows
+# (Git Bash: official zip, see dart-env.sh) are supported by this script; Windows runs only
+# on the CI runner. macOS Apple Silicon is documented but NOT verified.
 # Sources for the install commands:
 #   https://dart.dev/get-dart
 #   https://formulae.brew.sh/formula/dart-sdk
+#   https://dart.dev/get-dart/archive   (the zip and its digest on Windows)
 
 set -eu
 
 cd -- "$(dirname -- "$0")"
 # shellcheck source=../../../scripts/common.sh
 . ../../../scripts/common.sh
+# DART_* and PATH for a Dart SDK that install.sh downloaded on Windows (see dart-env.sh).
+# shellcheck source=dart-env.sh
+. ./dart-env.sh
+
+# install_dart_zip - Windows: download the official SDK zip, check its digest, unpack it into
+# $DART_HOME (no admin rights).
+install_dart_zip() {
+    dart_cache=${XDG_CACHE_HOME:-$HOME/.cache}/hello-world-dart
+    explain "To install Dart SDK $DART_VERSION (official zip), the steps are:"
+    explain "    curl -fL -o $dart_cache/$DART_ARCHIVE $DART_URL"
+    explain "    check its SHA-256 digest, then unpack it into $DART_HOME"
+    confirm "Run them now?" \
+        || { warn "Skipped. Run the steps above yourself, then re-run this script."; exit 1; }
+    has_cmd curl || fail "curl is missing. Install curl, then run ./install.sh again."
+    mkdir -p "$dart_cache"
+    [ -f "$dart_cache/$DART_ARCHIVE" ] || curl -fL -o "$dart_cache/$DART_ARCHIVE" "$DART_URL"
+    # The digest proves the file is exactly the zip that the Dart team published.
+    echo "$DART_SHA256  $dart_cache/$DART_ARCHIVE" | sha256sum -c - \
+        || fail "Checksum mismatch: delete $dart_cache/$DART_ARCHIVE and retry."
+    # Unpack beside the final folder first, so an interrupted run leaves no half-installed SDK.
+    dart_tmp=$DART_HOME.tmp.$$
+    mkdir -p "$dart_tmp"
+    # Git for Windows has neither unzip nor a tar that reads zip files, but PowerShell is
+    # always there. cygpath -w gives it Windows-style paths. The zip holds one folder,
+    # dart-sdk/: move its content up.
+    powershell -NoProfile -Command \
+        "Expand-Archive -LiteralPath '$(cygpath -w "$dart_cache/$DART_ARCHIVE")' -DestinationPath '$(cygpath -w "$dart_tmp.x")'" \
+        || { rm -rf "$dart_tmp" "$dart_tmp.x"; fail "Unpacking failed. See the messages above."; }
+    mv "$dart_tmp.x"/dart-sdk/* "$dart_tmp"/ \
+        || { rm -rf "$dart_tmp" "$dart_tmp.x"; fail "Unpacking failed. See the messages above."; }
+    rm -rf "$dart_tmp.x" "$DART_HOME"
+    mv "$dart_tmp" "$DART_HOME"
+    # Read dart-env.sh again: the SDK exists now, so its bin folder goes on PATH.
+    . ./dart-env.sh
+}
 
 TOOL="dart"
 TOOL_NAME="Dart SDK"
@@ -60,9 +97,9 @@ case "$TF_OS" in
         install_pkg "the Dart repository" sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/dart.gpg] https://storage.googleapis.com/download.dartlang.org/linux/debian stable main" > /etc/apt/sources.list.d/dart_stable.list' || exit 1
         install_pkg "$TOOL_NAME" sh -c 'sudo apt-get update && sudo apt-get install -y dart' || exit 1 ;;
     windows)
-        explain "On Windows run this in PowerShell:"
-        explain "    winget install --id Google.DartSDK"
-        exit 1 ;;
+        # winget is a PowerShell tool and needs a new terminal afterwards, so Git Bash
+        # downloads the official zip from the Dart team instead.
+        install_dart_zip ;;
     *)
         fail "Unknown OS. Install $TOOL_NAME by hand: https://dart.dev/get-dart" ;;
 esac

@@ -118,6 +118,32 @@ fix_developer_dir() {
     fi
 }
 
+# ensure_kvm - on Linux, let the current user use /dev/kvm, the hardware
+# acceleration of the Android emulator. A fresh GitHub runner has /dev/kvm, but
+# only root and the kvm group may open it, and the emulator then stops with
+# "x86_64 emulation currently requires hardware acceleration". The udev rule
+# below (from GitHub's own announcement) gives every user access. It needs sudo,
+# so it is shown first and only applied when sudo works without a password.
+# Source: https://github.blog/changelog/2024-04-02-github-actions-hardware-accelerated-android-virtualization-now-available/
+ensure_kvm() {
+    [ "$TF_OS" = linux ] || return 0
+    if [ ! -e /dev/kvm ]; then
+        warn "/dev/kvm does not exist: this machine offers no hardware virtualization to the emulator."
+        return 0
+    fi
+    [ -w /dev/kvm ] && return 0
+    explain "/dev/kvm is not writable for this user. Applying the udev rule that opens it:"
+    explain "    echo 'KERNEL==\"kvm\", GROUP=\"kvm\", MODE=\"0666\", OPTIONS+=\"static_node=kvm\"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules"
+    if has_cmd sudo && sudo -n true 2>/dev/null; then
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    else
+        warn "sudo needs a password here, so the rule was not applied. Run the command above yourself."
+    fi
+}
+
 # ------------------------------------------------------------- verify mode ---
 # is_verify ARGS... - true when the script was called with --verify.
 # scripts/verify-all.sh passes --verify to run.sh so that web and desktop

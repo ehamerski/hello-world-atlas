@@ -89,8 +89,8 @@ The difference between the two commands:
 |---|---|---|
 | macOS Intel | ✅ verified (2026-11-11) | R 4.6.2 from the Homebrew formula; `install.sh` and `run.sh --verify` run from a clean shell (`env -i`) |
 | macOS Apple Silicon | ⚠️ not verified | Homebrew lists a bottle for Apple Silicon [4]; the scripts were not run there |
-| Linux (Debian/Ubuntu) | ⚠️ not verified | the scripts use Homebrew on Linux. Run in an Ubuntu 24.04 container (x86_64) on 2026-11-25 with `verify-all.sh --install`: failed, `install.sh` needs Homebrew, which Ubuntu does not have. To install R by hand, run `sudo apt install --no-install-recommends r-base` [9], then `./run.sh`. |
-| Windows (Git Bash / WSL) | ✅ verified in CI (2026-11-25) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash, `verify-all.sh --install` on 2026-11-25; passed with R 4.6.2 from the runner image. `install.sh` does not install R on Windows; CRAN provides a Windows installer [8]. WSL not verified. |
+| Linux (Debian/Ubuntu) | ✅ verified in CI (2026-12-08) | GitHub Actions `ubuntu-latest` (Ubuntu 26.04, x86_64). `install.sh` uses Homebrew on Linux too and runs `brew install r`; CI used the Homebrew that is on the runner. A machine without Homebrew stops with the link to brew.sh. To install R by hand, run `sudo apt install --no-install-recommends r-base` [9], then `./run.sh`. |
+| Windows (Git Bash / WSL) | ✅ verified in CI (2026-12-08) | GitHub Actions `windows-latest` (Windows Server 2025), Git Bash. The runner image has R 4.6.2. `install.sh` does not install R on Windows; CRAN provides a Windows installer [8]. WSL not verified. |
 
 ## Expected output
 Run this command in this folder:
