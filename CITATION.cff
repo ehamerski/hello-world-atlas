@@ -5,8 +5,8 @@
 # No "license" key: CFF reads a list of licenses as a choice (OR), but here
 # code is MIT and prose is CC BY 4.0 (AND, by part). README.md explains it.
 cff-version: 1.2.0
-version: 1.0.1
-date-released: 2026-12-10
+version: 1.0.2
+date-released: 2026-12-11
 message: >-
   If you use this repository, please cite it as below. Code is under the
   MIT License (LICENSE) and prose under CC BY 4.0 (LICENSE-docs).

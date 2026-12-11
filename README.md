@@ -27,9 +27,9 @@ verify run) with `scripts/stop-all.sh`, or `scripts/stop-all.sh java` for one
 language (`--list` only shows them).
 
 **Platforms:** verified on macOS Intel, the development machine (each
-README's Platform notes give the date). The last CI run with GitHub Actions, on 2026-11-06,
-verified 67 of them on Linux (Ubuntu) and 66 on Windows (Git Bash); the
-implementations added after it are not verified in CI. macOS Apple Silicon
+README's Platform notes give the date). GitHub Actions runs from 2026-12-08
+to 2026-12-10 verified 99 of the 103 implementations on Linux (Ubuntu) and 95
+on Windows (Git Bash); the others have a documented limit. macOS Apple Silicon
 and WSL are documented in each README but marked **not verified**
 ([Platform support](docs/platform-support.md)).
 

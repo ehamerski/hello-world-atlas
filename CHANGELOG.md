@@ -13,6 +13,16 @@ entries stay below as a record of how the repository grew.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-11
+
+### Fixed
+
+- **The README platform summary matches [Platform support](docs/platform-support.md).** It now gives the GitHub Actions runs from 2026-12-08 to 2026-12-10: 99 of 103 implementations verified on Linux and 95 of 103 on Windows.
+
+### Security
+
+- **css-what 8.1.0 in the build tools.** The website build (through Astro's SVG optimizer) and the C# Angular example's build use css-what 8.1.0, which fixes advisories GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. The website pins it with an npm `overrides` entry, because the optimizer still asks for css-what 7. css-what runs only while the site or the example is built, not in the published pages.
+
 ## [1.0.1] - 2026-12-10
 
 ### Changed
@@ -363,6 +373,7 @@ First pre-release of the first candidate.
 - `scripts/verify-all.sh` to check every implementation and
   `scripts/check-links.sh` to check every relative link.
 
-[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ehamerski/hello-world-atlas/releases/tag/v1.0.0
