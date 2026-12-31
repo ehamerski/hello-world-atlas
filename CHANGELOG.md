@@ -13,6 +13,16 @@ entries stay below as a record of how the repository grew.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-31
+
+### Security
+
+- **Vite 8.3.8 or later in the JavaScript front ends.** The C# Angular, Java React and Go Vue examples build with a Vite version that fixes advisory GHSA-p4f5-76q4-ffq7 (remote code execution through a network-exposed development server): 8.3.8 in the Angular example (through Angular 22.3) and 8.4.6 in the React and Vue examples. Vite runs only while an example is built or served for development, not in the built pages.
+- **domutils 4.1.2, parse5 8.1.1 and postcss-selector-parser 7.2.1 in the build tools.** The website build and the C# Angular example's build use versions that fix advisories GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w (domutils), GHSA-wp8c-jm64-5g84 (parse5) and GHSA-67xj-gfww-g738 (postcss-selector-parser). The website pins css-select 7.0.0 with an npm `overrides` entry, because Astro's SVG optimizer still asks for css-select 6, which needs the older domutils. These packages run only while the site or the example is built, not in the published pages.
+- **semver 7.8.6 in the Node.js desktop example, the Portugol example and the C# Angular example's build tools.** It fixes advisory GHSA-rfgr-cjwv-66j6 (slow regular expression in range parsing).
+- **Plug 1.21.0 and `hpax` 1.1.1 in the Elixir web example.** They fix advisories GHSA-5jv6-8w5h-28gw and GHSA-6r8m-cqfq-8qpg (memory exhaustion from crafted query or multipart input) and GHSA-98gh-x2cw-f3v8 (uploaded files readable by other local users) in Plug, and GHSA-7989-xcgc-c464, GHSA-q77q-96f5-6mh9 and GHSA-w8f2-6855-r9xf (HTTP/2 header compression) in `hpax`.
+- **golang.org/x/text 0.39.0 in the Go desktop example.** It fixes advisory GHSA-jpjm-c3r5-q96r (endless loop on invalid input).
+
 ## [1.0.2] - 2026-12-11
 
 ### Fixed
@@ -373,7 +383,8 @@ First pre-release of the first candidate.
 - `scripts/verify-all.sh` to check every implementation and
   `scripts/check-links.sh` to check every relative link.
 
-[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ehamerski/hello-world-atlas/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ehamerski/hello-world-atlas/releases/tag/v1.0.0

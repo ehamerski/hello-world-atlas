@@ -27,11 +27,11 @@ request.
 |---|---|---|
 | Elixir and Mix | 1.20.5 (Homebrew), on Erlang/OTP 29.1.2 | compile and run the project; see [../cli](../cli/README.md#prerequisites) |
 | Hex | 2.6.0 (installed by `mix local.hex --force`) | the package manager that downloads the libraries |
-| Plug | 1.20.4 (pinned in `mix.lock`) | the plug specification and `Plug.Router` |
+| Plug | 1.21.0 (pinned in `mix.lock`) | the plug specification and `Plug.Router` |
 | Bandit | 1.15.0 (pinned in `mix.lock`) | the HTTP server |
 | curl | system curl | only for `./run.sh --verify` and for testing by hand |
 
-Plug 1.20.4 was published on Hex on 2026-11-17 [2], and Bandit 1.15.0 on
+Plug 1.21.0 was published on Hex on 2026-12-22 [2], and Bandit 1.15.0 on
 2026-11-17 [4]. Plug is licensed Apache-2.0 [2] and Bandit MIT [4]. Plug
 and Bandit need six more packages, which `mix.lock` also pins: `hpax`,
 `mime`, `plug_crypto`, `telemetry`, `thousand_island`, and `websock`.
@@ -234,8 +234,8 @@ stops the server, Elixir logs `[notice] SIGTERM received - shutting down`.
 
 ## Sources
 1. Introduction to Mix (Mix and OTP). Elixir team, hexdocs.pm. <https://elixir.hexdocs.pm/introduction-to-mix.html> (accessed 2026-11-04)
-2. `plug` package (version 1.20.4). Hex. <https://hex.pm/packages/plug> (accessed 2026-11-19)
-3. Plug: the plug specification (version 1.20.4). Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.html> (accessed 2026-11-19)
+2. `plug` package (version 1.21.0). Hex. <https://hex.pm/packages/plug> (accessed 2026-12-31)
+3. Plug: the plug specification (version 1.21.0). Plug team, hexdocs.pm. <https://plug.hexdocs.pm/Plug.html> (accessed 2026-12-31)
 4. `bandit` package (version 1.15.0). Hex. <https://hex.pm/packages/bandit> (accessed 2026-12-07). Release date: <https://hex.pm/api/packages/bandit/releases/1.15.0> (accessed 2026-12-07)
 5. `mix local.hex`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Local.Hex.html> (accessed 2026-11-04)
 6. `mix run`. Mix documentation, hexdocs.pm. <https://mix.hexdocs.pm/Mix.Tasks.Run.html> (accessed 2026-11-04)
